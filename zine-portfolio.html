@@ -689,7 +689,7 @@ function makeAcc(){
     const p = el('div', 'panel' + (i ? (i % 2 ? ' odd' : ' even') : ''));
     const f = el('div', 'face front stickable'), b = el('div', 'face back stickable');
     if (i === 0) f.classList.add('is-cover');
-    else if (i === N - 1) f.innerHTML = `<div class="pg acc-end"><h4>the end!</h4><p>that's everything, for now.<br>thanks for swimming by.</p><p>commissions &amp; zine trades:<br>hello@yourname.com</p><p class="i-hand2">fold it back up ↺</p></div>`;
+    else if (i === N - 1) f.innerHTML = `<div class="pg acc-end"><h4>the end!</h4><p>that's everything, for now.<br>thanks for swimming by.</p><p>commissions &amp; zine trades:<br>lisa.zheng000@gmail.com</p><p class="i-hand2">fold it back up ↺</p></div>`;
     else { const w = WORKS[i - 1]; f.innerHTML = `<div class="pg acc-pg">${artBtn(w)}<div class="acc-cap"><span class="acc-no">${String(i).padStart(2,'0')}</span><span>${esc(w.title)}, ${w.year}</span><span class="acc-cat">${CATS[w.cat].label}</span></div></div>`; }
     p.append(f, b); parent.append(p); parent = p; panels.push(p);
   }
