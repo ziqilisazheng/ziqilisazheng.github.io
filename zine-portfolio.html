@@ -57,7 +57,7 @@ a{color:inherit}
 
 .desk-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:start}
 .ident{display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:0}
-.logo{display:block;width:clamp(130px,18vw,200px);mix-blend-mode:multiply}
+.logo{display:block;width:clamp(210px,28vw,320px);height:auto}
 .home-fish{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:20px/1 var(--f-hand);color:var(--ink)}
 .home-fish svg{width:66px;transition:transform .3s}
 .home-fish:hover svg{transform:translateX(-6px) rotate(-4deg)}
@@ -82,7 +82,6 @@ a{color:inherit}
   transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s;
   filter:drop-shadow(0 2px 1px rgba(38,37,74,.3)) drop-shadow(0 12px 14px rgba(75,79,180,.2))}
 .zine::before{content:"";position:absolute;inset:0;background:#fff;box-shadow:1.5px 1.5px 0 var(--lav),3px 3px 0 #fff,4.5px 4.5px 0 var(--lav)}
-.zine[data-cat="all"]::before{box-shadow:1.5px 1.5px 0 var(--lav),3px 3px 0 #fff,4.5px 4.5px 0 var(--lav),6px 6px 0 #fff,7.5px 7.5px 0 var(--lav),9px 9px 0 #fff}
 .zine:hover,.zine:focus-visible{transform:rotate(calc(var(--rot) * .4)) translateY(-10px);
   filter:drop-shadow(0 3px 2px rgba(38,37,74,.25)) drop-shadow(0 24px 22px rgba(75,79,180,.3))}
 .zine:focus-visible .cover{outline:3px dashed var(--indigo);outline-offset:8px}
@@ -101,26 +100,27 @@ a{color:inherit}
 .c-top{border-bottom:.7cqw solid currentColor;padding-bottom:1.4cqw}
 .c-title{margin:0;font:21cqw/.85 var(--f-hand);font-weight:400;letter-spacing:-.01em}
 .c-outline{color:#fff;-webkit-text-stroke:.9cqw var(--ink);paint-order:stroke fill}
-.c-digital{background:var(--night);color:var(--mint)}
-.c-digital .c-title{color:var(--night);-webkit-text-stroke:.8cqw var(--mint);paint-order:stroke fill;text-shadow:1.2cqw 1.2cqw 0 var(--peri)}
-.c-digital .c-art{flex:1;min-height:0;border:.9cqw solid var(--peri);box-shadow:0 0 0 .6cqw var(--ink)}
+.c-portfolio{background:var(--night);color:var(--mint)}
+.c-portfolio .c-title{color:var(--mint);text-shadow:1cqw 1cqw 0 var(--indigo)}
+.c-portfolio .c-art{flex:1;min-height:0;border:.9cqw solid var(--peri);box-shadow:0 0 0 .6cqw var(--ink)}
 .c-art img,.c-paste img,.c-blob img{display:block;width:100%;height:100%;object-fit:cover}
-.c-digital .c-foot{color:var(--peach)}
-.c-trad{background:var(--cream)}
-.c-trad .c-title{color:var(--ink);transform:rotate(-4deg);font-size:15.5cqw;margin-top:2cqw}
+.c-portfolio .c-foot{color:var(--peach)}
+.c-people{background:var(--cream)}
+.c-people .c-title{color:var(--ink);transform:rotate(-3deg);font-size:17cqw;margin-top:2cqw}
 .c-paste{flex:1;min-height:0;position:relative;margin:3cqw 5cqw 1cqw;background:#fff;padding:3cqw;box-shadow:0 .4cqw 1cqw rgba(38,37,74,.3);transform:rotate(2deg)}
-.c-trad .c-foot{color:var(--ink)}
-.c-fun{background:var(--peach)}
-.c-fun .c-title{font-size:25cqw;transform:rotate(-6deg);margin-top:1cqw;text-shadow:1.2cqw 1.2cqw 0 var(--indigo)}
+.c-people .c-foot{color:var(--ink)}
+.c-illustrations{background:var(--peach)}
+.c-illustrations .c-title{font-size:16cqw;transform:rotate(-4deg);margin-top:4cqw;text-shadow:1.2cqw 1.2cqw 0 var(--indigo)}
 .c-blob{flex:1;min-height:0;margin:3cqw 5cqw 1cqw;border-radius:48% 52% 44% 56%/56% 44% 56% 44%;overflow:hidden;border:1cqw solid var(--ink)}
-.c-fun .c-foot{justify-content:center;font:8cqw/1 var(--f-hand)}
-.c-all{background:var(--lav)}
-.c-all .c-top,.c-all .c-foot{color:var(--ink)}
-.c-all .c-title{font-size:20cqw;line-height:.8}
+.c-design{background:var(--lav)}
+.c-design .c-foot{color:var(--ink)}
+.c-design .c-title{font-size:19cqw;line-height:.85}
+.c-portfolio .c-title{font-size:19cqw}
+.c-design .c-art{flex:1;min-height:0;border:.9cqw solid var(--ink)}
+.c-blank{height:100%;display:grid;place-items:center}
+.c-blank svg{width:80%}
 .riso{position:relative;color:var(--indigo)}
 .riso::after{content:attr(data-t);position:absolute;left:.04em;top:.035em;color:var(--mint-line);mix-blend-mode:multiply}
-.c-strip{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,1fr);gap:2cqw}
-.c-strip img{width:100%;height:100%;object-fit:cover;display:block;border:.7cqw solid var(--ink);min-height:0}
 .tape{position:absolute;width:28cqw;height:7.5cqw;background:rgba(201,199,243,.78);z-index:2;
   clip-path:polygon(3% 0,97% 0,100% 22%,97% 45%,100% 70%,97% 100%,3% 100%,0 76%,3% 52%,0 28%)}
 .tape.mint{background:rgba(163,242,220,.75)}
@@ -171,7 +171,6 @@ a{color:inherit}
 .page-label{font:19px var(--f-body);color:var(--lav);min-width:15ch;text-align:center;font-variant-numeric:tabular-nums}
 .mount{position:relative;z-index:1;display:grid;place-items:center;min-height:0;pointer-events:none}
 .mount > *{pointer-events:auto}
-.stage[data-mode="acc"] .nav-btn{display:none}
 
 /* book */
 .book{position:relative;width:calc(var(--pw) * 2);height:calc(var(--pw) * 1.38);height:round(var(--pw) * 1.38,2px);perspective:2400px;transform:translateX(var(--shift,0));transition:transform .6s cubic-bezier(.4,.1,.2,1)}
@@ -186,7 +185,10 @@ a{color:inherit}
 .book .face.is-cover::after{background:linear-gradient(90deg,rgba(20,20,60,.12),transparent 6%)}
 .book .face.is-back::after{background:linear-gradient(270deg,rgba(20,20,60,.12),transparent 6%)}
 .leaf.turning .face{box-shadow:0 20px 40px -6px rgba(10,10,40,.55)}
-.bk-digital{--page-bg:#f7f6fd}.bk-traditional{--page-bg:#f6f3ea}.bk-fun{--page-bg:#fff9ef}
+.bk-portfolio,.bk-design{--page-bg:#f7f6fd}.bk-people{--page-bg:#f6f3ea}.bk-illustrations{--page-bg:#fff9ef}
+.soon{justify-content:center;text-align:center}
+.soon svg{width:64cqw}
+.soon p{margin:0;font:11cqw/1 var(--f-hand);transform:rotate(-2deg)}
 
 /* pages */
 .pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:3.5cqw;padding:9cqw 9cqw 13cqw;color:var(--ink);overflow:hidden}
@@ -231,36 +233,14 @@ a{color:inherit}
 .i-hand2{font:7.6cqw/.95 var(--f-hand);margin:auto 0 0;color:var(--indigo);transform:rotate(-1.5deg)}
 .notes .lines{flex:1;width:100%;background:repeating-linear-gradient(transparent 0 9cqw,rgba(128,128,224,.35) 9cqw calc(9cqw + 1px))}
 .back-cover{justify-content:flex-end;align-items:flex-start;gap:4cqw}
-.back-cover.c-digital{background:var(--night);color:var(--mint)}
-.back-cover.c-traditional{background:var(--cream)}
-.back-cover.c-fun{background:var(--peach)}
+.back-cover.c-portfolio{background:var(--night);color:var(--mint)}
+.back-cover.c-people{background:var(--cream)}
+.back-cover.c-design{background:var(--lav)}
+.back-cover.c-illustrations{background:var(--peach)}
 .bc-price{position:absolute;top:10cqw;right:9cqw;width:32cqw;aspect-ratio:1;border-radius:50%;border:.8cqw solid currentColor;display:grid;place-content:center;text-align:center;transform:rotate(12deg);font:4.4cqw/1.05 var(--f-body)}
 .bc-price b{font:13cqw/1 var(--f-hand);font-weight:400}
 .bc-text{font:5cqw/1.4 var(--f-body);margin:0}
 .bc-small{font:4cqw var(--f-body);margin:0;opacity:.75}
-
-/* accordion (everything) */
-.acc-scroll{width:100%;overflow-x:auto;overflow-y:hidden;padding-block:30px;scrollbar-color:rgba(201,199,243,.5) transparent}
-.acc-track{position:relative;width:var(--pw);height:calc(var(--pw) * 1.38);margin-left:calc(50% - var(--pw) / 2);perspective:2600px;perspective-origin:calc(var(--pw) / 2) 50%}
-.acc-spacer{position:absolute;left:0;top:0;height:1px;width:var(--pw);pointer-events:none}
-.acc-track.open .acc-spacer{width:calc(var(--pw) * var(--n) + 50vw - var(--pw) / 2)}
-.panel{position:absolute;top:0;left:0;width:var(--pw);height:100%;transform-style:preserve-3d;transform-origin:0 50%;transform:rotateY(var(--a,0deg));
-  transition:transform .9s cubic-bezier(.5,.05,.2,1) var(--d,0s)}
-.panel .panel{left:100%}
-.acc-track:not(.open) .panel.odd{--a:178deg}
-.acc-track:not(.open) .panel.even{--a:-178deg}
-.acc-track .face{--page-bg:#fbfaf7;box-shadow:none}
-.acc-track .panel.odd > .face.front::after{background:linear-gradient(90deg,rgba(20,20,60,.14),transparent 10%,transparent 88%,rgba(255,255,255,.25))}
-.acc-track .panel.even > .face.front::after{background:linear-gradient(90deg,rgba(255,255,255,.25),transparent 12%,transparent 90%,rgba(20,20,60,.14))}
-.acc-pg{gap:4cqw;padding:8cqw 8cqw 10cqw}
-.acc-pg .art{width:min(100%,calc(100cqw*var(--r)));aspect-ratio:var(--r);margin-block:auto;border:.9cqw solid var(--peri);box-shadow:0 0 0 .5cqw var(--ink)}
-.acc-cap{width:100%;display:grid;grid-template-columns:auto 1fr;gap:.5cqw 3cqw;align-items:baseline;font:5cqw/1.15 var(--f-body)}
-.acc-no{font:9cqw/1 var(--f-hand);color:var(--indigo);grid-row:span 2}
-.acc-cat{font:5.4cqw/1 var(--f-hand);color:var(--mint-line)}
-.acc-end{justify-content:center;gap:4cqw;text-align:center}
-.acc-end h4{font:14cqw/.85 var(--f-hand);font-weight:400;color:var(--indigo);margin:0}
-.acc-end p{margin:0;font:5cqw/1.4 var(--f-body)}
-.acc-end .i-hand2{margin:0}
 
 /* detail: one of Lisa's comic panels */
 .detail{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
@@ -286,7 +266,7 @@ a{color:inherit}
 @media (max-width:680px){
   .desk-head{grid-template-columns:1fr}
   .signpost{align-items:flex-start;padding-top:0}
-  .linefish.lf2{display:none}
+  .linefish{display:none}
 }
 @media (prefers-reduced-motion:reduce){
   .leaf,.panel,.book,.zine,.sticker,.art{transition-duration:.01s!important}
@@ -307,11 +287,11 @@ a{color:inherit}
 
 <main id="desk" class="stickable">
   <div class="linefish lf1" style="width:min(300px,40vw);left:38%;top:10px;--fr:-8deg" aria-hidden="true"></div>
-  <div class="linefish lf2" style="width:220px;right:2%;top:58%;--fr:14deg;animation-delay:-4s" aria-hidden="true"></div>
+  <div class="linefish lf2" style="width:220px;right:1%;top:72%;--fr:14deg;animation-delay:-4s" aria-hidden="true"></div>
   <div class="desk-inner">
     <header class="desk-head">
       <div class="ident">
-        <img class="logo" src="assets/logo.jpg" alt="Lisa">
+        <img class="logo" src="assets/lisa-zheng-logo.webp" alt="Lisa Zheng">
         <a class="home-fish" href="index.html" data-dive aria-label="Back to the homepage"><span aria-hidden="true" id="homeFish"></span>swim home</a>
         <div class="welcome inked">
           <p><b>hey! welcome!</b></p>
@@ -367,35 +347,35 @@ a{color:inherit}
 <script>
 /* =====================================================================
    YOUR CONTENT. One line per piece; the order here is the page order.
-   cat    which zine it goes in: digital, traditional or fun
+   cat    which zine it goes in: portfolio, illustrations, design or people
    file   assets/art/<file>.webp (big view) and <file>-page.webp (zine page)
    w, h   size of the big image, so nothing gets cropped
    Optional, shown only when filled in:
    year:2026, medium:'...', size:'...', desc:'...', note:'...'
    ===================================================================== */
 const CATS = {
-  digital:     {name:'Digital Art', label:'digital art'},
-  traditional: {name:'Traditional', label:'traditional'},
-  fun:         {name:'For Fun',     label:'for fun'},
-  all:         {name:'Everything',  label:'everything'}
+  portfolio:     {name:'Portfolio Pieces', label:'portfolio pieces'},
+  illustrations: {name:'Illustrations',    label:'illustrations'},
+  design:        {name:'Graphic Design',   label:'graphic design'},
+  people:        {name:'People Sketches',  label:'people sketches'}   /* empty for now: shows "coming soon" until a piece has cat:'people' */
 };
 const WORKS = [
-  {cat:'digital', file:'entrapment', title:'Entrapment', w:1132, h:1682},
-  {cat:'digital', file:'rescue', title:'Rescue', w:1256, h:1800},
-  {cat:'digital', file:'musical-chairs', title:'Musical Chairs', w:1800, h:1513},
-  {cat:'digital', file:'niceties', title:'Niceties', w:1257, h:1800},
-  {cat:'digital', file:'multitasking', title:'Multitasking', w:1800, h:1257},
-  {cat:'digital', file:'cookies', title:'Cookies', w:1800, h:1800},
-  {cat:'digital', file:'masc', title:'MASC', w:960, h:946},
-  {cat:'digital', file:'youtopia', title:'YOUTopia', w:1800, h:935},
-  {cat:'digital', file:'pi-day-26', title:'Pi Day 26', w:1257, h:1800},
-  {cat:'traditional', file:'unions-and-intersections', title:'Unions and Intersections', w:1286, h:1800},
-  {cat:'traditional', file:'when-women-write', title:'When Women Write', w:1800, h:704},
-  {cat:'traditional', file:'a-plea-for-student-safety', title:'A Plea for Student Safety', w:1800, h:1351},
-  {cat:'traditional', file:'paged-unturned', title:'Paged Unturned', w:1388, h:1800},
-  {cat:'fun', file:'conan-gray', title:'Conan Gray', w:1571, h:1800},
-  {cat:'fun', file:'mlp', title:'MLP', w:1800, h:832},
-  {cat:'fun', file:'beabadoobee', title:'beabadoobee', w:1532, h:1777}
+  {cat:'portfolio', file:'entrapment', title:'Entrapment', w:1132, h:1682},
+  {cat:'portfolio', file:'rescue', title:'Rescue', w:1256, h:1800},
+  {cat:'portfolio', file:'unions-and-intersections', title:'Unions and Intersections', w:1286, h:1800},
+  {cat:'portfolio', file:'musical-chairs', title:'Musical Chairs', w:1800, h:1513},
+  {cat:'portfolio', file:'niceties', title:'Niceties', w:1257, h:1800},
+  {cat:'portfolio', file:'when-women-write', title:'When Women Write', w:1800, h:704},
+  {cat:'portfolio', file:'a-plea-for-student-safety', title:'A Plea for Student Safety', w:1800, h:1351},
+  {cat:'portfolio', file:'paged-unturned', title:'Paged Unturned', w:1388, h:1800},
+  {cat:'illustrations', file:'conan-gray', title:'Conan Gray', w:1571, h:1800},
+  {cat:'illustrations', file:'mlp', title:'MLP', w:1800, h:832},
+  {cat:'illustrations', file:'cookies', title:'Cookies', w:1800, h:1800},
+  {cat:'illustrations', file:'multitasking', title:'Multitasking', w:1800, h:1257},
+  {cat:'illustrations', file:'beabadoobee', title:'beabadoobee', w:1532, h:1777},
+  {cat:'design', file:'masc', title:'MASC', w:960, h:946},
+  {cat:'design', file:'youtopia', title:'YOUTopia', w:1800, h:935},
+  {cat:'design', file:'pi-day-26', title:'Pi Day 26', w:1257, h:1800}
 ];
 
 /* ============================ helpers ============================ */
@@ -410,7 +390,7 @@ WORKS.forEach((w,i) => {
   w.i = i; w.r = w.w / w.h; w.wide = w.r > 1.8;
   w.full = `assets/art/${w.file}.webp`; w.src = `assets/art/${w.file}-page.webp`;
 });
-const worksIn = cat => cat === 'all' ? WORKS : WORKS.filter(w => w.cat === cat);
+const worksIn = cat => WORKS.filter(w => w.cat === cat);
 
 /* =========================== stickers =========================== */
 const starPath = (cx,cy,R,r,n=5) => Array.from({length:n*2}, (_,i) => { const a = i*Math.PI/n - Math.PI/2, rr = i%2 ? r : R; return `${(cx+Math.cos(a)*rr).toFixed(1)},${(cy+Math.sin(a)*rr).toFixed(1)}`; }).join(' ');
@@ -522,13 +502,15 @@ $('#soundBtn').addEventListener('click', e => {
 
 /* ============================ covers ============================ */
 const im = w => `<img src="${w.src}" alt="" draggable="false">`;
+/* a few loose heads and shoulders, as if someone had just started the page */
+const PEOPLE = `<svg viewBox="0 0 120 120" fill="none" stroke="#8080e0" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="5 5" aria-hidden="true"><circle cx="42" cy="44" r="15"/><path d="M16 96c2-24 12-33 26-33s24 9 26 33"/><circle cx="82" cy="54" r="12"/><path d="M74 72c14-6 28 2 31 24"/></svg>`;
 function coverHTML(cat){
   const ws = worksIn(cat), n = ws.length;
-  if (cat === 'digital') return `<div class="cover-in c-digital"><div class="c-top"><span>a zine</span><span>by lisa</span></div><h3 class="c-title">digital</h3><div class="c-art">${im(ws[0])}</div><div class="c-foot"><span>${n} pieces</span><span>★ made on screens</span></div></div>`;
-  if (cat === 'traditional') return `<div class="cover-in c-trad"><h3 class="c-title">traditional</h3><div class="c-paste">${im(ws[0])}<span class="tape t1"></span><span class="tape t2 mint"></span></div><div class="c-foot"><span>${n} pieces</span><span>no undo button</span></div></div>`;
-  if (cat === 'fun') return `<div class="cover-in c-fun"><h3 class="c-title c-outline">for fun!</h3><div class="c-blob">${im(ws[0])}</div><div class="c-foot">${n} pieces</div></div>`;
-  const pick = [worksIn('digital')[0], worksIn('traditional')[0], worksIn('digital')[1]].filter(Boolean);
-  return `<div class="cover-in c-all"><div class="c-top"><span>the whole lot</span><span>${n} pcs</span></div><h3 class="c-title"><span class="riso" data-t="every">every</span><br><span class="riso" data-t="thing">thing</span></h3><div class="c-strip">${pick.map(im).join('')}</div><div class="c-foot"><span>accordion fold</span><span>pull open →</span></div></div>`;
+  const foot = `<div class="c-foot"><span>${n ? n + ' pieces' : 'coming soon'}</span><span>by lisa</span></div>`;
+  if (cat === 'portfolio') return `<div class="cover-in c-portfolio"><h3 class="c-title">portfolio<br>pieces</h3><div class="c-art">${im(ws[0])}</div>${foot}</div>`;
+  if (cat === 'illustrations') return `<div class="cover-in c-illustrations"><h3 class="c-title c-outline">illustrations</h3><div class="c-blob">${im(ws[0])}</div>${foot}</div>`;
+  if (cat === 'design') return `<div class="cover-in c-design"><h3 class="c-title"><span class="riso" data-t="graphic">graphic</span><br><span class="riso" data-t="design">design</span></h3><div class="c-art">${im(ws[0])}</div>${foot}</div>`;
+  return `<div class="cover-in c-people"><h3 class="c-title">people<br>sketches</h3><div class="c-paste">${n ? im(ws[0]) : '<div class="c-blank">' + PEOPLE + '</div>'}<span class="tape t1"></span><span class="tape t2 mint"></span></div>${foot}</div>`;
 }
 
 /* ============================ pages ============================ */
@@ -544,7 +526,8 @@ function artBtn(w, inner){ return `<button class="art" data-i="${w.i}" style="--
 function pageHTML(p, idx, cat){
   const ws = worksIn(cat), c = CATS[cat];
   if (p.t === 'cover') return '';
-  if (p.t === 'intro') return `<div class="pg intro"><p class="i-k">this zine belongs to</p><p class="i-hand">whoever's holding it</p><h4 class="i-t">${c.name}</h4><ul class="i-list"><li><span>pieces</span><b>${ws.length}</b></li></ul><p class="i-hand2">tap a picture to see it big. click the page to turn →</p></div>`;
+  if (p.t === 'intro') return `<div class="pg intro"><p class="i-k">this zine belongs to</p><p class="i-hand">whoever's holding it</p><h4 class="i-t">${c.name}</h4><ul class="i-list"><li><span>pieces</span><b>${ws.length || 'coming soon'}</b></li></ul><p class="i-hand2">${ws.length ? 'tap a picture to see it big. ' : ''}click the page to turn →</p></div>`;
+  if (p.t === 'soon') return `<div class="pg soon">${PEOPLE}<p>sketches<br>coming soon</p><span class="pg-num">${idx}</span></div>`;
   if (p.t === 'notes') return `<div class="pg notes"><p class="i-hand" style="align-self:flex-start">notes:</p><div class="lines"></div><p class="i-hand2" style="margin:0">thanks for reading ★</p><span class="pg-num">${idx}</span></div>`;
   if (p.t === 'back') return `<div class="pg back-cover c-${cat}"><div class="bc-price"><b>free</b><span>zine!<br>take one</span></div><p class="bc-text">drawn by lisa.</p><p class="bc-small">© lisa</p></div>`;
   const w = p.w, hint = p.first ? '<span class="hint">tap me ↓</span>' : '';
@@ -565,6 +548,7 @@ function makeBook(cat){
   const ws = worksIn(cat), pages = [{t:'cover'}, {t:'intro'}];
   /* tall pieces can fill a dark page; wide ones run across two facing pages, which start on an odd page */
   let v = 0;
+  if (!ws.length) pages.push({t:'soon'});
   const queue = ws.slice();
   while (queue.length){
     const odd = pages.length % 2 === 1;
@@ -601,7 +585,7 @@ function makeBook(cat){
     clearTimeout(lf._t); lf._t = setTimeout(() => { lf.classList.remove('turning'); normalZ(lf, i); }, RM ? 20 : 880);
   }
   const api = {
-    mode: 'book', root, L, coverSlot: leaves[0].querySelector('.front'),
+    root, L, coverSlot: leaves[0].querySelector('.front'),
     get cur(){ return cur; },
     async go(n){
       n = Math.max(0, Math.min(L, n)); const gap = Math.abs(n - cur) > 1 ? (RM ? 0 : 130) : 0;
@@ -616,48 +600,17 @@ function makeBook(cat){
   return api;
 }
 
-/* ===================== accordion (everything) ===================== */
-function makeAcc(){
-  const N = WORKS.length + 2;
-  const root = el('div', 'acc-scroll'), track = el('div', 'acc-track'), spacer = el('div', 'acc-spacer');
-  track.style.setProperty('--n', N); track.append(spacer); root.append(track);
-  let parent = track; const panels = [];
-  for (let i = 0; i < N; i++){
-    const p = el('div', 'panel' + (i ? (i % 2 ? ' odd' : ' even') : ''));
-    const f = el('div', 'face front stickable'), b = el('div', 'face back stickable');
-    if (i === 0) f.classList.add('is-cover');
-    else if (i === N - 1) f.innerHTML = `<div class="pg acc-end"><h4>the end!</h4><p>that's everything, for now.<br>thanks for swimming by.</p><p>say hi:<br>lisa.zheng000@gmail.com</p><p class="i-hand2">fold it back up ↺</p></div>`;
-    else { const w = WORKS[i - 1]; f.innerHTML = `<div class="pg acc-pg">${artBtn(w)}<div class="acc-cap"><span class="acc-no">${String(i).padStart(2,'0')}</span><span>${esc(w.title)}</span><span class="acc-cat">${CATS[w.cat].label}</span></div></div>`; }
-    p.append(f, b); parent.append(p); parent = p; panels.push(p);
-  }
-  root.addEventListener('wheel', e => {
-    if (!track.classList.contains('open') || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return;
-    root.scrollLeft += e.deltaY; e.preventDefault();
-  }, { passive: false });
-  return {
-    mode: 'acc', root, coverSlot: panels[0].querySelector('.front'),
-    async open(){ panels.forEach((p, i) => p.style.setProperty('--d', (RM ? 0 : i * .04) + 's')); track.classList.add('open'); rustle(); },
-    async close(){
-      if (root.scrollLeft > 2){ root.scrollTo({ left: 0, behavior: RM ? 'auto' : 'smooth' }); for (let t = 0; t < 40 && root.scrollLeft > 2; t++) await sleep(25); root.scrollLeft = 0; }
-      panels.forEach((p, i) => p.style.setProperty('--d', (RM ? 0 : (N - 1 - i) * .03) + 's'));
-      track.classList.remove('open'); rustle(); await sleep(RM ? 30 : 900 + N * 30);
-    },
-    scrollBy(dir){ root.scrollBy({ left: dir * root.clientWidth * .6, behavior: 'smooth' }); },
-    label(){ return `${WORKS.length} pieces · scroll sideways →`; }
-  };
-}
-
 /* ============================ page ============================ */
 document.querySelectorAll('.linefish').forEach(n => n.innerHTML = lineFishSVG);
 $('#homeFish').innerHTML = fishSVG('#f5b766', '#26254a', false).replace('<svg ', '<svg style="transform:scaleX(-1)" ');
 const zineEls = {};
-[['digital', -5], ['traditional', 3], ['fun', -2], ['all', 4]].forEach(([cat, rot]) => {
+[['portfolio', -5], ['illustrations', 3], ['design', -2], ['people', 4]].forEach(([cat, rot]) => {
   const slot = el('div', 'zine-slot'), z = el('div', 'zine');
   z.dataset.cat = cat; z.dataset.rot = rot; z.style.setProperty('--rot', rot + 'deg');
   z.tabIndex = 0; z.setAttribute('role', 'button'); z.setAttribute('aria-label', `Open the ${CATS[cat].name} zine`);
-  const cover = el('div', 'cover stickable', coverHTML(cat) + (cat === 'all' ? '' : '<span class="staple s1"></span><span class="staple s2"></span>'));
+  const cover = el('div', 'cover stickable', coverHTML(cat) + '<span class="staple s1"></span><span class="staple s2"></span>');
   z.append(cover);
-  slot.append(z, el('div', 'zine-label', `${CATS[cat].label} <small>· ${worksIn(cat).length}</small>`));
+  slot.append(z, el('div', 'zine-label', `${CATS[cat].label} <small>· ${worksIn(cat).length || 'soon'}</small>`));
   $('#zines').append(slot); zineEls[cat] = z;
   z.addEventListener('click', e => { if (suppressClick || e.target.closest('.sticker')) return; openZine(cat); });
   z.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openZine(cat); } });
@@ -666,11 +619,11 @@ Object.keys(STICKERS).forEach(kind => {
   const b = el('button', 'sheet-item', STICKERS[kind].svg); b.dataset.kind = kind; b.setAttribute('aria-label', `Peel off ${kind} sticker`);
   $('#sheetGrid').append(b);
 });
-stick('star',   zineEls.digital.querySelector('.cover'), 86, 11, 14);
-stick('spark',  zineEls.digital.querySelector('.cover'), 14, 70, 0);
-stick('jelly',  zineEls.traditional.querySelector('.cover'), 82, 80, -8);
-stick('fish',   zineEls.fun.querySelector('.cover'), 30, 86, -10);
-stick('washi1', zineEls.all.querySelector('.cover'), 50, 1, -4);
+stick('star',   zineEls.portfolio.querySelector('.cover'), 88, 8, 14);
+stick('spark',  zineEls.portfolio.querySelector('.cover'), 14, 70, 0);
+stick('jelly',  zineEls.people.querySelector('.cover'), 84, 76, -8);
+stick('fish',   zineEls.illustrations.querySelector('.cover'), 28, 82, -10);
+stick('washi1', zineEls.design.querySelector('.cover'), 50, 1, -4);
 stick('crown',  $('.welcome'), 86, -4, 6);
 stick('moon',   desk, 95, 22, 10);
 stick('bubbles',desk, 5, 52, -12);
@@ -681,7 +634,7 @@ const btnPrev = $('#btnPrev'), btnNext = $('#btnNext'), pageLabel = $('#pageLabe
 function updateControls(){
   if (!current) return; const o = current.obj;
   pageLabel.textContent = o.label();
-  if (o.mode === 'book'){ btnPrev.disabled = o.cur === 0; btnNext.disabled = o.cur === o.L; }
+  btnPrev.disabled = o.cur === 0; btnNext.disabled = o.cur === o.L;
 }
 function flipT(fromRect, fromW, rot, toEl, liftEl){
   const to = toEl.getBoundingClientRect(), L = liftEl.getBoundingClientRect();
@@ -692,10 +645,10 @@ function flipT(fromRect, fromW, rot, toEl, liftEl){
 async function openZine(cat){
   if (busy || current) return; busy = true;
   const z = zineEls[cat], cover = z.querySelector('.cover');
-  const obj = books[cat] || (books[cat] = cat === 'all' ? makeAcc() : makeBook(cat));
+  const obj = books[cat] || (books[cat] = makeBook(cat));
   const from = z.getBoundingClientRect(), fromW = z.offsetWidth, rot = +z.dataset.rot;
   document.documentElement.classList.add('reading');
-  stage.hidden = false; stage.dataset.mode = obj.mode; $('#stageName').textContent = CATS[cat].name.toLowerCase();
+  stage.hidden = false; $('#stageName').textContent = CATS[cat].name.toLowerCase();
   mount.replaceChildren(obj.root); obj.coverSlot.append(cover); z.classList.add('away');
   current = { cat, obj, z, cover }; updateControls();
   surface.classList.remove('fade-out'); surface.classList.add('fade-in');
@@ -721,13 +674,13 @@ async function closeZine(){
   current = null; busy = false; z.focus({ preventScroll: true });
 }
 btnClose.addEventListener('click', closeZine);
-btnPrev.addEventListener('click', () => current && current.obj.prev && current.obj.prev());
-btnNext.addEventListener('click', () => current && current.obj.next && current.obj.next());
+btnPrev.addEventListener('click', () => current && current.obj.prev());
+btnNext.addEventListener('click', () => current && current.obj.next());
 surface.addEventListener('click', e => { if (!suppressClick && e.target === surface) closeZine(); });
 mount.addEventListener('click', e => {
   if (suppressClick || busy || !current || e.target.closest('.sticker')) return;
   const art = e.target.closest('.art'); if (art){ openDetail(WORKS[+art.dataset.i]); return; }
-  const o = current.obj; if (o.mode !== 'book') return;
+  const o = current.obj;
   const face = e.target.closest('.face'); if (!face) return;
   const leaf = +face.dataset.leaf;
   if (face.dataset.side === 'front' && leaf === o.cur) o.next();
@@ -751,8 +704,8 @@ detail.addEventListener('click', e => { if (e.target.closest('[data-close]')) cl
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape'){ if (!detail.hidden) closeDetail(); else closeZine(); return; }
   if (!current || !detail.hidden) return;
-  if (e.key === 'ArrowRight'){ e.preventDefault(); current.obj.next ? current.obj.next() : current.obj.scrollBy(1); }
-  if (e.key === 'ArrowLeft'){ e.preventDefault(); current.obj.prev ? current.obj.prev() : current.obj.scrollBy(-1); }
+  if (e.key === 'ArrowRight'){ e.preventDefault(); current.obj.next(); }
+  if (e.key === 'ArrowLeft'){ e.preventDefault(); current.obj.prev(); }
 });
 
 /* ===================== dive to / from the homepage ===================== */
