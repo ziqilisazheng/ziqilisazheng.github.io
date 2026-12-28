@@ -31,16 +31,12 @@ body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;
 #bar{position:fixed;display:flex;gap:8px;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top))}
 .btn{font:inherit;min-height:44px;background:rgba(10,10,40,.8);color:var(--mint);border:2px solid #4b6fc0;border-radius:12px;padding:4px 14px;cursor:pointer}
 .btn:hover{border-color:var(--mint)}.btn:active{transform:translateY(2px)}
-.btn:focus-visible,#cap a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
 #hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center;color:#fff;background:rgba(7,7,28,.82);border-radius:20px;pointer-events:none;transition:opacity .6s;padding:5px 16px}
 #tag{position:fixed;left:0;top:0;background:var(--ink);color:var(--mint);border:2px solid var(--mint);border-radius:10px;padding:2px 11px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
-#cap{position:fixed;left:50%;bottom:max(34px,env(safe-area-inset-bottom));transform:translate(-50%,24px) rotate(-1.5deg);opacity:0;visibility:hidden;transition:.4s cubic-bezier(.3,1.4,.5,1);background:var(--peach);border:3px solid var(--ink);border-radius:18px;padding:10px 18px 12px;width:max-content;max-width:min(420px,calc(100vw - 32px));box-shadow:4px 5px 0 var(--ink)}
-#cap.on{opacity:1;visibility:visible;transform:translate(-50%,0) rotate(-1.5deg)}
-#cap b{font:400 25px/1.1 'Gochi Hand',cursive;display:block}
-#cap a{color:var(--ink);display:inline-block;padding:6px 0}
-#veil{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none;transition:opacity .7s .7s}
+#veil{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none;transition:opacity .6s .45s}
 #veil.on{opacity:1}
-@media (prefers-reduced-motion:reduce){#cap,#veil,#hint{transition:none}}
+@media (prefers-reduced-motion:reduce){#veil,#hint{transition:none}}
 </style></head><body>
 <h1 class="sr">Lisa</h1>
 <canvas id="sea" aria-hidden="true"></canvas>
@@ -51,7 +47,6 @@ body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;
 <div id="bar"><button class="btn" id="replay">fold it up again</button></div>
 <div id="hint"></div>
 <div id="tag" aria-hidden="true"></div>
-<div id="cap" role="status"></div>
 <div id="veil"></div>
 
 <script>
@@ -89,33 +84,33 @@ const BOX = {
 };
 
 /* z: how far it stands in front of the back row (1000 = the scene's width).
-   bob: how much it floats. still: just scenery, it doesn't react to the pointer. go: the page it opens. */
+   bob: how much it floats. still: just scenery, it doesn't react to the pointer. go: the page of this site it opens. out: a link elsewhere. */
 const PIECES = [
-  {id:'easel',   z:0,   label:'easel', note:'the blank canvas, waiting.'},
-  {id:'bed',     z:40,  label:'fish dreams', note:'a digital piece.'},
-  {id:'phones',  z:75,  label:'headphones on', note:'a digital piece.'},
-  {id:'pool',    z:85, still:1,  label:'the pool', note:'where the socials swim.'},
-  {id:'logo',    z:100, bob:4, label:'lisa', note:'that’s me.'},
-  {id:'sign',    z:125, label:'art portfolio', note:'<a href="zine-portfolio.html">open the zines →</a>', go:'zine-portfolio.html'},
-  {id:'jelly',   z:140, still:1, bob:3, label:'jellyfish', note:'the jellyfish is my desk now.'},
-  {id:'welcome', z:150, label:'hey!', note:'welcome to my tunnel. have a look around.', text:'hey! welcome'},
-  {id:'laptop',  z:165, bob:3, label:'code + tech', note:'my CS projects will live here.'},
-  {id:'figure',  z:185, label:'me', note:'hi! this is where an about-me line goes.'},
-  {id:'eel',     z:200, bob:7, swim:9,  line:1, label:'dream eel', note:'swam out of the dream.'},
-  {id:'bottle',  z:210, bob:2, label:'starbucks ratings', note:'my very serious drink reviews.'},
-  {id:'insta',   z:215, bob:3, swim:5,  label:'instagram', note:'<a href="https://www.instagram.com/lisaazheng/">@lisaazheng →</a>'},
-  {id:'twit',    z:235, bob:3, swim:-6, label:'twitter', note:'<a href="https://twitter.com/lisathing">@lisathing →</a>'},
-  {id:'email',   z:225, bob:3, swim:5,  label:'email', note:'<a href="mailto:lisa.zheng000@gmail.com">lisa.zheng000@gmail.com</a>'},
-  {id:'scaly',   z:250, bob:8, swim:-12, line:1, label:'dream fish', note:'swam out of the dream.'},
-  {id:'crown',   z:240, bob:4, label:'star crown', note:'little stars hovering over my head.'},
-  {id:'goggle',  z:290, bob:8, swim:10, line:1, label:'dream fish', note:'floats closest to you.'},
+  {id:'easel',   z:0,   label:'easel'},
+  {id:'bed',     z:40,  label:'fish dreams'},
+  {id:'phones',  z:75,  label:'headphones on'},
+  {id:'pool',    z:85, still:1,  label:'the pool'},
+  {id:'logo',    z:100, bob:4, label:'lisa'},
+  {id:'sign',    z:125, label:'art portfolio', go:'zine-portfolio.html'},
+  {id:'jelly',   z:140, still:1, bob:3, label:'jellyfish'},
+  {id:'welcome', z:150, label:'hey!', text:'hey! welcome'},
+  {id:'laptop',  z:165, bob:3, label:'code + tech'},
+  {id:'figure',  z:185, label:'me'},
+  {id:'eel',     z:200, bob:7, swim:9,  line:1, label:'dream eel'},
+  {id:'bottle',  z:210, bob:2, label:'starbucks ratings'},
+  {id:'insta',   z:215, bob:3, swim:5,  label:'instagram', out:'https://www.instagram.com/lisaazheng/'},
+  {id:'twit',    z:235, bob:3, swim:-6, label:'twitter', out:'https://twitter.com/lisathing'},
+  {id:'email',   z:225, bob:3, swim:5,  label:'lisa.zheng000@gmail.com', out:'mailto:lisa.zheng000@gmail.com'},
+  {id:'scaly',   z:250, bob:8, swim:-12, line:1, label:'dream fish'},
+  {id:'crown',   z:240, bob:4, label:'star crown'},
+  {id:'goggle',  z:290, bob:8, swim:10, line:1, label:'dream fish'},
 ];
 /* On tall screens the same pieces are restacked: how far each one moves. */
 const TALL = {logo:[10,8], bed:[4,70], goggle:[20,60], eel:[0,70], scaly:[60,40], welcome:[0,72], bottle:[455,-150],
   laptop:[-425,322], jelly:[-425,322], figure:[-425,322], crown:[-425,322], easel:[-420,480], sign:[-440,490],
   pool:[-500,560], insta:[-500,560], twit:[-500,560], email:[-500,560], phones:[-232,690]};
 
-const room = $('#room'), cam = $('#cam'), world = $('#world'), book = $('#book'), cap = $('#cap'), tag = $('#tag'), hint = $('#hint');
+const room = $('#room'), cam = $('#cam'), world = $('#world'), book = $('#book'), tag = $('#tag'), hint = $('#hint');
 const [leafR, leafL] = book.children;
 
 for (const L of PIECES){
@@ -239,14 +234,13 @@ function hitAt(x, y){
 }
 function show(L){
   hint.style.opacity = 0; focus = L;
-  if (!L){ cap.classList.remove('on'); wake(); return; }
-  cap.innerHTML = `<b>${L.label}</b>${L.note}`; cap.classList.add('on'); wake();
-  if (L.go) setTimeout(() => { if (focus === L) dive(L.go); }, RM ? 600 : 1300);
+  wake(); if (!L) return;
+  if (L.go) dive(L.go);
 }
 /* glide down the tunnel, then open the next page */
 function dive(url){
-  diving = 1; cap.classList.remove('on'); $('#veil').classList.add('on');
-  setTimeout(() => { location.href = url; }, RM ? 100 : 1500);
+  diving = 1; $('#veil').classList.add('on');
+  setTimeout(() => { location.href = url; }, RM ? 100 : 1100);
   setTimeout(surface, 5000);
 }
 function surface(){ if (!diving) return; diving = 0; $('#veil').classList.remove('on'); focus = null; wake(); }
@@ -260,9 +254,12 @@ room.addEventListener('pointerleave', () => { hover = null; });
 room.addEventListener('click', e => {
   if (diving) return;
   const L = e.detail === 0 ? e.target.closest('.piece')?._piece : hitAt(e.clientX, e.clientY);
+  if (L?.out){                                              /* opened by a real link, so browsers allow it */
+    const a = document.createElement('a'); a.href = L.out; if (!L.out.startsWith('mailto')){ a.target = '_blank'; a.rel = 'noopener'; }
+    document.body.append(a); a.click(); a.remove(); return;
+  }
   show(L && L !== focus ? L : null);
 });
-cap.addEventListener('click', e => { const a = e.target.closest('a'); if (a && focus?.go){ e.preventDefault(); dive(focus.go); } });
 addEventListener('keydown', e => { if (e.key === 'Escape') show(null); });
 $('#replay').onclick = () => { show(null); t0 = performance.now(); };
 $('#replay').hidden = RM;
