@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pop-up Homepage</title>
+<meta name="claude:search" content="An illustrated personal homepage built as a pop-up book inside a pixel-art aquarium tunnel. Hand-drawn paper cut-outs stand up from an open book while pixel fish, a manta ray and a whale shark swim over the glass arch. Hover or tap a cut-out to fly to it and follow its link; the sign leads to an art portfolio of zines.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--paper:#fffdf8;--ink:#26254a;--indigo:#4b4fb4;--peach:#f5b766;--mint:#a3f2dc;--night:#14143a}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#sea{position:fixed;inset:0;width:100%;height:100%;image-rendering:pixelated}
+#room{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#cam{position:relative;perspective-origin:50% 22%}
+#world,.layer{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 22%;will-change:transform;pointer-events:none}
+.piece{position:absolute;padding:0;border:0;background:none;font:inherit;color:inherit;pointer-events:auto;cursor:inherit;will-change:transform;-webkit-tap-highlight-color:transparent;outline:none}
+.piece img{display:block;width:100%;height:100%;-webkit-user-drag:none;pointer-events:none}
+.piece span{position:absolute;inset:0 0 6%;display:grid;place-items:center;font:400 calc(var(--u)*37) 'Gochi Hand',cursive;transform:rotate(-1.5deg)}
+.piece:focus-visible{outline:3px dashed var(--mint);outline-offset:4px;border-radius:12px}
+/* the open book the cut-outs stand on */
+#book{position:absolute;left:0;width:100%;transform-style:preserve-3d;transform-origin:50% 0;pointer-events:none}
+.leaf{position:absolute;top:0;width:50%;height:100%;background:var(--paper);transform-style:preserve-3d}
+.leaf.l{left:0;transform-origin:100% 50%;border-radius:10px 0 0 10px;background:linear-gradient(270deg,#b9b8dd 0,#e9e8f4 5%,#fffdf8 22%,#fffdf8 88%,#ecebf6)}
+.leaf.r{left:50%;transform-origin:0 50%;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#b9b8dd 0,#e9e8f4 5%,#fffdf8 22%,#fffdf8 88%,#ecebf6)}
+.leaf::after{content:'';position:absolute;inset:14% 6% 34%;background:radial-gradient(closest-side,rgba(75,79,180,.34),rgba(75,79,180,0))}
+.edge{position:absolute;left:0;width:100%;top:100%;height:calc(var(--u)*24);transform-origin:50% 0;transform:rotateX(-90deg);background:repeating-linear-gradient(#fffdf8 0 2px,#c9c7e8 2px 3px);border-bottom:calc(var(--u)*7) solid var(--indigo)}
+#bar{position:fixed;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top))}
+.btn{font:inherit;min-height:44px;background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);border-radius:12px;padding:4px 14px;cursor:pointer;box-shadow:2px 3px 0 var(--ink)}
+.btn:active{transform:translate(2px,3px);box-shadow:none}
+.btn:focus-visible,#cap a:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+#hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center;color:#fff;background:rgba(20,20,58,.82);border-radius:20px;pointer-events:none;transition:opacity .6s;padding:5px 16px}
+#tag{position:fixed;left:0;top:0;background:var(--ink);color:var(--mint);border:2px solid var(--mint);border-radius:10px;padding:2px 11px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
+#cap{position:fixed;left:50%;bottom:max(34px,env(safe-area-inset-bottom));transform:translate(-50%,24px) rotate(-1.5deg);opacity:0;visibility:hidden;transition:.4s cubic-bezier(.3,1.4,.5,1);background:var(--peach);border:3px solid var(--ink);border-radius:18px;padding:10px 18px 12px;width:max-content;max-width:min(420px,calc(100vw - 32px));box-shadow:4px 5px 0 var(--ink)}
+#cap.on{opacity:1;visibility:visible;transform:translate(-50%,0) rotate(-1.5deg)}
+#cap b{font:400 25px/1.1 'Gochi Hand',cursive;display:block}
+#cap a{color:var(--ink);display:inline-block;padding:6px 0}
+#veil{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none;transition:opacity .7s .7s}
+#veil.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#cap,#veil,#hint{transition:none}}
+</style></head><body>
+<h1 class="sr">Lisa</h1>
+<canvas id="sea" aria-hidden="true"></canvas>
+<div id="room"><div id="cam"><div id="world">
+  <div id="book" aria-hidden="true"><div class="leaf r"><div class="edge"></div></div><div class="leaf l"><div class="edge"></div></div></div>
+</div></div></div>
+<div id="bar"><button class="btn" id="replay">fold it up again</button></div>
+<div id="hint"></div>
+<div id="tag" aria-hidden="true"></div>
+<div id="cap" role="status"></div>
+<div id="veil"></div>
+
+<script>
+{
+const $ = s => document.querySelector(s);
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH = matchMedia('(hover: none)').matches;
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+
+/* =====================================================================
+   1. THE POP-UP BOOK
+   Every piece is its own transparent image in assets/cut/. To swap in a
+   cleaner one (say, a Procreate layer), replace the file of that name.
+   BOX is where it sits in the 1200 x 859 drawing: left, top, width, height.
+   ===================================================================== */
+const BOX = {
+  bed:[16.7, 61.7, 448.3, 429.1],
+  welcome:[0.0, 412.4, 274.0, 113.5],
+  goggle:[213.5, 0.0, 242.5, 154.3],
+  eel:[214.4, 107.8, 235.2, 174.8],
+  scaly:[347.9, 70.6, 248.2, 185.0],
+  logo:[1.6, 0.0, 163.3, 78.0],
+  laptop:[429.1, 298.9, 186.6, 183.7],
+  jelly:[431.6, 407.5, 198.4, 432.4],
+  figure:[570.8, 227.8, 245.8, 597.8],
+  crown:[597.8, 268.7, 188.2, 89.4],
+  easel:[705.5, 64.5, 279.3, 455.3],
+  sign:[809.7, 366.2, 323.8, 242.1],
+  pool:[747.6, 502.2, 446.3, 354.4],
+  insta:[857.0, 623.5, 268.7, 110.6],
+  twit:[956.7, 685.5, 185.8, 87.8],
+  email:[866.0, 738.6, 215.2, 87.8],
+  phones:[242.5, 472.0, 216.4, 296.4],
+  bottle:[14.7, 513.6, 229.1, 205.0]
+};
+
+/* z: how far it stands in front of the back row (1000 = the scene's width).
+   bob: how much it floats. go: the page it opens. */
+const PIECES = [
+  {id:'easel',   z:0,   label:'easel', note:'the blank canvas, waiting.'},
+  {id:'bed',     z:40,  label:'fish dreams', note:'a digital piece.'},
+  {id:'phones',  z:75,  label:'headphones on', note:'a digital piece.'},
+  {id:'pool',    z:85,  label:'the pool', note:'where the socials swim.'},
+  {id:'logo',    z:100, bob:4, label:'lisa', note:'that’s me.'},
+  {id:'sign',    z:125, label:'art portfolio', note:'<a href="zine-portfolio.html">open the zines →</a>', go:'zine-portfolio.html'},
+  {id:'jelly',   z:140, bob:3, label:'jellyfish', note:'the jellyfish is my desk now.'},
+  {id:'welcome', z:150, label:'hey!', note:'welcome to my tunnel. have a look around.', text:'hey! welcome'},
+  {id:'laptop',  z:165, bob:3, label:'code + tech', note:'my CS projects will live here.'},
+  {id:'figure',  z:185, label:'me', note:'hi! this is where an about-me line goes.'},
+  {id:'eel',     z:200, bob:7, swim:9,  line:1, label:'dream eel', note:'swam out of the dream.'},
+  {id:'bottle',  z:210, bob:2, label:'starbucks ratings', note:'my very serious drink reviews.'},
+  {id:'insta',   z:215, bob:3, swim:5,  label:'instagram', note:'<a href="https://instagram.com/">instagram →</a>'},
+  {id:'twit',    z:235, bob:3, swim:-6, label:'twitter', note:'<a href="https://twitter.com/">twitter →</a>'},
+  {id:'email',   z:225, bob:3, swim:5,  label:'email', note:'<a href="mailto:hello@yourname.com">hello@yourname.com</a>'},
+  {id:'scaly',   z:250, bob:8, swim:-12, line:1, label:'dream fish', note:'swam out of the dream.'},
+  {id:'crown',   z:240, bob:4, label:'star crown', note:'little stars hovering over my head.'},
+  {id:'goggle',  z:290, bob:8, swim:10, line:1, label:'dream fish', note:'floats closest to you.'},
+];
+/* On tall screens the same pieces are restacked: how far each one moves. */
+const TALL = {logo:[10,8], bed:[4,70], goggle:[20,60], eel:[0,70], scaly:[60,40], welcome:[0,72], bottle:[455,-150],
+  laptop:[-425,322], jelly:[-425,322], figure:[-425,322], crown:[-425,322], easel:[-420,480], sign:[-440,490],
+  pool:[-500,560], insta:[-500,560], twit:[-500,560], email:[-500,560], phones:[-232,690]};
+
+const room = $('#room'), cam = $('#cam'), world = $('#world'), book = $('#book'), cap = $('#cap'), tag = $('#tag'), hint = $('#hint');
+const [leafR, leafL] = book.children;
+
+for (const L of PIECES){
+  const layer = document.createElement('div'), b = document.createElement('button'), img = new Image();
+  layer.className = 'layer'; b.className = 'piece'; b.type = 'button'; b.setAttribute('aria-label', L.label);
+  img.alt = ''; img.draggable = false; b.append(img);
+  if (L.text){ const s = document.createElement('span'); s.textContent = L.text; b.append(s); }
+  layer.append(b); world.append(layer);
+  Object.assign(L, {layer, b, img, lift:0, bob:L.bob || 0, swim:L.swim || 0}); b._piece = L;
+  b.addEventListener('focus', () => { if (b.matches(':focus-visible')) hover = L; });
+  b.addEventListener('blur', () => { if (hover === L) hover = null; });
+  L.ready = new Promise(res => { img.onload = () => { alphaMap(L); res(); }; img.onerror = res; });
+  img.src = `assets/cut/${L.id}.webp`;
+}
+/* a small map of which parts of a piece are solid, so clicks go through the gaps */
+function alphaMap(L){
+  try {
+    const w = L.mw = Math.ceil(L.img.naturalWidth / 4), h = L.mh = Math.ceil(L.img.naturalHeight / 4);
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', {willReadFrequently:true}); x.drawImage(L.img, 0, 0, w, h);
+    const d = x.getImageData(0, 0, w, h).data, min = L.line ? 110 : 140;
+    L.solid = Uint8Array.from({length:w * h}, (_, i) => d[i * 4 + 3] > min);
+  } catch { L.solid = null; }   /* opened straight from disk: the whole rectangle counts */
+}
+
+/* ---------- sizing ---------- */
+let W = 1200, H = 859, FLOOR = 846, SW = 0, SH = 0, P = 0, U = 1;
+const OY = .22;
+function size(){
+  const vw = innerWidth, vh = innerHeight, tall = vw / vh < .8;
+  [W, H, FLOOR] = tall ? [700, 1440, 1424] : [1200, 859, 846];
+  SW = tall ? Math.min(vw * .94, vh * .86 * W / H) : Math.min(vw * .86, vh * .8 * W / H, 1500);
+  U = SW / W; SH = H * U; P = Math.max(SW, SH * .8) * 1.7;
+  cam.style.cssText = `width:${SW}px;height:${SH}px;perspective:${P}px;margin-top:${tall ? -SH * .01 : -SH * .03}px;--u:${U}px`;
+  for (const L of PIECES){
+    const [x, y, w, h] = BOX[L.id], [dx, dy] = tall ? TALL[L.id] : [0, 0];
+    L.box = [x + dx, y + dy, w, h];
+    L.b.style.cssText = `left:${(x + dx) * U}px;top:${(y + dy) * U}px;width:${w * U}px;height:${h * U}px;transform-origin:50% ${(FLOOR - y - dy) * U}px`;
+  }
+  const depth = tall ? 620 : 560;
+  book.style.top = FLOOR * U + 'px'; book.style.height = depth * U + 'px'; book.style.left = -W * .03 * U + 'px'; book.style.width = W * 1.06 * U + 'px';
+  bookZ = -150 * U;
+  seaSize();
+}
+
+/* ---------- motion ---------- */
+let bookZ = 0, hover = null, focus = null, t0 = 0, mx = 0, my = 0, lastMove = -1e9, diving = 0, started = false;
+const camS = {rx:0, ry:0, zc:0, fx:0, fy:0}, camT = {...camS};
+const smooth = t => { t = clamp(t, 0, 1); return t * t * t * (t * (t * 6 - 15) + 10); };
+/* rises, leans a touch too far, settles */
+const settle = t => t <= 0 ? 0 : 1 - Math.exp(-4.2 * t) * (Math.cos(5.2 * t) + .8 * Math.sin(5.2 * t));
+
+function pose(now, dt){
+  const t = RM ? 99 : (now - t0) / 1000, z1 = SW / 1000, ox = SW / 2, oy = SH * OY;
+  const idle = now - lastMove > 3000, s = now / 1000;
+  if (focus){
+    const [x, y, w, h] = focus.box.map(v => v * U), z = focus.z * z1;
+    const A = Math.min(.66 * innerWidth / w, .52 * innerHeight / h, 2.6);
+    camT.zc = (P - z) * (1 - 1 / A) ;
+    camT.fx = x + w / 2 - ox; camT.fy = y + h / 2 - oy - (SH * .44 - oy) / A;
+    camT.ry = mx * 5; camT.rx = -my * 3;
+  } else {
+    camT.fx = camT.fy = camT.zc = 0;
+    camT.ry = idle && !RM ? Math.sin(s / 2.8) * 8 : mx * 14;
+    camT.rx = idle && !RM ? 2 + Math.sin(s / 3.9) * 2 : 2 - my * 6;
+  }
+  if (diving){ camT.zc = P * .8; camT.rx = camT.ry = 0; }
+  const k = RM ? 1 : 1 - Math.exp(-dt * (diving ? 2 : 5.5));
+  for (const p in camS) camS[p] += (camT[p] - camS[p]) * k;
+  const open = smooth(t / 1.5), tip = 1 - smooth(t / 1.9);
+  world.style.transform = `translateZ(${camS.zc}px) rotateX(${camS.rx - tip * 16}deg) rotateY(${camS.ry}deg) translate(${-camS.fx}px,${-camS.fy}px)`;
+  book.style.transform = `translateZ(${bookZ}px) rotateX(90deg)`;
+  leafL.style.transform = `rotateY(${(1 - open) * 179}deg)`;
+  PIECES.forEach((L, i) => {
+    const up = RM ? 1 : settle(t - 1.05 - i * .085), a = clamp(up * 5, 0, 1), on = L === focus || (L === hover && !focus);
+    L.lift += ((on ? 34 : 0) - L.lift) * (RM ? 1 : 1 - Math.exp(-dt * 9));
+    const zb = L.z * z1 * clamp(up, 0, 1.2), f = RM ? 0 : clamp(up, 0, 1) * U;
+    const dy = Math.sin(s * 1.1 + i * 1.7) * L.bob * f, dx = Math.sin(s * .45 + i) * L.swim * f;
+    L.layer.style.transform = `translateZ(${zb + L.lift * z1}px) scale(${(P - zb) / P}) translate(${dx}px,${dy}px)`;
+    L.b.style.transform = Math.abs(up - 1) < .0005 ? '' : `rotateX(${(1 - up) * 86}deg) scaleY(${.4 + .6 * Math.min(1, up)})`;
+    L.b.style.opacity = a;
+  });
+  /* name tag above whatever is pointed at */
+  if (hover && !focus && !diving){
+    const r = hover.b.getBoundingClientRect(), w = tag.offsetWidth;
+    if (tag.textContent !== hover.label) tag.textContent = hover.label;
+    tag.style.transform = `translate(${clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8)}px,${clamp(r.top - 30, 8, innerHeight - 40)}px)`;
+    tag.style.opacity = 1;
+  } else tag.style.opacity = 0;
+}
+
+/* ---------- pointer and keys ---------- */
+function hitAt(x, y){
+  for (const el of document.elementsFromPoint(x, y)){
+    const L = el._piece; if (!L) continue;
+    if (!L.solid) return L;
+    const r = el.getBoundingClientRect(), u = Math.floor((x - r.left) / r.width * L.mw), v = Math.floor((y - r.top) / r.height * L.mh);
+    if (L.solid[clamp(v, 0, L.mh - 1) * L.mw + clamp(u, 0, L.mw - 1)]) return L;
+  }
+  return null;
+}
+function show(L){
+  hint.style.opacity = 0; focus = L;
+  if (!L){ cap.classList.remove('on'); wake(); return; }
+  cap.innerHTML = `<b>${L.label}</b>${L.note}`; cap.classList.add('on'); wake();
+  if (L.go) setTimeout(() => { if (focus === L) dive(L.go); }, RM ? 600 : 1300);
+}
+/* glide down the tunnel, then open the next page */
+function dive(url){
+  diving = 1; cap.classList.remove('on'); $('#veil').classList.add('on');
+  setTimeout(() => { location.href = url; }, RM ? 100 : 1500);
+  setTimeout(surface, 5000);
+}
+function surface(){ if (!diving) return; diving = 0; $('#veil').classList.remove('on'); focus = null; wake(); }
+addEventListener('pageshow', e => { if (e.persisted) surface(); });
+room.addEventListener('pointermove', e => {
+  if (e.pointerType === 'touch') return;
+  mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; lastMove = performance.now();
+  hover = hitAt(e.clientX, e.clientY); room.style.cursor = hover ? 'pointer' : 'default'; wake();
+});
+room.addEventListener('pointerleave', () => { hover = null; });
+room.addEventListener('click', e => {
+  if (diving) return;
+  const L = e.detail === 0 ? e.target.closest('.piece')?._piece : hitAt(e.clientX, e.clientY);
+  show(L && L !== focus ? L : null);
+});
+cap.addEventListener('click', e => { const a = e.target.closest('a'); if (a && focus?.go){ e.preventDefault(); dive(focus.go); } });
+addEventListener('keydown', e => { if (e.key === 'Escape') show(null); });
+$('#replay').onclick = () => { show(null); t0 = performance.now(); };
+$('#replay').hidden = RM;
+hint.textContent = TOUCH ? 'tap a piece to fly to it' : 'move to look around, click a piece to fly to it';
+
+/* =====================================================================
+   2. THE AQUARIUM TUNNEL
+   A small picture (one dot = PX screen pixels) blown up without smoothing.
+   You stand inside a glass tube of radius 1, looking along z. For each dot
+   we follow the line of sight: it meets the floor, a rib or glass, and
+   through the glass you see water. Fish are only drawn beyond the glass.
+   ===================================================================== */
+const sea = $('#sea'), sx = sea.getContext('2d');
+const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+const rgb = (r, g, b) => (255 << 24 | b << 16 | g << 8 | r) >>> 0;
+const WATER = ['#15153c','#1b1d50','#252a69','#303984','#3f4d9f','#5367b8','#6b86cd','#86a9dd','#a2cfe6','#c6f1ea'].map(hex);
+const WATER32 = WATER.map(c => rgb(...c));
+const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v / 16 - .47);
+const GLASS_FLOOR = -.72, RIB = .8;
+let LW = 0, LH = 0, PX = 4, FOC = 0, image, px32, depth, kind;
+
+function seaSize(){
+  PX = innerWidth < 700 ? 3 : Math.max(4, Math.round(innerWidth / 360));
+  LW = Math.ceil(innerWidth / PX); LH = Math.ceil(innerHeight / PX);
+  sea.width = LW; sea.height = LH; image = sx.createImageData(LW, LH);
+  px32 = new Uint32Array(image.data.buffer); depth = new Float32Array(LW * LH); kind = new Uint8Array(LW * LH);
+  FOC = LW > LH ? Math.max(LW * .5, LH * .8) : LH * .46;
+}
+
+/* pixel fish made from the three fish in the drawing. 1 outline, 2 shade, 3 belly, 4 back */
+const SPR = {
+  insta:[".......................................12111", "...................................122442111", "...........................11...12241122211.", "...................1222444222222444424221...", ".............111224444444444444444444421....", "..........1222444444444444444444424444221...", ".......112444444444444444444442221112442111.", "....1121333333333333333333221......112322221", "..121232233333333333333211............122111", ".1221133133333333333221.....................", "133211331333333333221.......................", "123323332333333221..........................", "..122223222222211...........................", "........11222221............................", "...........11221............................"],
+  twit:["..............211.............", "..............44444...........", "...........44444444444444212..", ".........22444444444444242124.", "....22444444444444444444242242", "12222233333333333333333323332.", "..11233332333333333333333332..", "....3231.....112222222221.....", "...2232.......................", "...222........................", "...11........................."],
+  email:[".22122............................", "4421244211222221..................", ".222444442444222..................", ".22444444444444................1..", "..2444444444444444442.......244...", "...233333333333333333332212222....", "....13333333333333333333333221....", "......223333333333333333333121....", ".........1222222222222211112221...", "..........2222.............12222..", ".............2...............22221"]
+};
+const FACES = {insta:-1, twit:1, email:-1};           /* which way each one looks */
+const COATS = {
+  peach:   ['#5a4a86','#c98a72','#ffd9a0','#f5b766'],
+  mint:    ['#23406e','#4aa3a0','#d2fff0','#8fe8d2'],
+  lavender:['#2b2c6e','#6f70c4','#e4e2ff','#a9a8ec'],
+  blue:    ['#1c2158','#3d55ae','#a5c4f2','#6484d6'],
+}, coat = {};
+for (const k in COATS) coat[k] = COATS[k].map(hex);
+/* things far away take on the colour of the water */
+const HAZE = [58, 74, 156];
+const fog = (c, z) => { const a = clamp((z - 2.5) / 9, 0, .75), q = Math.round(a * 6) / 6; return rgb(...c.map((v, i) => Math.round(v + (HAZE[i] - v) * q))); };
+
+let seed = 7; const rnd = (a = 1, b = 0) => { seed = (seed * 16807) % 2147483647; return b + (a - b) * seed / 2147483647; };
+const fish = [];
+const kinds = Object.keys(SPR), coats = ['blue','lavender','mint','blue','lavender','peach'];
+/* over the arch, from one wall to the other */
+for (let i = 0; i < 16; i++) fish.push({path:'arch', r:rnd(2.1, 1.22), z:rnd(6.5, 2.1), a:rnd(1), v:rnd(.045, .02) * (i % 2 ? 1 : -1), len:rnd(.8, .45), s:kinds[i % 3], c:coats[i % 6], p:rnd(9)});
+/* alongside you, down the length of the tunnel */
+for (let i = 0; i < 10; i++) fish.push({path:'along', x:(i % 2 ? 1 : -1) * rnd(1.9, 1.25), y:rnd(.9, -.35), a:rnd(1), v:rnd(.05, .025) * (i % 3 ? 1 : -1), len:rnd(.85, .5), s:kinds[i % 3], c:coats[(i + 2) % 6], p:rnd(9)});
+/* two little schools */
+for (let g = 0; g < 2; g++) for (let i = 0; i < 13; i++) fish.push({path:'arch', r:1.35 + g * .25 + rnd(.3), z:3.1 + g * 1.4 + rnd(.8), a:g * .5 + rnd(.11), v:g ? -.034 : .04, len:.2, s:'twit', c:g ? 'mint' : 'peach', p:rnd(9)});
+const jellies = Array.from({length:6}, (_, i) => ({x:(i % 2 ? 1 : -1) * rnd(2.3, 1.35), z:rnd(4.6, 2.2), a:rnd(1), v:rnd(.02, .011), s:rnd(.24, .15), p:rnd(6)}));
+const kelp = Array.from({length:22}, (_, i) => ({x:(i % 2 ? 1 : -1) * rnd(2.6, 1.12), z:rnd(7, 1.5), h:rnd(1.25, .45), p:rnd(6), w:rnd(.05, .028)})).sort((a, b) => b.z - a.z);
+const bubbles = Array.from({length:26}, (_, i) => ({x:(i % 2 ? 1 : -1) * rnd(2, 1.1), z:rnd(5, 1.6), a:rnd(1), v:rnd(.16, .07), p:rnd(6)}));
+
+let cx = 0, cy = 0, travel = 0;
+const put = (x, y, z, c) => { if (x < 0 || y < 0 || x >= LW || y >= LH) return; const i = y * LW + x; if (kind[i] !== 1 && depth[i] < z) px32[i] = c; };
+
+/* a sprite stretched between where its nose and tail land on screen */
+function drawFish(f, nose, tail, t){
+  const rows = SPR[f.s], h = rows.length, w = rows[0].length, z = (nose[2] + tail[2]) / 2;
+  if (nose[2] < .8 || tail[2] < .8) return;
+  const nx = cx + nose[0] / nose[2] * FOC, ny = cy - nose[1] / nose[2] * FOC, tx = cx + tail[0] / tail[2] * FOC, ty = cy - tail[1] / tail[2] * FOC;
+  let ax = nx - tx, ay = ny - ty; const L = Math.hypot(ax, ay); if (L < 2) return; ax /= L; ay /= L;
+  const T = f.len * h / w / z * FOC * 1.05, up = ax < 0 ? -1 : 1, mxx = (nx + tx) / 2, myy = (ny + ty) / 2, R = Math.ceil(L / 2 + T);
+  const pal = f.pal && f.pz === Math.round(z * 2) ? f.pal : (f.pz = Math.round(z * 2), f.pal = coat[f.c].map(c => fog(c, z)));
+  const flip = FACES[f.s] < 0;
+  for (let y = Math.max(0, Math.round(myy - R)); y <= Math.min(LH - 1, myy + R); y++) for (let x = Math.max(0, Math.round(mxx - R)); x <= Math.min(LW - 1, mxx + R); x++){
+    const dx = x + .5 - mxx, dy = y + .5 - myy, a = (dx * ax + dy * ay) / L + .5;     /* 0 tail, 1 nose */
+    if (a < 0 || a >= 1) continue;
+    const wag = Math.sin(t * 7 * (.35 / f.len) + f.p + a * 4) * (1 - a) * (1 - a) * .28;
+    const b = (-dx * ay + dy * ax) * up / T + .5 + wag; if (b < 0 || b >= 1) continue;
+    const c = rows[b * h | 0][(flip ? 1 - a : a) * (w - .01) | 0];
+    if (c !== '.') put(x, y, z, pal[c - 1]);
+  }
+}
+/* big swimmers seen from underneath, gliding over the glass at height y */
+function drawAbove(y, zc, xc, size, dir, t, tex, pal){
+  const y0 = Math.max(0, Math.floor(cy - y / Math.max(.9, zc - size * 1.6) * FOC)), y1 = Math.min(cy - 1, cy - y / (zc + size * 1.6) * FOC);
+  const cols = pal.map(c => fog(c, zc));
+  for (let j = y0; j <= y1; j++){
+    const z = y * FOC / (cy - j - .5), v = (z - zc) / size * dir, X = xc * FOC / z + cx, half = size * 1.3 * FOC / z;
+    for (let i = Math.max(0, Math.floor(X - half)); i <= Math.min(LW - 1, X + half); i++){
+      const c = tex(((i + .5 - cx) * z / FOC - xc) / size, v, t); if (c >= 0) put(i, j, z, cols[c]);
+    }
+  }
+}
+const manta = (u, v, t) => {
+  const flap = .86 + .14 * Math.sin(t * 1.5), a = Math.abs(u) / flap;
+  if (Math.abs(u) < .035 && v < -.3 && v > -1.35) return 0;
+  if (a > 1.05) return -1;
+  const front = .42 - .5 * Math.pow(a, 1.5) - (a < .1 ? .06 : 0) + (a > .1 && a < .2 ? .16 : 0), back = -.42 + .3 * a - .32 * a * a * a;
+  if (v > front || v < back) return -1;
+  if (v > front - .06 || v < back + .05 || a > .92) return 0;
+  if (a > .13 && a < .27 && v > -.12 && v < .16 && ((v + 1) * 18 | 0) % 2) return 1;
+  return a > .55 ? 1 : 2;
+};
+const shark = (u, v, t) => {
+  const s = u - Math.sin(t * 1.6 + v * 2.2) * .1 * clamp(.5 - v, 0, 1.6), a = Math.abs(s);
+  const body = v > 1.15 || v < -1.15 ? 0 : .27 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(v - .25) / 1.42, 2.6)), .8) * (v > .85 ? 1 - (v - .85) * 1.1 : 1);
+  const fin = v > .1 - (a - .2) * .9 && v < .46 - (a - .2) * 1.05 && a < .72, tailF = v < -1.02 && v > -1.42 && a < (-v - 1) * 1.05 && a > (-v - 1.2) * 1.2;
+  if (a < body){ if (v > .98 && v < 1.03 && a < .13) return 0; if (a > body - .05) return 0;
+    return a > .1 && ((v * 11 + 40 | 0) + (a * 14 | 0)) % 3 === 0 && ((v * 22 + 80 | 0) % 2) ? 3 : a > .17 ? 1 : 2; }
+  return fin || tailF ? (a > .6 ? 0 : 1) : -1;
+};
+const BELLY = {manta:['#2a2d70','#8f93d8','#dcdcf8'].map(hex), shark:['#252c66','#5f7cc6','#b4cdf0','#e9f7fb'].map(hex)};
+
+function paint(t){
+  const sway = RM ? 0 : 1, ca = t * .55;
+  cx = LW / 2 - camS.ry * LW * .0045; cy = LH * .55 + camS.rx * LH * .005;
+  /* water, glass and ribs */
+  const top = Math.ceil(cy);
+  for (let y = 0; y < LH; y++){
+    const dy = (cy - y - .5) / FOC, by = (y & 3) << 2;
+    for (let x = 0; x < LW; x++){
+      const i = y * LW + x, dx = (x + .5 - cx) / FOC, d2 = dx * dx + dy * dy, zc = 1 / Math.sqrt(d2 + 1e-6);
+      if (dy < 0 && GLASS_FLOOR / dy < zc){ kind[i] = 1; continue; }
+      depth[i] = zc; kind[i] = 0;
+      let v;
+      if (dy >= 0){
+        /* looking up at the light on the surface */
+        const zs = 2.9 / (dy + .02), xs = dx * zs, near = clamp(1.25 - zs / 17, 0, 1);
+        const w = Math.sin(xs * 1.9 + ca + Math.sin(zs * 1.3 - ca)) + Math.sin(zs * 2.1 - ca * 1.3 + Math.sin(xs * 1.6 + ca * .8));
+        const c = 1 - Math.abs(w) * .5;
+        v = .27 + dy * .3 + near * c * c * c * .42;
+      } else v = .3 + dy * .2;
+      /* slanting shafts of sun */
+      const sh = (dx + .25 + (1.3 - dy) * .28) / (1.75 - dy), beam = Math.sin(sh * 19 + ca * .35) + Math.sin(sh * 31 - ca * .5);
+      if (beam > .7) v += (beam - .7) * .13 * clamp(dy + .75, 0, 1);
+      /* the far end of the tunnel glows */
+      v += .34 * Math.exp(-d2 * 15);
+      if (dy < 0 && d2 > .0001){
+        const zb = 1.02 / -dy;  /* sand outside the glass */
+        const sand = clamp(1.1 - zb / 8, 0, 1); if (zb > zc) v += sand * (.13 + .07 * Math.sin(dx * zb * 7 + Math.sin(zb * 5 + ca)));
+      }
+      const q = clamp(v * 10 + BAYER[by | x & 3] * .9, 0, 9.99) | 0;
+      px32[i] = WATER32[q];
+    }
+  }
+  /* sea life, far to near */
+  for (const k of kelp){
+    const c1 = fog([38, 86, 120], k.z), c2 = fog([70, 140, 150], k.z), n = Math.ceil(k.h / k.z * FOC), base = -1.02;
+    for (let j = 0; j < n; j++){
+      const h = j / n, X = cx + (k.x + Math.sin(t * .9 * sway + k.p + h * 3.4) * .1 * h) / k.z * FOC, Y = Math.round(cy - (base + h * k.h) / k.z * FOC);
+      const leaf = (.5 + .5 * Math.sin(h * k.h * 30 + k.p)) * (1 - h * .6), w = Math.max(1, Math.round(k.w * (1 + leaf * 2.4) / k.z * FOC));
+      for (let a = 0; a < w; a++) put(Math.round(X - w / 2 + a), Y, k.z, a < w * .4 ? c2 : c1);
+    }
+  }
+  const go = [];
+  for (const f of fish){
+    const a = ((f.a + f.v * t) % 1 + 1) % 1, dir = Math.sign(f.v);
+    if (f.path === 'arch'){
+      const th = Math.PI * (1.28 - 1.56 * a), d = f.len / 2 / f.r * dir, r = f.r + Math.sin(t * .8 + f.p) * .05;
+      const at = q => [Math.cos(q) * r, Math.sin(q) * r, f.z];
+      go.push([f.z, () => drawFish(f, at(th - d), at(th + d), t)]);
+    } else {
+      const z = 9.5 - 8.5 * a, y = f.y + Math.sin(t * .7 + f.p) * .06;
+      go.push([z, () => drawFish(f, [f.x, y, z - f.len / 2 * dir], [f.x * 1.02, y, z + f.len / 2 * dir], t)]);
+    }
+  }
+  for (const j of jellies) go.push([j.z, () => {
+    const a = (j.a + j.v * t) % 1, y = -1 + a * 3.2, s = j.s / j.z * FOC, pulse = 1 + .12 * Math.sin(t * 2.2 + j.p), X = cx + (j.x + Math.sin(t * .4 + j.p) * .1) / j.z * FOC, Y = cy - y / j.z * FOC;
+    const c = [fog([240, 236, 255], j.z), fog([170, 168, 236], j.z), fog([163, 242, 220], j.z)];
+    for (let v = -Math.ceil(s); v <= 0; v++){ const w = Math.sqrt(Math.max(0, 1 - v * v / s / s)) * s * pulse; for (let u = -Math.floor(w); u <= w; u++) put(Math.round(X + u), Math.round(Y + v / pulse), j.z, Math.abs(u) > w - 1.2 || v > -1 ? c[0] : (u + v * 2 & 3) ? c[1] : c[2]); }
+    for (let k = -2; k <= 2; k++) for (let v = 1; v < s * (2.4 - Math.abs(k) * .3); v++) put(Math.round(X + k * s * .36 + Math.sin(v * .5 + k - t * 2.4) * 1.4), Math.round(Y + v), j.z, k & 1 ? c[2] : c[0]);
+  }]);
+  const mz = (t * .42 + 3) % 17, sz = 15 - (t * .3 + 9) % 19;
+  go.push([mz, () => drawAbove(1.28, mz, .55 + Math.sin(t * .2) * .3, .95, 1, t, manta, BELLY.manta)]);
+  go.push([sz, () => drawAbove(1.7, sz, -.75, 1.7, -1, t, shark, BELLY.shark)]);
+  go.sort((a, b) => b[0] - a[0]).forEach(g => g[1]());
+  const bub = rgb(214, 244, 246);
+  for (const b of bubbles){
+    const a = (b.a + b.v * t) % 1, X = Math.round(cx + (b.x + Math.sin(t * 2 + b.p) * .03) / b.z * FOC), Y = Math.round(cy - (-1 + a * 3) / b.z * FOC);
+    put(X, Y, b.z, bub); if (b.z < 3){ put(X + 1, Y - 1, b.z, bub); put(X - 1, Y - 1, b.z, bub); put(X, Y - 2, b.z, bub); }
+  }
+  /* ribs and the light they catch */
+  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++){
+    const i = y * LW + x; if (kind[i] === 1) continue;
+    const z = depth[i], q = ((z + travel) / RIB) % 1, wide = .1;
+    if (z > 11) continue;
+    if (q < wide){
+      const s = q / wide, dx = (x + .5 - cx) / FOC * z, lit = dx * -.35 + (cy - y) / FOC * z * .65;   /* sun from up left */
+      const tone = s < .28 ? .62 + lit * .3 : s > .8 ? .02 : .2 + lit * .16;
+      px32[i] = WATER32[clamp((tone + .22 * clamp(z / 8, 0, 1)) * 10 + BAYER[(y & 3) << 2 | x & 3] * .8, 0, 9) | 0];
+    } else {
+      /* a long soft reflection on the curve of the glass */
+      const ang = Math.atan2(cy - y, x - cx); if (ang > 2.2 && ang < 2.32 && (x + y & 1) && z < 7) px32[i] = WATER32[7];
+      else if (ang > .72 && ang < .76 && (x + y & 1) && z < 7) px32[i] = WATER32[6];
+    }
+  }
+  /* polished floor: a dim mirror of the tunnel, with light strips along each side */
+  for (let y = top; y < LH; y++){
+    const dy = (cy - y - .5) / FOC, z = GLASS_FLOOR / dy, my2 = Math.round(2 * cy - y);
+    for (let x = 0; x < LW; x++){
+      const i = y * LW + x; if (kind[i] !== 1) continue;
+      const X = (x + .5 - cx) / FOC * z, aX = Math.abs(X);
+      if (aX > .57 && aX < .6){ px32[i] = ((z + travel) * 5 | 0) % 2 ? rgb(163, 242, 220) : rgb(86, 160, 178); continue; }
+      if (aX >= .6){ px32[i] = WATER32[aX > .67 ? 1 : 3]; continue; }
+      const wob = Math.round(Math.sin(y * 1.3 + ca * 2) * 1.2), m = px32[clamp(my2, 0, LH - 1) * LW + clamp(x + wob, 0, LW - 1)], seam = ((z + travel) / RIB) % 1 < .02;
+      const g = seam ? .3 : .5; px32[i] = rgb((m & 255) * g + 10, (m >> 8 & 255) * g + 8, (m >> 16 & 255) * g + 24);
+    }
+  }
+  sx.putImageData(image, 0, 0);
+}
+
+/* ---------- run ---------- */
+let last = 0, lastSea = -1e9, still = 0;
+function frame(now){
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (diving && !RM) travel += dt * diving * (diving = Math.min(9, diving + dt * 6));
+  pose(now, dt);
+  if (now - lastSea > 32){ paint(RM ? 12 : now / 1000 + 20); lastSea = now; }
+  if (!RM || --still > 0) requestAnimationFrame(frame);
+}
+/* with reduced motion the page only redraws when something changes */
+function wake(){ if (!RM || !started) return; const idle = still <= 0; still = 3; lastSea = -1e9; if (idle) requestAnimationFrame(frame); }
+size(); addEventListener('resize', () => { size(); wake(); });
+paint(RM ? 12 : 20);
+Promise.race([Promise.all(PIECES.map(L => L.ready)), new Promise(r => setTimeout(r, 6000))]).then(() => {
+  started = true; last = t0 = performance.now(); still = 3; requestAnimationFrame(frame);
+});
+}
+</script>
+</body></html>
