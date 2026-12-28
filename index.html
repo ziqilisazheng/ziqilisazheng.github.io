@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Pop-up Homepage</title>
-<meta name="claude:search" content="An illustrated personal homepage built as a pop-up book inside a dark, moody, painted aquarium tunnel lit in cyan and violet. Hand-drawn paper cut-outs stand up from an open book while orange and coral pixel fish, jellyfish and a manta ray drift over the glass arch. Hover or tap a cut-out to fly to it and follow its link; the sign leads to an art portfolio of zines.">
+<meta name="claude:search" content="An illustrated personal homepage built as a pop-up book inside a dark, moody, painted aquarium tunnel lit in cyan and violet. Hand-drawn paper cut-outs stand up from an open book while orange and coral pixel fish and slow manta rays drift over the glass arch. Hover or tap a cut-out to fly to it and follow its link; the sign leads to an art portfolio of zines.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
@@ -13,7 +13,7 @@ body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #sea,#paint{position:fixed;inset:0;width:100%;height:100%}#sea{image-rendering:pixelated}
 #room{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-#cam{position:relative;perspective-origin:50% 22%}
+#cam{position:relative;opacity:0;perspective-origin:50% 22%}
 #world,.layer{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 22%;will-change:transform;pointer-events:none}
 .piece{position:absolute;padding:0;border:0;background:none;font:inherit;color:inherit;pointer-events:auto;cursor:inherit;will-change:transform;-webkit-tap-highlight-color:transparent;outline:none}
 .piece canvas,.piece img{position:absolute;inset:0;width:100%;height:100%;max-width:none;-webkit-user-drag:none;pointer-events:none}
@@ -26,7 +26,7 @@ body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;
 .leaf.l{left:0;transform-origin:100% 50%;border-radius:10px 0 0 10px;background:linear-gradient(270deg,#1d1c4e 0,#4d5aa6 6%,#6683c2 30%,#86b2da 80%,#6a9ac8)}
 .leaf.r{left:50%;transform-origin:0 50%;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#1d1c4e 0,#4b4a99 6%,#6e69b8 26%,#544a99 70%,#332b6b)}
 .leaf::after{content:'';position:absolute;inset:14% 6% 34%;background:radial-gradient(closest-side,rgba(10,10,44,.6),rgba(10,10,44,0))}
-.edge{position:absolute;left:0;width:100%;top:100%;height:calc(var(--u)*24);transform-origin:50% 0;transform:rotateX(-90deg);background:repeating-linear-gradient(#5d62ad 0 2px,#34357a 2px 3px);border-bottom:calc(var(--u)*7) solid #15154a}
+.edge{position:absolute;left:0;width:100%;top:100%;height:calc(var(--u)*24);transform-origin:50% 0;transform:rotateX(-90deg);background:repeating-linear-gradient(#5d62ad 0 2px,#34357a 2px 3px);border-bottom:calc(var(--u)*7) solid #34357a}
 [hidden]{display:none!important}
 #bar{position:fixed;display:flex;gap:8px;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top))}
 .btn{font:inherit;min-height:44px;background:rgba(10,10,40,.8);color:var(--mint);border:2px solid #4b6fc0;border-radius:12px;padding:4px 14px;cursor:pointer}
@@ -89,15 +89,15 @@ const BOX = {
 };
 
 /* z: how far it stands in front of the back row (1000 = the scene's width).
-   bob: how much it floats. go: the page it opens. */
+   bob: how much it floats. still: just scenery, it doesn't react to the pointer. go: the page it opens. */
 const PIECES = [
   {id:'easel',   z:0,   label:'easel', note:'the blank canvas, waiting.'},
   {id:'bed',     z:40,  label:'fish dreams', note:'a digital piece.'},
   {id:'phones',  z:75,  label:'headphones on', note:'a digital piece.'},
-  {id:'pool',    z:85,  label:'the pool', note:'where the socials swim.'},
+  {id:'pool',    z:85, still:1,  label:'the pool', note:'where the socials swim.'},
   {id:'logo',    z:100, bob:4, label:'lisa', note:'that’s me.'},
   {id:'sign',    z:125, label:'art portfolio', note:'<a href="zine-portfolio.html">open the zines →</a>', go:'zine-portfolio.html'},
-  {id:'jelly',   z:140, bob:3, label:'jellyfish', note:'the jellyfish is my desk now.'},
+  {id:'jelly',   z:140, still:1, bob:3, label:'jellyfish', note:'the jellyfish is my desk now.'},
   {id:'welcome', z:150, label:'hey!', note:'welcome to my tunnel. have a look around.', text:'hey! welcome'},
   {id:'laptop',  z:165, bob:3, label:'code + tech', note:'my CS projects will live here.'},
   {id:'figure',  z:185, label:'me', note:'hi! this is where an about-me line goes.'},
@@ -121,6 +121,7 @@ const [leafR, leafL] = book.children;
 for (const L of PIECES){
   const layer = document.createElement('div'), b = document.createElement('button'), img = new Image();
   layer.className = 'layer'; b.className = 'piece'; b.type = 'button'; b.setAttribute('aria-label', L.label);
+  if (L.still){ b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
   img.alt = ''; img.draggable = false; b.append(img);
   if (L.text){ const s = document.createElement('span'); s.textContent = L.text; b.append(s); }
   layer.append(b); world.append(layer);
@@ -203,6 +204,7 @@ function pose(now, dt){
   const k = RM ? 1 : 1 - Math.exp(-dt * (diving ? 2 : 5.5));
   for (const p in camS) camS[p] += (camT[p] - camS[p]) * k;
   const open = smooth(t / 1.5), tip = 1 - smooth(t / 1.9);
+  cam.style.opacity = RM ? 1 : smooth(t / .6);                /* the book fades in as it starts to open */
   world.style.transform = `translateZ(${camS.zc}px) rotateX(${camS.rx - tip * 16}deg) rotateY(${camS.ry}deg) translate(${-camS.fx}px,${-camS.fy}px)`;
   book.style.transform = `translateZ(${bookZ}px) rotateX(90deg)`;
   leafL.style.transform = `rotateY(${(1 - open) * 179}deg)`;
@@ -229,9 +231,9 @@ function pose(now, dt){
 function hitAt(x, y){
   for (const el of document.elementsFromPoint(x, y)){
     const L = el._piece; if (!L) continue;
-    if (!L.solid) return L;
+    if (!L.solid) return L.still ? null : L;
     const r = el.getBoundingClientRect(), u = Math.floor((x - r.left) / r.width * L.mw), v = Math.floor((y - r.top) / r.height * L.mh);
-    if (L.solid[clamp(v, 0, L.mh - 1) * L.mw + clamp(u, 0, L.mw - 1)]) return L;
+    if (L.solid[clamp(v, 0, L.mh - 1) * L.mw + clamp(u, 0, L.mw - 1)]) return L.still ? null : L;
   }
   return null;
 }
@@ -324,7 +326,6 @@ for (let i = 0; i < 3; i++) fish.push({path:'along', x:(i % 2 ? 1 : -1) * rnd(1.
 for (let i = 0; i < 16; i++) fish.push({path:'arch', r:rnd(1.9, 1.16), z:rnd(4.8, 1.9), a:i / 16 + rnd(.04), v:rnd(.02, .012), len:rnd(.3, .16), s:kinds[i % 3], c:['orange','coral','orange','cobalt','pink','cyan','orange','violet'][i % 8], p:rnd(9)});
 /* one little school */
 for (let i = 0; i < 9; i++) fish.push({path:'arch', r:1.35 + rnd(.25), z:3.1 + rnd(.6), a:rnd(.1), v:.028, len:.2, s:'twit', c:'orange', p:rnd(9)});
-const jellies = Array.from({length:3}, (_, i) => ({x:(i % 2 ? 1 : -1) * rnd(2.3, 1.45), z:rnd(4.4, 2.4), a:i / 3 + rnd(.1), v:rnd(.02, .011), s:rnd(.24, .15), p:rnd(6)}));
 const kelp = Array.from({length:22}, (_, i) => ({x:(i % 2 ? 1 : -1) * rnd(2.6, 1.12), z:rnd(7, 1.5), h:rnd(1.25, .45), p:rnd(6), w:rnd(.05, .028)})).sort((a, b) => b.z - a.z);
 const bubbles = Array.from({length:12}, (_, i) => ({x:(i % 2 ? 1 : -1) * rnd(2, 1.1), z:rnd(5, 1.6), a:rnd(1), v:rnd(.16, .07), p:rnd(6)}));
 
@@ -351,13 +352,14 @@ function drawFish(f, nose, tail, t){
   }
 }
 /* big swimmers seen from underneath, gliding over the glass at height y */
-function drawAbove(y, zc, xc, size, dir, t, tex, pal){
+function drawAbove(y, zc, xc, size, turn, t, tex, pal){          /* turn: 0 swims away from you, + to the right */
+  const hx = Math.sin(turn), hz = Math.cos(turn);
   const y0 = Math.max(0, Math.floor(cy - y / Math.max(.9, zc - size * 1.6) * FOC)), y1 = Math.min(cy - 1, cy - y / (zc + size * 1.6) * FOC);
   const cols = pal.map(c => fog(c, zc));
   for (let j = y0; j <= y1; j++){
-    const z = y * FOC / (cy - j - .5), v = (z - zc) / size * dir, X = xc * FOC / z + cx, half = size * 1.3 * FOC / z;
+    const z = y * FOC / (cy - j - .5), dz = (z - zc) / size, X = xc * FOC / z + cx, half = size * 1.6 * FOC / z;
     for (let i = Math.max(0, Math.floor(X - half)); i <= Math.min(LW - 1, X + half); i++){
-      const c = tex(((i + .5 - cx) * z / FOC - xc) / size, v, t); if (c >= 0) put(i, j, z, cols[c]);
+      const dx = ((i + .5 - cx) * z / FOC - xc) / size, c = tex(dx * hz - dz * hx, dx * hx + dz * hz, t); if (c >= 0) put(i, j, z, cols[c]);
     }
   }
 }
@@ -436,14 +438,11 @@ function life(t, ca){
       go.push([z, () => drawFish(f, [f.x, y, z - f.len / 2 * dir], [f.x * 1.02, y, z + f.len / 2 * dir], t)]);
     }
   }
-  for (const j of jellies) go.push([j.z, () => {
-    const a = (j.a + j.v * t) % 1, y = -1 + a * 3.2, s = j.s / j.z * FOC, pulse = 1 + .12 * Math.sin(t * 2.2 + j.p), X = cx + (j.x + Math.sin(t * .4 + j.p) * .1) / j.z * FOC, Y = cy - y / j.z * FOC;
-    const c = (j.x < 0 ? [[206, 244, 255], [64, 150, 214], [120, 232, 230]] : [[206, 178, 250], [98, 68, 176], [226, 110, 178]]).map(c => fog(c, j.z));
-    for (let v = -Math.ceil(s); v <= 0; v++){ const w = Math.sqrt(Math.max(0, 1 - v * v / s / s)) * s * pulse; for (let u = -Math.floor(w); u <= w; u++) put(Math.round(X + u), Math.round(Y + v / pulse), j.z, Math.abs(u) > w - 1.2 || v > -1 ? c[0] : (u + v * 2 & 3) ? c[1] : c[2]); }
-    for (let k = -2; k <= 2; k++) for (let v = 1; v < s * (2.4 - Math.abs(k) * .3); v++) put(Math.round(X + k * s * .36 + Math.sin(v * .5 + k - t * 2.4) * 1.4), Math.round(Y + v), j.z, k & 1 ? c[2] : c[0]);
-  }]);
-  const mz = (t * .42 + 3) % 17;
-  go.push([mz, () => drawAbove(1.28, mz, .55 + Math.sin(t * .2) * .3, .95, 1, t, manta, BELLY.manta)]);
+  /* two manta rays take turns gliding across, over the glass */
+  for (let k = 0; k < 2; k++){
+    const a = (t / 34 + k / 2) % 1 / .62, side = k ? -1 : 1, size = k ? .7 : .9, z = (k ? 2.7 : 2.2) + a * .5;
+    if (a < 1) go.push([z, () => drawAbove(1.28, z, (a * 2 - 1) * side * (cx / FOC * z + size * 1.6), size, side * 1.25, t + k * 2, manta, BELLY.manta)]);
+  }
   go.sort((a, b) => b[0] - a[0]).forEach(g => g[1]());
   const bub = rgb(120, 214, 226);
   for (const b of bubbles){
