@@ -32,11 +32,9 @@ body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;
 .btn{font:inherit;min-height:44px;background:rgba(10,10,40,.8);color:var(--mint);border:2px solid #4b6fc0;border-radius:12px;padding:4px 14px;cursor:pointer}
 .btn:hover{border-color:var(--mint)}.btn:active{transform:translateY(2px)}
 .btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-#hint{position:fixed;bottom:max(14px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);text-align:center;color:#fff;background:rgba(7,7,28,.82);border-radius:20px;pointer-events:none;transition:opacity .6s;padding:5px 16px}
-#tag{position:fixed;left:0;top:0;background:var(--ink);color:var(--mint);border:2px solid var(--mint);border-radius:10px;padding:2px 11px;pointer-events:none;opacity:0;transition:opacity .15s;white-space:nowrap}
 #veil{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none;transition:opacity .6s .45s}
 #veil.on{opacity:1}
-@media (prefers-reduced-motion:reduce){#veil,#hint{transition:none}}
+@media (prefers-reduced-motion:reduce){#veil{transition:none}}
 </style></head><body>
 <h1 class="sr">Lisa</h1>
 <canvas id="sea" aria-hidden="true"></canvas>
@@ -45,8 +43,6 @@ body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;
   <div id="book" aria-hidden="true"><div class="leaf r"><div class="edge"></div></div><div class="leaf l"><div class="edge"></div></div></div>
 </div></div></div>
 <div id="bar"><button class="btn" id="replay">fold it up again</button></div>
-<div id="hint"></div>
-<div id="tag" aria-hidden="true"></div>
 <div id="veil"></div>
 
 <script>
@@ -110,7 +106,7 @@ const TALL = {logo:[10,8], bed:[4,70], goggle:[20,60], eel:[0,70], scaly:[60,40]
   laptop:[-425,322], jelly:[-425,322], figure:[-425,322], crown:[-425,322], easel:[-420,480], sign:[-440,490],
   pool:[-500,560], insta:[-500,560], twit:[-500,560], email:[-500,560], phones:[-232,690]};
 
-const room = $('#room'), cam = $('#cam'), world = $('#world'), book = $('#book'), tag = $('#tag'), hint = $('#hint');
+const room = $('#room'), cam = $('#cam'), world = $('#world'), book = $('#book');
 const [leafR, leafL] = book.children;
 
 for (const L of PIECES){
@@ -213,13 +209,6 @@ function pose(now, dt){
     L.b.style.transform = Math.abs(up - 1) < .0005 ? '' : `rotateX(${(1 - up) * 86}deg) scaleY(${.4 + .6 * Math.min(1, up)})`;
     L.b.style.opacity = a;
   });
-  /* name tag above whatever is pointed at */
-  if (hover && !focus && !diving){
-    const r = hover.b.getBoundingClientRect(), w = tag.offsetWidth;
-    if (tag.textContent !== hover.label) tag.textContent = hover.label;
-    tag.style.transform = `translate(${clamp(r.left + r.width / 2 - w / 2, 8, innerWidth - w - 8)}px,${clamp(r.top - 30, 8, innerHeight - 40)}px)`;
-    tag.style.opacity = 1;
-  } else tag.style.opacity = 0;
 }
 
 /* ---------- pointer and keys ---------- */
@@ -233,7 +222,7 @@ function hitAt(x, y){
   return null;
 }
 function show(L){
-  hint.style.opacity = 0; focus = L;
+  focus = L;
   wake(); if (!L) return;
   if (L.go) dive(L.go);
 }
@@ -263,7 +252,6 @@ room.addEventListener('click', e => {
 addEventListener('keydown', e => { if (e.key === 'Escape') show(null); });
 $('#replay').onclick = () => { show(null); t0 = performance.now(); };
 $('#replay').hidden = RM;
-hint.textContent = TOUCH ? 'tap a piece to fly to it' : 'move to look around, click a piece to fly to it';
 
 /* =====================================================================
    2. THE AQUARIUM TUNNEL
