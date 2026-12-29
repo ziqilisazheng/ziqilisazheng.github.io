@@ -1,37 +1,44 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Pop-up Homepage</title>
-<meta name="claude:search" content="An illustrated personal homepage built as a pop-up book inside a dark, moody, painted aquarium tunnel lit in cyan and violet. Hand-drawn paper cut-outs stand up from an open book while orange and coral pixel fish and slow manta rays drift over the glass arch. Hover or tap a cut-out to fly to it and follow its link; the sign leads to an art portfolio of zines.">
+<meta name="claude:search" content="An illustrated personal homepage built as a pop-up book on a painted beach in cool, soft daylight: a big pale cloud, a curved periwinkle bay, dune grass and weathered posts. Hand-drawn paper cut-outs stand up from an open book while pixel sandpipers run from the waves and back. An optional sound button plays waves and distant gulls. A poem is handwritten across the open book. Hover or tap a cut-out to fly to it and follow its link; the easel leads to an art portfolio, the headphones and the spilled cup to a night beach of favourite music, drinks and books.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&family=Patrick+Hand&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Jost:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--paper:#fffdf8;--ink:#26254a;--indigo:#4b4fb4;--peach:#f5b766;--mint:#a3f2dc;--night:#070716}
+:root{color-scheme:light;--paper:#fffdf8;--ink:#26254a;--indigo:#4b4fb4;--peach:#f5b766;--mint:#a3f2dc;--night:#070716}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;color:var(--ink)}
+body{background:#c9d6ec;font:300 16px/1.4 Jost,'Century Gothic',system-ui,sans-serif;letter-spacing:.01em;color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#sea,#paint{position:fixed;inset:0;width:100%;height:100%}#sea{image-rendering:pixelated}
+#dune{will-change:transform;pointer-events:none}#dune canvas{position:absolute;left:0;bottom:0;transform-origin:50% 100%;will-change:transform}
+#sea,#paint,#dune{position:fixed;inset:0;width:100%;height:100%}#sea{image-rendering:pixelated}
 #room{position:fixed;inset:0;display:grid;place-items:center;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 #cam{position:relative;opacity:0;perspective-origin:50% 22%}
 #world,.layer{position:absolute;inset:0;transform-style:preserve-3d;transform-origin:50% 22%;will-change:transform;pointer-events:none}
 .piece{position:absolute;padding:0;border:0;background:none;font:inherit;color:inherit;pointer-events:auto;cursor:inherit;will-change:transform;-webkit-tap-highlight-color:transparent;outline:none}
 .piece canvas,.piece img{position:absolute;inset:0;width:100%;height:100%;max-width:none;-webkit-user-drag:none;pointer-events:none}
 .piece canvas+img{opacity:0;transition:opacity .35s}.piece.lit img{opacity:1}
-.piece span{position:absolute;inset:0 0 6%;display:grid;place-items:center;font:400 calc(var(--u)*37) 'Gochi Hand',cursive;transform:rotate(-1.5deg)}
-.piece:focus-visible{outline:3px dashed var(--mint);outline-offset:4px;border-radius:12px}
+.piece span{position:absolute;inset:0 0 6%;display:grid;place-items:center;font-weight:300;font-size:calc(var(--u)*33);letter-spacing:.02em;transform:rotate(-1.5deg)}
+/* the welcome card: greeting and bio. Its paper is assets/cut/welcome.webp, so a new drawing can replace that file */
+.piece .bio{inset:13% 10% 12%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;place-items:normal;text-align:left;transform:none;color:#1f2050;font-weight:400;font-size:calc(var(--u)*var(--k,1)*17.6);line-height:1.3;letter-spacing:0}
+.bio b{font-weight:300;font-size:1.62em;line-height:1.15;letter-spacing:.01em;margin-bottom:.2em}.bio i{font-style:normal}.bio i+i{margin-top:.28em}
+/* the poem, written across the open book */
+#verse{position:absolute;pointer-events:none}
+.piece:focus-visible{outline:3px dashed var(--indigo);outline-offset:4px;border-radius:12px}
 /* the open book the cut-outs stand on */
 #book{position:absolute;left:0;width:100%;transform-style:preserve-3d;transform-origin:50% 0;pointer-events:none}
 .leaf{position:absolute;top:0;width:50%;height:100%;background:var(--paper);transform-style:preserve-3d}
-.leaf.l{left:0;transform-origin:100% 50%;border-radius:10px 0 0 10px;background:linear-gradient(270deg,#1d1c4e 0,#4d5aa6 6%,#6683c2 30%,#86b2da 80%,#6a9ac8)}
-.leaf.r{left:50%;transform-origin:0 50%;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#1d1c4e 0,#4b4a99 6%,#6e69b8 26%,#544a99 70%,#332b6b)}
-.leaf::after{content:'';position:absolute;inset:14% 6% 34%;background:radial-gradient(closest-side,rgba(10,10,44,.6),rgba(10,10,44,0))}
-.edge{position:absolute;left:0;width:100%;top:100%;height:calc(var(--u)*24);transform-origin:50% 0;transform:rotateX(-90deg);background:repeating-linear-gradient(#5d62ad 0 2px,#34357a 2px 3px);border-bottom:calc(var(--u)*7) solid #34357a}
+.leaf.l{left:0;transform-origin:100% 50%;border-radius:10px 0 0 10px;background:linear-gradient(270deg,#8f95bd 0,#ccd2ea 4%,#eaeefa 16%,#f7f8fe 65%,#e6eaf7)}
+.leaf.r{left:50%;transform-origin:0 50%;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#8f95bd 0,#c6cce6 5%,#e4e8f7 20%,#f1f3fc 70%,#d9def0)}
+.leaf::after{content:'';position:absolute;inset:-6% 4% 74%;background:radial-gradient(closest-side,rgba(66,72,130,.34),rgba(66,72,130,0))}
+.edge{position:absolute;left:0;width:100%;top:100%;height:calc(var(--u)*24);transform-origin:50% 0;transform:rotateX(-90deg);background:repeating-linear-gradient(#eef1fb 0 2px,#b3bbdc 2px 3px);border-bottom:calc(var(--u)*7) solid #6b79b8}
 [hidden]{display:none!important}
+#sound i{font-style:normal}@media (max-width:640px){#sound span{display:none}#sound{min-width:44px}}
 #bar{position:fixed;display:flex;gap:8px;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top))}
-.btn{font:inherit;min-height:44px;background:rgba(10,10,40,.8);color:var(--mint);border:2px solid #4b6fc0;border-radius:12px;padding:4px 14px;cursor:pointer}
-.btn:hover{border-color:var(--mint)}.btn:active{transform:translateY(2px)}
-.btn:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.btn{font:inherit;min-height:44px;background:rgba(250,251,255,.78);color:var(--ink);border:1px solid rgba(38,37,74,.35);border-radius:22px;padding:4px 16px;cursor:pointer}
+.btn:hover{border-color:var(--ink);background:#fafbff}.btn:active{transform:translateY(2px)}
+.btn:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
 #veil{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none;transition:opacity .6s .45s}
 #veil.on{opacity:1}
 @media (prefers-reduced-motion:reduce){#veil{transition:none}}
@@ -39,10 +46,15 @@ body{background:var(--night);font:17px/1.35 'Patrick Hand',system-ui,sans-serif;
 <h1 class="sr">Lisa</h1>
 <canvas id="sea" aria-hidden="true"></canvas>
 <canvas id="paint" aria-hidden="true" hidden></canvas>
+<div id="dune" aria-hidden="true"></div>
 <div id="room"><div id="cam"><div id="world">
   <div id="book" aria-hidden="true"><div class="leaf r"><div class="edge"></div></div><div class="leaf l"><div class="edge"></div></div></div>
 </div></div></div>
-<div id="bar"><button class="btn" id="replay">fold it up again</button></div>
+<div id="bar"><button class="btn" id="sound"><i aria-hidden="true">♪</i> <span>hear the waves</span></button><button class="btn" id="replay">fold it up again</button></div>
+<p id="poem" class="sr">my dreams always converged to one spot—the beach.
+flying free as a seagull was a fleeting feeling
+in my childhood, which I now chase
+and commemorate</p>
 <div id="veil"></div>
 
 <script>
@@ -60,7 +72,7 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
    ===================================================================== */
 const BOX = {
   bed:[16.7, 61.7, 448.3, 429.1],
-  welcome:[0.0, 412.4, 274.0, 113.5],
+  welcome:[-14, 364, 316, 178],
   goggle:[257.5, 0.0, 242.5, 154.3],
   eel:[214.4, 107.8, 235.2, 174.8],
   scaly:[347.9, 70.6, 248.2, 185.0],
@@ -69,27 +81,25 @@ const BOX = {
   jelly:[431.6, 407.5, 198.4, 432.4],
   figure:[570.8, 227.8, 245.8, 597.8],
   crown:[597.8, 268.7, 188.2, 89.4],
-  easel:[705.5, 64.5, 279.3, 455.3],
-  sign:[809.7, 366.2, 323.8, 242.1],
+  easel:[738, 30, 322, 524.5],
   pool:[747.6, 502.2, 446.3, 354.4],
   insta:[857.0, 623.5, 268.7, 110.6],
   twit:[956.7, 685.5, 185.8, 87.8],
   email:[866.0, 738.6, 215.2, 87.8],
   phones:[242.5, 472.0, 216.4, 296.4],
-  bottle:[14.7, 513.6, 229.1, 205.0]
+  bottle:[14.7, 527, 229.1, 205.0]
 };
 
 /* z: how far it stands in front of the back row (1000 = the scene's width).
-   bob: how much it floats. still: just scenery, it doesn't react to the pointer. go: the page of this site it opens. out: a link elsewhere. */
+   bio: lines written on the piece. bob: how much it floats. still: just scenery, it doesn't react to the pointer. go: the page of this site it opens. out: a link elsewhere. */
 const PIECES = [
-  {id:'easel',   z:0,   label:'easel'},
+  {id:'easel',   z:20,  label:'art portfolio', go:'zine-portfolio.html'},
   {id:'bed',     z:40,  label:'fish dreams'},
-  {id:'phones',  z:75,  label:'headphones on'},
+  {id:'phones',  z:75,  label:'my music'},
   {id:'pool',    z:85, still:1,  label:'the pool'},
   {id:'logo',    z:300, bob:4, label:'lisa zheng'},
-  {id:'sign',    z:125, label:'art portfolio', go:'zine-portfolio.html'},
   {id:'jelly',   z:140, still:1, bob:3, label:'jellyfish'},
-  {id:'welcome', z:150, label:'hey!', text:'hey! welcome'},
+  {id:'welcome', z:150, label:'hey!', head:'hey! welcome', bio:['undergrad @ stanford studying math and cs. designer @ heart', 'i find a lot of things intensely beautiful.']},
   {id:'laptop',  z:165, bob:3, label:'code + tech'},
   {id:'figure',  z:185, label:'me'},
   {id:'eel',     z:200, bob:7, swim:9,  line:1, label:'dream eel'},
@@ -101,9 +111,9 @@ const PIECES = [
   {id:'crown',   z:240, bob:4, label:'star crown'},
   {id:'goggle',  z:290, bob:8, swim:10, line:1, label:'dream fish'},
 ];
-/* On tall screens the same pieces are restacked: how far each one moves. */
-const TALL = {logo:[22,24], bed:[4,70], goggle:[-24,60], eel:[0,70], scaly:[60,40], welcome:[0,72], bottle:[455,-150],
-  laptop:[-425,322], jelly:[-425,322], figure:[-425,322], crown:[-425,322], easel:[-420,480], sign:[-440,490],
+/* On tall screens the same pieces are restacked: how far each one moves, and how much bigger it gets. */
+const TALL = {logo:[22,24], bed:[4,70], goggle:[-24,60], eel:[0,70], scaly:[60,40], welcome:[6,26,1.3], bottle:[455,-150],
+  laptop:[-425,322], jelly:[-425,322], figure:[-425,322], crown:[-425,322], easel:[-384,484],
   pool:[-500,560], insta:[-500,560], twit:[-500,560], email:[-500,560], phones:[-232,690]};
 
 const room = $('#room'), cam = $('#cam'), world = $('#world'), book = $('#book');
@@ -115,6 +125,11 @@ for (const L of PIECES){
   if (L.still){ b.tabIndex = -1; b.setAttribute('aria-hidden', 'true'); }
   img.alt = ''; img.draggable = false; b.append(img);
   if (L.text){ const s = document.createElement('span'); s.textContent = L.text; b.append(s); }
+  if (L.bio){
+    const s = document.createElement('span'); s.className = 'bio'; if (L.head){ const h = document.createElement('b'); h.textContent = L.head; s.append(h); }
+    for (const line of L.bio){ const i = document.createElement('i'); i.textContent = line; s.append(i); }
+    b.append(s); b.setAttribute('aria-label', `${L.head} ${L.bio.join(' ')}`);
+  }
   layer.append(b); world.append(layer);
   Object.assign(L, {layer, b, img, lift:0, bob:L.bob || 0, swim:L.swim || 0}); b._piece = L;
   b.addEventListener('focus', () => { if (b.matches(':focus-visible')) hover = L; });
@@ -133,40 +148,45 @@ function alphaMap(L){
   } catch { L.solid = null; }   /* opened straight from disk: the whole rectangle counts */
 }
 
-/* The room is dim, so each piece also gets a dusky copy: cyan light from the left, violet
-   shade to the right, a bright rim. Pointing at a piece fades in the original colours. */
+/* Soft, cool daylight: each piece also gets a slightly shaded copy, bluer to the right.
+   Pointing at a piece fades in the original colours. */
 function dusk(L){
-  if (L.line || L.id === 'logo') return;                    /* the dream fish and the logo keep their own colours */
-  const w = L.img.naturalWidth, h = L.img.naturalHeight, [bx, , bw] = BOX[L.id], own = L.id === 'sign' ? .5 : ['crown', 'insta', 'twit', 'email'].includes(L.id) ? .3 : 1;
+  if (L.id === 'logo') return;                              /* the logo keeps its own colours */
+  if (L.line){                                              /* the dream fish are pale lines: a soft dark edge keeps them clear against the sky */
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = L.img.naturalWidth; c.height = L.img.naturalHeight;
+    x.shadowColor = '#143a6b'; x.shadowBlur = 4; for (let i = 0; i < 2; i++) x.drawImage(L.img, 0, 0);
+    L.b.prepend(c); return;
+  }
+  const w = L.img.naturalWidth, h = L.img.naturalHeight, [bx, , bw] = BOX[L.id], own = ['crown', 'insta', 'twit', 'email'].includes(L.id) ? .3 : 1;
   const mk = () => { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; };
   const [c, x] = mk(), [rim, rx] = mk(), at = q => (q - bx) / bw * w;
   const g = x.createLinearGradient(at(0), 0, at(1200), 0), mix = v => v.map(n => Math.round(255 - (255 - n) * own));
-  g.addColorStop(0, `rgb(${mix([176, 214, 246])})`); g.addColorStop(.45, `rgb(${mix([150, 160, 232])})`); g.addColorStop(1, `rgb(${mix([124, 108, 196])})`);
+  g.addColorStop(0, `rgb(${mix([250, 248, 252])})`); g.addColorStop(.45, `rgb(${mix([232, 236, 252])})`); g.addColorStop(1, `rgb(${mix([212, 220, 246])})`);
   x.drawImage(L.img, 0, 0); x.globalCompositeOperation = 'multiply'; x.fillStyle = g; x.fillRect(0, 0, w, h);
   x.globalCompositeOperation = 'destination-in'; x.drawImage(L.img, 0, 0);
   rx.drawImage(L.img, 0, 0); rx.globalCompositeOperation = 'destination-out'; rx.drawImage(L.img, 4, 3);
-  rx.globalCompositeOperation = 'source-in'; rx.fillStyle = '#7fe9f0'; rx.fillRect(0, 0, w, h);
+  rx.globalCompositeOperation = 'source-in'; rx.fillStyle = '#ffffff'; rx.fillRect(0, 0, w, h);
   x.globalCompositeOperation = 'source-atop'; x.globalAlpha = .75; x.drawImage(rim, 0, 0);
   L.b.prepend(c);
 }
 
 /* ---------- sizing ---------- */
 let W = 1200, H = 859, FLOOR = 846, SW = 0, SH = 0, P = 0, U = 1;
-const OY = .22;
+const OY = .22, VERSE = [.13, .74];                          /* where on the page the poem starts, and how deep it runs */
 function size(){
   const vw = innerWidth, vh = innerHeight, tall = vw / vh < .8;
   [W, H, FLOOR] = tall ? [700, 1440, 1424] : [1200, 859, 846];
-  SW = tall ? Math.min(vw * .94, vh * .86 * W / H) : Math.min(vw * .86, vh * .8 * W / H, 1500);
+  SW = tall ? Math.min(vw * .92, (vh - 134) * W / H) : Math.min(vw * .86, vh * .775 * W / H, 1500);
   U = SW / W; SH = H * U; P = Math.max(SW, SH * .8) * 1.7;
-  cam.style.cssText = `width:${SW}px;height:${SH}px;perspective:${P}px;margin-top:${tall ? -SH * .01 : -SH * .03}px;--u:${U}px`;
+  cam.style.cssText = `width:${SW}px;height:${SH}px;perspective:${P}px;margin-top:${tall ? -62 : -SH * .075}px;--u:${U}px`;
   for (const L of PIECES){
-    const [x, y, w, h] = BOX[L.id], [dx, dy] = tall ? TALL[L.id] : [0, 0];
-    L.box = [x + dx, y + dy, w, h];
-    L.b.style.cssText = `left:${(x + dx) * U}px;top:${(y + dy) * U}px;width:${w * U}px;height:${h * U}px;transform-origin:50% ${(FLOOR - y - dy) * U}px`;
+    const [x, y, w, h] = BOX[L.id], [dx, dy, grow = 1] = tall ? TALL[L.id] : [0, 0];
+    L.box = [x + dx, y + dy, w * grow, h * grow];
+    L.b.style.cssText = `left:${(x + dx) * U}px;top:${(y + dy) * U}px;width:${w * grow * U}px;height:${h * grow * U}px;--k:${grow};transform-origin:50% ${(FLOOR - y - dy) * U}px`;
   }
   const depth = tall ? 620 : 560;
   book.style.top = FLOOR * U + 'px'; book.style.height = depth * U + 'px'; book.style.left = -W * .03 * U + 'px'; book.style.width = W * 1.06 * U + 'px';
-  bookZ = -150 * U;
+  bookZ = -150 * U; writeVerse(tall, depth);
   seaSize();
 }
 
@@ -188,14 +208,15 @@ function pose(now, dt){
     camT.ry = mx * 5; camT.rx = -my * 3;
   } else {
     camT.fx = camT.fy = camT.zc = 0;
-    camT.ry = idle && !RM ? Math.sin(s / 2.8) * 8 : mx * 14;
-    camT.rx = idle && !RM ? 2 + Math.sin(s / 3.9) * 2 : 2 - my * 6;
+    camT.ry = idle && !RM ? Math.sin(s / 3.6) * 5 : mx * 10;
+    camT.rx = idle && !RM ? -4 + Math.sin(s / 3.9) * 1.6 : -4 - my * 4;
   }
   if (diving){ camT.zc = P * .8; camT.rx = camT.ry = 0; }
   const k = RM ? 1 : 1 - Math.exp(-dt * (diving ? 2 : 5.5));
   for (const p in camS) camS[p] += (camT[p] - camS[p]) * k;
   const open = smooth(t / 1.5), tip = 1 - smooth(t / 1.9);
   cam.style.opacity = RM ? 1 : smooth(t / .6);                /* the book fades in as it starts to open */
+  verse.style.opacity = RM ? 1 : smooth((t - 1.15) / .8);     /* the writing shows once the page is down */
   world.style.transform = `translateZ(${camS.zc}px) rotateX(${camS.rx - tip * 16}deg) rotateY(${camS.ry}deg) translate(${-camS.fx}px,${-camS.fy}px)`;
   book.style.transform = `translateZ(${bookZ}px) rotateX(90deg)`;
   leafL.style.transform = `rotateY(${(1 - open) * 179}deg)`;
@@ -212,12 +233,19 @@ function pose(now, dt){
 }
 
 /* ---------- pointer and keys ---------- */
+function solidAt(L, x, y){
+  if (!L.solid) return true;
+  const r = L.b.getBoundingClientRect(), u = Math.floor((x - r.left) / r.width * L.mw), v = Math.floor((y - r.top) / r.height * L.mh);
+  return u >= 0 && v >= 0 && u < L.mw && v < L.mh && !!L.solid[v * L.mw + u];
+}
 function hitAt(x, y){
+  /* a piece moves a little when it is pointed at, so hold on to it until the pointer is clearly off it */
+  if (hover && hover.solid && !focus) for (const [i, j] of [[0, 0], [7, 0], [-7, 0], [0, 7], [0, -7]]){
+    const top = document.elementsFromPoint(x + i, y + j).find(el => el._piece && solidAt(el._piece, x + i, y + j)); if (top?._piece === hover) return hover;
+  }
   for (const el of document.elementsFromPoint(x, y)){
     const L = el._piece; if (!L) continue;
-    if (!L.solid) return L.still ? null : L;
-    const r = el.getBoundingClientRect(), u = Math.floor((x - r.left) / r.width * L.mw), v = Math.floor((y - r.top) / r.height * L.mh);
-    if (L.solid[clamp(v, 0, L.mh - 1) * L.mw + clamp(u, 0, L.mw - 1)]) return L.still ? null : L;
+    if (solidAt(L, x, y)) return L.still ? null : L;
   }
   return null;
 }
@@ -226,7 +254,7 @@ function show(L){
   wake(); if (!L) return;
   if (L.go) dive(L.go);
 }
-/* glide down the tunnel, then open the next page */
+/* drift out towards the sea, then open the next page */
 function dive(url){
   diving = 1; $('#veil').classList.add('on');
   setTimeout(() => { location.href = url; }, RM ? 100 : 1100);
@@ -252,324 +280,345 @@ room.addEventListener('click', e => {
 addEventListener('keydown', e => { if (e.key === 'Escape') show(null); });
 $('#replay').onclick = () => { show(null); t0 = performance.now(); };
 $('#replay').hidden = RM;
+/* ---------- sound: waves and far-off gulls, made in code, off until asked for ---------- */
+function shoreSound(A, out){
+  const len = A.sampleRate * 6, noise = A.createBuffer(2, len, A.sampleRate);
+  for (let c = 0; c < 2; c++){ const d = noise.getChannelData(c); let b = 0; for (let i = 0; i < len; i++){ const w = Math.random() * 2 - 1; b = .97 * b + .03 * w; d[i] = b * 3.2 + w * .12; } for (let i = 0; i < 9000; i++){ const k = i / 9000; d[i] = d[i] * k + d[len - 9000 + i] * (1 - k); } }
+  const layer = (type, f, q, g) => { const s = A.createBufferSource(), fl = A.createBiquadFilter(), v = A.createGain(); s.buffer = noise; s.loop = true; s.loopEnd = 6 - 9000 / A.sampleRate; fl.type = type; fl.frequency.value = f; fl.Q.value = q; v.gain.value = g; s.connect(fl).connect(v).connect(out); s.start(0, Math.random() * 4); return [fl, v]; };
+  const [, deep] = layer('lowpass', 320, .3, .30), [hiss, foam] = layer('bandpass', 1500, .5, .05);
+  /* echo, so the gulls sound far away */
+  const echo = A.createDelay(1), back = A.createGain(), far = A.createBiquadFilter(), bird = A.createGain();
+  echo.delayTime.value = .31; back.gain.value = .34; far.type = 'lowpass'; far.frequency.value = 2600; bird.gain.value = .15;
+  bird.connect(far).connect(out); far.connect(echo).connect(back).connect(echo); back.connect(out);
+  return {
+    /* one wave: swells, breaks, then hisses back down the sand */
+    wave(at, size){
+      deep.gain.setTargetAtTime(.34 + size * .4, at, 1); deep.gain.setTargetAtTime(.22, at + 2.6, 1.7);
+      foam.gain.setTargetAtTime(.16 + size * .22, at + .9, .55); foam.gain.setTargetAtTime(.035, at + 2.5, 1.5);
+      hiss.frequency.setTargetAtTime(1000, at, .4); hiss.frequency.setTargetAtTime(3000, at + 1.6, 1.6);
+    },
+    /* a run of kyow-kyow-kyow, each one rising quickly and falling away */
+    gull(at){
+      const n = 3 + Math.floor(Math.random() * 3), pitch = 820 + Math.random() * 260, pan = A.createStereoPanner(); pan.pan.value = Math.random() * 1.4 - .7; pan.connect(bird);
+      for (let i = 0; i < n; i++){
+        const s = at + i * (.34 + Math.random() * .05), d = i ? .26 : .5, p = pitch * (1 - i * .035), v = A.createGain(), f = A.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = p * 1.9; f.Q.value = 1.1;
+        for (const [type, k, g] of [['sawtooth', 1, .5], ['triangle', 2.01, .5]]){
+          const o = A.createOscillator(), og = A.createGain(); o.type = type; og.gain.value = g;
+          o.frequency.setValueAtTime(p * k * .8, s); o.frequency.exponentialRampToValueAtTime(p * k * 1.35, s + d * .22); o.frequency.exponentialRampToValueAtTime(p * k * .72, s + d);
+          o.connect(og).connect(f); o.start(s); o.stop(s + d + .05);
+        }
+        v.gain.setValueAtTime(0, s); v.gain.linearRampToValueAtTime(1 - i * .12, s + d * .16); v.gain.exponentialRampToValueAtTime(.001, s + d); f.connect(v).connect(pan);
+      }
+    },
+  };
+}
+{
+  const btn = $('#sound'); let A = null, vol, shore, timer = 0, nextWave = 0, nextGull = 0, on = false;
+  const plan = () => { const t = A.currentTime; if (t + 1.5 > nextWave){ shore.wave(Math.max(t, nextWave), Math.random()); nextWave = Math.max(t, nextWave) + WAVE * (.9 + Math.random() * .2); } if (t + 1 > nextGull){ if (nextGull) shore.gull(nextGull); nextGull = Math.max(t, nextGull) + (nextGull ? 11 + Math.random() * 14 : 3.5); } };
+  const quiet = () => { if (!A) return; clearInterval(timer); vol.gain.setTargetAtTime(0, A.currentTime, .15); setTimeout(() => { if (!on || document.hidden) A.suspend(); }, 700); };
+  const play = () => { A.resume(); vol.gain.setTargetAtTime(.55, A.currentTime, .6); clearInterval(timer); plan(); timer = setInterval(plan, 500); };
+  const label = () => { btn.lastElementChild.textContent = on ? 'quiet the waves' : 'hear the waves'; btn.setAttribute('aria-label', btn.lastElementChild.textContent); btn.firstElementChild.style.opacity = on ? 1 : .45; };
+  label();
+  btn.onclick = () => {
+    on = !on; label();
+    if (on && !A){ A = new AudioContext(); vol = A.createGain(); vol.gain.value = 0; vol.connect(A.destination); shore = shoreSound(A, vol); }
+    on ? play() : quiet();
+  };
+  document.addEventListener('visibilitychange', () => { if (on) document.hidden ? quiet() : play(); });
+  if (!window.AudioContext) btn.hidden = true;
+}
 
 /* =====================================================================
-   2. THE AQUARIUM TUNNEL
-   A small picture (one dot = PX screen pixels) blown up without smoothing.
-   You stand inside a glass tube of radius 1, looking along z. For each dot
-   we follow the line of sight: it meets the floor, a rib or glass, and
-   through the glass you see water. Fish are only drawn beyond the glass.
+   2. THE BEACH
+   Late afternoon by a curved bay. The sky, water and sand are painted by the
+   graphics card (part 3). The sandpipers and gulls are pixel art, drawn on a
+   small picture (one dot = PX screen pixels) blown up without smoothing. The
+   dune grass and posts are brush strokes on a canvas of their own.
    ===================================================================== */
 const sea = $('#sea'), sx = sea.getContext('2d');
 const hex = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
-const rgb = (r, g, b) => (255 << 24 | b << 16 | g << 8 | r) >>> 0;
-/* three families of light, each from almost black to almost white */
-const TEAL   = ['#05060f','#09102b','#0b1f49','#0d356b','#0f5090','#1473b0','#1d9cca','#3cc6da','#80e6e6','#d8fbf4'];
-const COBALT = ['#05050f','#090b28','#0f1445','#151e69','#1b2d90','#2243ba','#3263dc','#578aef','#8fb5f8','#d5e4ff'];
-const VIOLET = ['#05040d','#0c0922','#180e39','#261552','#351f6d','#472d8b','#5d43aa','#7b63c6','#a58fde','#ddd0fa'];
-const LIGHT32 = [TEAL, COBALT, VIOLET].map(r => r.map(c => rgb(...hex(c))));
+const rgb = (r, g, b, a = 255) => (a << 24 | b << 16 | g << 8 | r) >>> 0;
 const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => v / 16 - .47);
-const GLASS_FLOOR = -.72, RIB = .8;
-let LW = 0, LH = 0, PX = 4, FOC = 0, image, px32, depth, kind;
-
+const HORIZON = .42;                                        /* how far down the screen the sea starts */
+let LW = 0, LH = 0, PX = 3, image, px32;
 function seaSize(){
-  PX = innerWidth < 700 ? 3 : Math.max(4, Math.round(innerWidth / 360));
+  PX = innerWidth < 700 ? 2 : Math.max(2.5, innerWidth / 480);
   LW = Math.ceil(innerWidth / PX); LH = Math.ceil(innerHeight / PX);
-  sea.width = LW; sea.height = LH; image = sx.createImageData(LW, LH);
-  px32 = new Uint32Array(image.data.buffer); depth = new Float32Array(LW * LH); kind = new Uint8Array(LW * LH);
-  FOC = LW > LH ? Math.max(LW * .5, LH * .8) : LH * .46;
+  sea.width = LW; sea.height = LH; image = sx.createImageData(LW, LH); px32 = new Uint32Array(image.data.buffer);
+  duneSize();
 }
+let seed = 11; const rnd = (a = 1, b = 0) => { seed = (seed * 16807) % 2147483647; return b + (a - b) * seed / 2147483647; };
+const rand = (i, k) => { const v = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return v - Math.floor(v); };
+const step = (a, b, t) => smooth((t - a) / (b - a));
 
-/* pixel fish made from the three fish in the drawing. 1 outline, 2 shade, 3 belly, 4 back */
-const SPR = {
-  insta:[".......................................12111", "...................................122442111", "...........................11...12241122211.", "...................1222444222222444424221...", ".............111224444444444444444444421....", "..........1222444444444444444444424444221...", ".......112444444444444444444442221112442111.", "....1121333333333333333333221......112322221", "..121232233333333333333211............122111", ".1221133133333333333221.....................", "133211331333333333221.......................", "123323332333333221..........................", "..122223222222211...........................", "........11222221............................", "...........11221............................"],
-  twit:["..............211.............", "..............44444...........", "...........44444444444444212..", ".........22444444444444242124.", "....22444444444444444444242242", "12222233333333333333333323332.", "..11233332333333333333333332..", "....3231.....112222222221.....", "...2232.......................", "...222........................", "...11........................."],
-  email:[".22122............................", "4421244211222221..................", ".222444442444222..................", ".22444444444444................1..", "..2444444444444444442.......244...", "...233333333333333333332212222....", "....13333333333333333333333221....", "......223333333333333333333121....", ".........1222222222222211112221...", "..........2222.............12222..", ".............2...............22221"]
+/* The waterline. d is measured down from the horizon, in screen heights; the bay curves away to the right.
+   wash: 0 when a wave has drained back, 1 when it has run all the way up. */
+const WAVE = 8;                                             /* seconds from one wave to the next */
+const wash = t => { const p = (t / WAVE) % 1; return step(0, .3, p) - step(.34, .86, p); };
+const sst = (a, b, x) => { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
+const shoreAt = x => .235 + .012 * Math.sin(x * 3.1 + 1) - .165 * sst(.18, .95, x);
+
+/* ---------- pixel birds ---------- */
+const PIPER = {
+  up:   ['..........bbb.....','.........bbbbb....','.........bbkbbkkk.','.........wwwbb....','...bbbbbbbwww.....','.ddbdbbdbbwww.....','dddbbdbbdwwww.....','..ddwwwwwwww......','....wwwwwww.......','......www.........'],
+  peck: ['..................','..................','..................','...bbbbbb.........','.ddbdbbdbbb.......','dddbbdbbdbbbb.....','..ddwwwwwwbkbb....','....wwwwwwwbbk....','.....wwwww...kk...','......ww......k...'],
 };
-const FACES = {insta:-1, twit:1, email:-1};           /* which way each one looks */
-const COATS = {
-  orange: ['#7a2330','#d9541e','#ffc27a','#ff8a2e'],
-  coral:  ['#5c1840','#c22f45','#ff9c86','#fb5a4c'],
-  pink:   ['#481a5e','#a3368a','#f5a3d2','#e0589f'],
-  cyan:   ['#0f2f63','#1f86ac','#c4faf0','#58d4dc'],
-  cobalt: ['#0a0c38','#1a2c9a','#6b93f2','#2f55d8'],
-  violet: ['#170f40','#4a3496','#c3b2f2','#8468d0'],
-}, coat = {};
-for (const k in COATS) coat[k] = COATS[k].map(hex);
-/* things far away take on the colour of the water */
-const HAZE = [14, 20, 66];
-const fog = (c, z) => { const a = clamp((z - 2.4) / 8, 0, .8), q = Math.round(a * 6) / 6; return rgb(...c.map((v, i) => Math.round(v + (HAZE[i] - v) * q))); };
-
-let seed = 7; const rnd = (a = 1, b = 0) => { seed = (seed * 16807) % 2147483647; return b + (a - b) * seed / 2147483647; };
-const fish = [];
-const kinds = Object.keys(SPR), coats = ['orange','cobalt','coral','cyan','violet','pink'];
-/* over the arch, from one wall to the other */
-for (let i = 0; i < 5; i++) fish.push({path:'arch', r:rnd(2, 1.25), z:rnd(5.5, 2.4), a:i / 5 + rnd(.1), v:rnd(.03, .015) * (i % 2 ? 1 : -1), len:rnd(.8, .45), s:kinds[i % 3], c:coats[i % 6], p:rnd(9)});
-/* alongside you, down the length of the tunnel */
-for (let i = 0; i < 3; i++) fish.push({path:'along', x:(i % 2 ? 1 : -1) * rnd(1.9, 1.25), y:rnd(.9, -.35), a:i / 3 + rnd(.1), v:rnd(.035, .018) * (i % 3 ? 1 : -1), len:rnd(.85, .5), s:kinds[i % 3], c:coats[(i + 2) % 6], p:rnd(9)});
-/* a few small bright fish, spread out over the arch. For more or fewer, change the 16 (both of them) */
-for (let i = 0; i < 16; i++) fish.push({path:'arch', r:rnd(1.9, 1.16), z:rnd(4.8, 1.9), a:i / 16 + rnd(.04), v:rnd(.02, .012), len:rnd(.3, .16), s:kinds[i % 3], c:['orange','coral','orange','cobalt','pink','cyan','orange','violet'][i % 8], p:rnd(9)});
-/* one little school */
-for (let i = 0; i < 9; i++) fish.push({path:'arch', r:1.35 + rnd(.25), z:3.1 + rnd(.6), a:rnd(.1), v:.028, len:.2, s:'twit', c:'orange', p:rnd(9)});
-const kelp = Array.from({length:22}, (_, i) => ({x:(i % 2 ? 1 : -1) * rnd(2.6, 1.12), z:rnd(7, 1.5), h:rnd(1.25, .45), p:rnd(6), w:rnd(.05, .028)})).sort((a, b) => b.z - a.z);
-const bubbles = Array.from({length:12}, (_, i) => ({x:(i % 2 ? 1 : -1) * rnd(2, 1.1), z:rnd(5, 1.6), a:rnd(1), v:rnd(.16, .07), p:rnd(6)}));
+const LEGS = {stand:[[7, 9], [7, 9], [7, 9, 8, 10]], a:[[7, 9], [6, 10], [5, 11]], b:[[8, 8], [8, 8], [9, 7]], c:[[7, 9], [8, 11], [7]]};
+const PCOL = {b:hex('#a58876'), d:hex('#6a5450'), w:hex('#fffaf0'), k:hex('#332a35')};
+/* set(x, y, [r, g, b], alpha) draws one dot; X, Y: between the feet; k: size */
+function drawPiper(set, X, Y, k, dir, pose, legs, shade){
+  const rows = [...PIPER[pose], ...LEGS[legs].map(l => Array.from({length:18}, (_, i) => l.includes(i) ? 'k' : '.').join(''))], h = rows.length, w = 18, H2 = Math.max(9, Math.round(h * k)), W2 = Math.round(H2 * w / h);
+  if (shade) for (let i = 0; i < W2 * .62; i++) for (let j = 0; j < 2; j++) if (j === 0 || i > 1 && i < W2 * .62 - 2) set(Math.round(X - W2 * .3 + i), Math.round(Y) + j, [92, 78, 96], 90);
+  for (let j = 0; j < H2; j++) for (let i = 0; i < W2; i++){
+    const c = rows[Math.floor((j + .5) / H2 * h)][Math.floor((i + .5) / W2 * w)]; if (c === '.') continue;
+    set(Math.round(X) + (dir > 0 ? i - Math.round(W2 * .47) : Math.round(W2 * .47) - i), Math.round(Y) - H2 + j + 1, PCOL[c], 255);
+  }
+}
+/* the flock. x: where it likes to be (0 is the middle of the screen, in screen heights), gap: how near the water it dares to go, k: size */
+const FLOCK = [
+  {x:-.72, gap:.012, k:1}, {x:-.62, gap:.030, k:1.08}, {x:-.50, gap:.016, k:.95}, {x:-.655, gap:.052, k:.66}, {x:-.30, gap:.022, k:1}, {x:-.05, gap:.014, k:1.05},
+  {x:.10, gap:.034, k:.68}, {x:.30, gap:.018, k:1}, {x:.50, gap:.020, k:1.05}, {x:.585, gap:.034, k:1}, {x:.63, gap:.016, k:.7},
+];
+/* each wave sends them up the sand, then they chase it back down and peck at what it left behind */
+function piperAt(f, i, t){
+  const n = t / WAVE + rand(i, 1) * .05, k = Math.floor(n), p = n - k, wide = LW / LH, narrow = wide < 1, home = narrow ? f.x * wide * .62 : f.x * Math.min(1, wide / 1.6);
+  const spot = q => home + (rand(i, q) - .5) * (narrow ? .12 : .20);
+  const flee = step(.02 + rand(i, 2) * .05, .24, p), chase = step(.42 + rand(i, 3) * .07, .74, p);
+  const x = spot(k * 2) + (spot(k * 2 + 1) - spot(k * 2)) * flee + (spot(k * 2 + 2) - spot(k * 2 + 1)) * chase;
+  return {x, d:shoreAt(x) + .012 + f.gap + .052 * (flee - chase), p};
+}
+/* two gulls, a long way off */
+const GULLS = [{y:.62, s:.030, v:.008, a:.60}, {y:.50, s:.018, v:.007, a:.68}].map(g => ({...g, p:rnd(9)}));
+const glints = Array.from({length:150}, () => ({x:rnd(1, -1) * rnd(), y:Math.pow(rnd(), 1.5), p:rnd(9), v:rnd(3.2, 1.2)}));
 
 let lastSea = -1e9, cx = 0, cy = 0, travel = 0, painted = false;
-const put = (x, y, z, c) => { if (x < 0 || y < 0 || x >= LW || y >= LH) return; const i = y * LW + x; if (kind[i] !== 1 && depth[i] < z) px32[i] = c; };
-
-/* a sprite stretched between where its nose and tail land on screen */
-function drawFish(f, nose, tail, t){
-  const rows = SPR[f.s], h = rows.length, w = rows[0].length, z = (nose[2] + tail[2]) / 2;
-  if (nose[2] < .8 || tail[2] < .8) return;
-  const nx = cx + nose[0] / nose[2] * FOC, ny = cy - nose[1] / nose[2] * FOC, tx = cx + tail[0] / tail[2] * FOC, ty = cy - tail[1] / tail[2] * FOC;
-  let ax = nx - tx, ay = ny - ty; const L = Math.hypot(ax, ay); if (L < 2) return; ax /= L; ay /= L;
-  const T = f.len * h / w / z * FOC * 1.05, up = ax < 0 ? -1 : 1, mxx = (nx + tx) / 2, myy = (ny + ty) / 2, R = Math.ceil(L / 2 + T);
-  const lit = Math.round(clamp(1.1 - .6 * smooth((mxx / LW - .35) / .6), .3, 1) * 6) / 6, key = Math.round(z * 2) + lit * 100;
-  const pal = f.pk === key ? f.pal : (f.pk = key, f.pal = coat[f.c].map(c => fog(c.map(v => v * lit), z)));
-  const flip = FACES[f.s] < 0;
-  for (let y = Math.max(0, Math.round(myy - R)); y <= Math.min(LH - 1, myy + R); y++) for (let x = Math.max(0, Math.round(mxx - R)); x <= Math.min(LW - 1, mxx + R); x++){
-    const dx = x + .5 - mxx, dy = y + .5 - myy, a = (dx * ax + dy * ay) / L + .5;     /* 0 tail, 1 nose */
-    if (a < 0 || a >= 1) continue;
-    const wag = Math.sin(t * 7 * (.35 / f.len) + f.p + a * 4) * (1 - a) * (1 - a) * .28;
-    const b = (-dx * ay + dy * ax) * up / T + .5 + wag; if (b < 0 || b >= 1) continue;
-    const c = rows[b * h | 0][(flip ? 1 - a : a) * (w - .01) | 0];
-    if (c !== '.') put(x, y, z, pal[c - 1]);
-  }
-}
-/* big swimmers seen from underneath, gliding over the glass at height y */
-function drawAbove(y, zc, xc, size, turn, t, tex, pal){          /* turn: 0 swims away from you, + to the right */
-  const hx = Math.sin(turn), hz = Math.cos(turn);
-  const y0 = Math.max(0, Math.floor(cy - y / Math.max(.9, zc - size * 1.6) * FOC)), y1 = Math.min(cy - 1, cy - y / (zc + size * 1.6) * FOC);
-  const cols = pal.map(c => fog(c, zc));
-  for (let j = y0; j <= y1; j++){
-    const z = y * FOC / (cy - j - .5), dz = (z - zc) / size, X = xc * FOC / z + cx, half = size * 1.6 * FOC / z;
-    for (let i = Math.max(0, Math.floor(X - half)); i <= Math.min(LW - 1, X + half); i++){
-      const dx = ((i + .5 - cx) * z / FOC - xc) / size, c = tex(dx * hz - dz * hx, dx * hx + dz * hz, t); if (c >= 0) put(i, j, z, cols[c]);
-    }
-  }
-}
-const manta = (u, v, t) => {
-  const flap = .86 + .14 * Math.sin(t * 1.5), a = Math.abs(u) / flap;
-  if (Math.abs(u) < .035 && v < -.3 && v > -1.35) return 0;
-  if (a > 1.05) return -1;
-  const front = .42 - .5 * Math.pow(a, 1.5) - (a < .1 ? .06 : 0) + (a > .1 && a < .2 ? .16 : 0), back = -.42 + .3 * a - .32 * a * a * a;
-  if (v > front || v < back) return -1;
-  if (v > front - .06 || v < back + .05 || a > .92) return 0;
-  if (a > .13 && a < .27 && v > -.12 && v < .16 && ((v + 1) * 18 | 0) % 2) return 1;
-  return a > .55 ? 1 : 2;
-};
-const BELLY = {manta:['#070a26','#1c2f7c','#4f7fd0'].map(hex)};
-
+const dot = (x, y, c, a) => { if (x >= 0 && y >= 0 && x < LW && y < LH && (a === 255 || painted)) px32[y * LW + x] = rgb(c[0], c[1], c[2], a); };
 function paint(t){
-  const ca = t * .55;
-  cx = LW / 2 - camS.ry * LW * .0045; cy = LH * .55 + camS.rx * LH * .005;
-  if (painted){
-    /* the brush shader draws the tunnel; here we only need to know where the floor and glass are */
-    px32.fill(0);
-    for (let y = 0, i = 0; y < LH; y++){
-      const dy = (cy - y - .5) / FOC;
-      for (let x = 0; x < LW; x++, i++){ const dx = (x + .5 - cx) / FOC, zc = 1 / Math.sqrt(dx * dx + dy * dy + 1e-6); depth[i] = zc; kind[i] = dy < 0 && GLASS_FLOOR / dy < zc ? 1 : 0; }
-    }
-    life(t, ca); return;
+  cx = LW / 2; cy = LH * HORIZON;                           /* the camera's drift is added when the picture is laid down */
+  if (painted) px32.fill(0); else plainBeach(t);
+  const zoom = 1, at = (x, d) => [cx + x * LH, cy + d * LH];
+  /* the low sun, glittering on the water */
+  for (const g of glints){
+    const tw = Math.sin(t * g.v + g.p * 7); if (tw < .35) continue;
+    const d = .006 + g.y * .2, x = -.52 * Math.min(1, LW / LH / 1.6) + g.x * (.07 + d * 1.5); if (d > shoreAt(x) - .015) continue;
+    const [X, Y] = at(x, d), big = tw > .8 && d > .05; dot(Math.round(X), Math.round(Y), [255, 255, 255], 235);
+    if (big) for (const [i, j] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) dot(Math.round(X) + i, Math.round(Y) + j, [236, 242, 255], 150);
   }
-  /* water: light pools on the left, violet and shadow close in from the right */
-  const top = Math.ceil(cy), wide2 = LW > LH ? 1 : .8;
-  for (let y = 0; y < LH; y++){
-    const dy = (cy - y - .5) / FOC, by = (y & 3) << 2, ny = (cy - y) / LH * 2;
-    for (let x = 0; x < LW; x++){
-      const i = y * LW + x, dx = (x + .5 - cx) / FOC, d2 = dx * dx + dy * dy, zc = 1 / Math.sqrt(d2 + 1e-6), nx = (x - cx) / LW * 2 * wide2;
-      const g = BAYER[by | x & 3];
-      if (dy < 0 && GLASS_FLOOR / dy < zc){ kind[i] = 1; continue; }
-      depth[i] = zc; kind[i] = 0;
-      const pool = Math.exp(-((nx + .62) * (nx + .62) * 2.6 + (ny - .32) * (ny - .32) * 1.5)), glow = Math.exp(-d2 * 26);
-      let v = .17 + pool * .43 + glow * .42 - .05 * clamp(nx, 0, 1) + .1 * Math.exp(-((nx - .75) * (nx - .75) * 5 + (ny - .5) * (ny - .5) * 3));
-      if (dy >= 0){
-        const zs = 2.9 / (dy + .02), xs = dx * zs, near = clamp(1.25 - zs / 17, 0, 1);
-        const w = Math.sin(xs * 1.9 + ca + Math.sin(zs * 1.3 - ca)) + Math.sin(zs * 2.1 - ca * 1.3 + Math.sin(xs * 1.6 + ca * .8)), c = 1 - Math.abs(w) * .5;
-        v += near * c * c * c * (.07 + pool * .3);
+  for (const g of GULLS){
+    const a = (((g.a + g.v * t) % 1) + 1) % 1, S = Math.max(4, g.s * Math.min(LW * 1.2, LH) * zoom), flap = .3 + .5 * Math.sin(t * 3.4 + g.p) * step(.1, .5, Math.sin(t * .4 + g.p));
+    const X = -S * 2 + a * (LW + S * 4), Y = cy * (1 - g.y) + Math.sin(t * .3 + g.p) * LH * .015;
+    for (const side of [-1, 1]) for (let i = 0; i <= S; i++){ const q = i / S, h = q < .5 ? q * (.5 + flap * .5) : .25 + flap * .25 - (q - .5) * .55; dot(Math.round(X + side * i), Math.round(Y - h * S), q > .75 ? [70, 72, 104] : [250, 248, 246], 255); if (q < .5) dot(Math.round(X + side * i), Math.round(Y - h * S) + 1, [150, 156, 184], 255); }
+  }
+  const birds = (LW < LH ? FLOCK.slice(0, 7) : FLOCK).map((f, i) => { const a = piperAt(f, i, t), b = piperAt(f, i, t + .06); return {f, i, ...a, vx:(b.x - a.x) / .06, vd:(b.d - a.d) / .06}; }).sort((a, b) => a.d - b.d);
+  for (const b of birds){
+    const speed = Math.hypot(b.vx, b.vd * 2), run = speed > .012, [X, Y] = at(b.x, b.d), size = b.f.k * Math.min(LH, LW * 1.25) * .043 / 13 * clamp(b.d / .25, .45, 1.5) * zoom;
+    const dir = Math.abs(b.vx) > .004 ? Math.sign(b.vx) : rand(b.i, Math.floor(t / WAVE)) > .5 ? 1 : -1, peck = !run && Math.sin(t * 5.5 + b.i * 2.3) > .1 && Math.sin(t * .9 + b.i * 1.7) > -.3;
+    drawPiper(dot, X, Y - (run && Math.sin(t * 34 + b.i) > 0 ? 1 : 0), size, dir, peck ? 'peck' : 'up', run ? 'abcb'[Math.floor(t * 15 + b.i) & 3] : 'stand', true);
+  }
+  if (!painted) sx.putImageData(image, 0, 0);
+  friend(t);
+}
+/* browsers without WebGL 2 get this plain pixel beach */
+const BANDS = [['#5f7fd2','#7492da','#8ba6e2','#a4bae9','#bccbef','#d3d8f1','#e8e0ea'], ['#4a74b8','#5583c0','#6397c8','#7badd0','#9cc6da','#c3e0e8'], ['#9c9dbe','#c5c1d2','#d2cdd9','#d6d2dd','#cbc6d6']].map(q => q.map(c => rgb(...hex(c))));
+function plainBeach(t){
+  const w = wash(t) * .05;
+  for (let x = 0; x < LW; x++){
+    const X = (x - cx) / LH, edge = (shoreAt(X) + w) * LH, land = .085 * sst(.2, .8, X) * LH;
+    for (let y = 0; y < LH; y++){
+      const g = BAYER[(y & 3) << 2 | x & 3], d = y - cy; let c;
+      if (d < 0) c = -d < land ? rgb(92, 116, 146) : BANDS[0][clamp((1 + d / cy) * 7 + g, 0, 6.9) | 0];
+      else if (d < edge) c = d > edge - 2 ? rgb(255, 253, 246) : BANDS[1][clamp(d / edge * 6 + g + Math.sin(d * d * .02 - t) * .4, 0, 5.9) | 0];
+      else c = BANDS[2][clamp((d - edge) / (LH * .1) * 5 + g, 0, 4.9) | 0];
+      px32[y * LW + x] = c;
+    }
+  }
+}
+
+/* ---------- dune grass and weathered posts, either side of the sandy path ---------- */
+const dn = $('#dune'); let blades = [], posts = [], tufts = [];
+function duneSize(){
+  const w = innerWidth, h = innerHeight, u = Math.min(h, w * 1.3), keep = seed; seed = 77;
+  /* how far in the dunes reach, from each side, at a height y (0 at the top of the grass, 1 at the bottom of the screen) */
+  const reach = w < h ? .2 : clamp((w - h * .95) / 2 / w, .12, .3), top = .70, C = ['#3f6470','#5b7f83','#7f9c97','#a5b6a8','#c6cdbd','#e4e2d3'];
+  blades = [];
+  const n = Math.round(clamp(w / 2.6, 170, 620));
+  for (let i = 0; i < n; i++){
+    const side = i % 2 ? 1 : -1, y = i / n, inn = reach * (.42 + .75 * y) * Math.sqrt(rnd()), X = side < 0 ? inn * w : w - inn * w;
+    const crest = (side < 0 ? .06 : -.03) * h * (1 - y) + Math.abs(X - (side < 0 ? 0 : w)) / w * h * .16;
+    blades.push({x:X, y:h * (top + .36 * y) + crest, l:u * rnd(.15, .07) * (.75 + .5 * y), b:rnd(1.1, .2) - (side > 0 ? .25 : 0), w:rnd(2.6, 1.1) * u / 800, c:C[clamp(Math.floor(rnd() * 3.4 + y * 1.2 + rnd() * rnd() * 2), 0, 5)], p:X / w * 7 + rnd(1)});
+  }
+  posts = (w < h ? [[.035, .80, .13], [.96, .76, .11]] : [[.040, .86, .22], [.122, .775, .145], [.172, .735, .10], [.965, .80, .20], [.900, .725, .13], [.858, .685, .088], [.832, .66, .062]]).map(([x, y, s], i) => ({x:x * w, y:y * h, s:s * u, lean:rnd(.05, -.05), i}));
+  seed = keep; growDune();
+}
+/* Drawn once, onto four sheets: the posts, then three of grass. After that the sheets only slide and lean. */
+function growDune(){
+  const w = innerWidth, h = innerHeight, S = Math.min(devicePixelRatio || 1, 2), M = 40, from = h * .5;
+  dn.replaceChildren(); tufts = [];
+  for (let n = 0; n < 4; n++){
+    const c = document.createElement('canvas'), x = c.getContext('2d'); c.width = Math.round((w + M * 2) * S); c.height = Math.round((h - from + M) * S);
+    c.style.cssText = `left:${-M}px;bottom:${-M}px;width:${w + M * 2}px;height:${h - from + M}px`; dn.append(c);
+    x.setTransform(S, 0, 0, S, M * S, -from * S); x.lineCap = 'round'; if (n) tufts.push(c);
+    if (!n){
+      const line = (list) => { x.strokeStyle = 'rgba(80,84,122,.55)'; x.lineWidth = 1; x.beginPath(); list.forEach((p, i) => { const X = p.x + p.lean * p.s, Y = p.y - p.s * .78; if (!i) x.moveTo(X, Y); else { const q = list[i - 1], qx = q.x + q.lean * q.s, qy = q.y - q.s * .78; x.quadraticCurveTo((X + qx) / 2, (Y + qy) / 2 + p.s * .16, X, Y); } }); x.stroke(); };
+      if (w >= h){ line(posts.slice(0, 3)); line(posts.slice(3)); }
+      for (const p of [...posts].sort((a, b) => a.y - b.y)){
+        const W = p.s * .15, l = p.lean * p.s; x.save(); x.translate(p.x, p.y); x.transform(1, 0, -p.lean, 1, 0, 0);
+        const g = x.createLinearGradient(-W / 2, 0, W / 2, 0); g.addColorStop(0, '#c9c6d2'); g.addColorStop(.35, '#9d9bb0'); g.addColorStop(1, '#62628a'); x.fillStyle = g;
+        x.beginPath(); x.moveTo(-W / 2, p.s * .1); x.lineTo(-W * .47, -p.s * .97); x.lineTo(-W * .1, -p.s); x.lineTo(W * .48, -p.s * .985); x.lineTo(W / 2, p.s * .1); x.fill();
+        for (let i = 0; i < 6; i++){ const a = rand(p.i, i + 5), X = (rand(p.i, i) - .5) * W * .86; x.strokeStyle = i % 2 ? 'rgba(58,58,96,.45)' : 'rgba(236,238,250,.55)'; x.lineWidth = Math.max(.7, W * .05); x.beginPath(); x.moveTo(X, -p.s * (.2 + a * .7)); x.lineTo(X + W * .04, -p.s * (a * .4) + p.s * .06); x.stroke(); }
+        x.restore();
       }
-      const sh = (dx + .25 + (1.3 - dy) * .28) / (1.75 - dy), beam = Math.sin(sh * 19 + ca * .35) + Math.sin(sh * 31 - ca * .5);
-      if (beam > .7) v += (beam - .7) * .16 * pool;
-      if (dy < 0 && d2 > .0001){ const zb = 1.02 / -dy; if (zb > zc) v += clamp(1.1 - zb / 8, 0, 1) * (.03 + .06 * Math.sin(dx * zb * 7 + Math.sin(zb * 5 + ca))) * (.4 + pool); }
-      /* each bay of the tunnel leans a little further from teal to violet */
-      const bay = Math.floor((zc + travel) / RIB), hue = nx * 1.15 + .82 - pool * .35 + (bay * 5 % 3 - 1) * .16 - glow * .9 + g * .5;
-      px32[i] = LIGHT32[hue < .5 ? 0 : hue < 1.35 ? 1 : 2][clamp(v * 10 + g * .9, 0, 9.99) | 0];
-    }
+
+    } else blades.forEach((b, i) => { if ((i >> 1) % 3 !== n - 1) return;
+      const k = b.b * .55 + .1 + Math.sin(b.p) * .1, X = b.x + Math.sin(k) * b.l, Y = b.y - Math.cos(k) * b.l;
+      x.strokeStyle = b.c; x.lineWidth = b.w; x.beginPath(); x.moveTo(b.x, b.y); x.quadraticCurveTo(b.x + b.l * .04, b.y - b.l * .62, X + b.l * .16 * Math.sign(k), Y + b.l * .05); x.stroke(); });
   }
-  life(t, ca);
-  finish(ca, top, wide2);
+}
+/* how far the view has drifted, in screen pixels */
+const driftX = () => -camS.ry * innerWidth * .003, driftY = () => (camS.rx - 2) * innerHeight * .004;
+function dune(t){
+  dn.style.transform = `translate3d(${driftX() * 1.4}px,${driftY() * 1.4}px,0) scale(${Math.exp(travel * .16)})`; dn.style.transformOrigin = `50% ${HORIZON * 100}%`;
+  if (!RM) tufts.forEach((c, i) => { c.style.transform = `skewX(${(Math.sin(t * (.8 + i * .17) + i * 2.1) * .9 + Math.sin(t * 1.9 + i) * .35).toFixed(3)}deg)`; });
+}
+/* one little sandpiper that has wandered up onto the right-hand page of the book */
+const pal = document.createElement('div'), perch = document.createElement('canvas'); pal.className = 'layer'; pal.append(perch); world.append(pal); perch.style.cssText = 'position:absolute;image-rendering:pixelated'; perch.setAttribute('aria-hidden', 'true');
+let palAt = -1;
+function friend(t){
+  if (t - palAt < .07 && t >= palAt) return; palAt = t;
+  const tall = W < 1000; pal.hidden = tall; if (tall) return;
+  const S = Math.max(2, U * 3.6), w = 150, h = 15; if (perch.width !== w){ perch.width = w; perch.height = h; }
+  perch.style.width = w * S + 'px'; perch.style.height = h * S + 'px'; perch.style.left = 640 * U + 'px'; perch.style.top = FLOOR * U - h * S + 'px'; pal.style.transform = `translateZ(${120 * U}px)`;
+  const x = perch.getContext('2d'), T = 7, k = Math.floor(t / T), p = t / T - k, spot = q => 12 + rand(q, 9) * (w - 24), go = step(0, .22, p), X = spot(k) + (spot(k + 1) - spot(k)) * go, run = p < .2 && !RM;
+  x.clearRect(0, 0, w, h);
+  drawPiper((i, j, c) => { x.fillStyle = `rgb(${c})`; x.fillRect(i, j, 1, 1); }, X, h - 1 - (run && Math.sin(t * 30) > 0 ? 1 : 0), 1, spot(k + 1) > spot(k) ? 1 : -1, !run && Math.sin(t * 5) > .3 && Math.sin(t * .8) > .1 ? 'peck' : 'up', run ? 'abcb'[Math.floor(t * 14) & 3] : 'stand', false);
 }
 
-/* sea life, far to near */
-function life(t, ca){
-  const sway = RM ? 0 : 1;
-  if (!painted) for (const k of kelp){
-    const c1 = fog([6, 10, 30], k.z), c2 = fog([12, 34, 70], k.z), n = Math.ceil(k.h / k.z * FOC), base = -1.02;
-    for (let j = 0; j < n; j++){
-      const h = j / n, X = cx + (k.x + Math.sin(t * .9 * sway + k.p + h * 3.4) * .1 * h) / k.z * FOC, Y = Math.round(cy - (base + h * k.h) / k.z * FOC);
-      const leaf = (.5 + .5 * Math.sin(h * k.h * 30 + k.p)) * (1 - h * .6), w = Math.max(1, Math.round(k.w * (1 + leaf * 2.4) / k.z * FOC));
-      for (let a = 0; a < w; a++) put(Math.round(X - w / 2 + a), Y, k.z, a < w * .4 ? c2 : c1);
-    }
-  }
-  const go = [];
-  for (const f of fish){
-    const a = ((f.a + f.v * t) % 1 + 1) % 1, dir = Math.sign(f.v);
-    if (f.path === 'arch'){
-      const th = Math.PI * (1.28 - 1.56 * a), d = f.len / 2 / f.r * dir, r = f.r + Math.sin(t * .8 + f.p) * .05;
-      const at = q => [Math.cos(q) * r, Math.sin(q) * r, f.z];
-      go.push([f.z, () => drawFish(f, at(th - d), at(th + d), t)]);
-    } else {
-      const z = 9.5 - 8.5 * a, y = f.y + Math.sin(t * .7 + f.p) * .06;
-      go.push([z, () => drawFish(f, [f.x, y, z - f.len / 2 * dir], [f.x * 1.02, y, z + f.len / 2 * dir], t)]);
-    }
-  }
-  /* two manta rays take turns gliding across, over the glass */
-  for (let k = 0; k < 2; k++){
-    const a = (t / 34 + k / 2) % 1 / .62, side = k ? -1 : 1, size = k ? .7 : .9, z = (k ? 2.7 : 2.2) + a * .5;
-    if (a < 1) go.push([z, () => drawAbove(1.28, z, (a * 2 - 1) * side * (cx / FOC * z + size * 1.6), size, side * 1.25, t + k * 2, manta, BELLY.manta)]);
-  }
-  go.sort((a, b) => b[0] - a[0]).forEach(g => g[1]());
-  const bub = rgb(120, 214, 226);
-  for (const b of bubbles){
-    const a = (b.a + b.v * t) % 1, X = Math.round(cx + (b.x + Math.sin(t * 2 + b.p) * .03) / b.z * FOC), Y = Math.round(cy - (-1 + a * 3) / b.z * FOC);
-    put(X, Y, b.z, bub); if (b.z < 3){ put(X + 1, Y - 1, b.z, bub); put(X - 1, Y - 1, b.z, bub); put(X, Y - 2, b.z, bub); }
-  }
+/* ---------- the poem, handwritten across the open book ---------- */
+const verse = document.createElement('canvas'); verse.id = 'verse'; verse.setAttribute('aria-hidden', 'true');
+function writeVerse(tall, depth){
+  const host = tall ? book : leafL; if (verse.parentNode !== host) host.append(verse);
+  const lines = $('#poem').textContent.trim().split('\n').map(l => l.trim()), pw = (tall ? W * 1.06 : W * .53) * U, x = verse.getContext('2d'), F = "'Homemade Apple', cursive";
+  const S = 2 * Math.min(2, Math.max(1, devicePixelRatio || 1)), wide = pw * (tall ? .80 : .87), w = Math.round(wide * S); x.font = `40px ${F}`;
+  const size = w / Math.max(...lines.map(l => x.measureText(l).width)) * 40 * .97, gap = size * 1.6;
+  verse.width = w; verse.height = Math.round(gap * 4.1);
+  /* the page lies almost flat, so the writing is stretched away from you, like lettering painted on a road */
+  verse.style.cssText = `left:${pw * (tall ? .10 : .07)}px;top:${depth * U * (tall ? .27 : VERSE[0])}px;width:${wide}px;height:${depth * U * (tall ? .44 : VERSE[1])}px`;
+  x.font = `${size}px ${F}`; x.fillStyle = '#23255e'; x.strokeStyle = '#23255e'; x.lineWidth = size * .022; x.textBaseline = 'alphabetic';
+  lines.forEach((l, i) => { x.fillText(l, size * .1, gap * (i + .72)); x.strokeText(l, size * .1, gap * (i + .72)); });
 }
-
-function finish(ca, top, wide2){
-  /* dark ribs with one lit edge, and a long beam running down the ceiling */
-  for (let y = 0; y < LH; y++) for (let x = 0; x < LW; x++){
-    const i = y * LW + x; if (kind[i] === 1) continue;
-    const z = depth[i], q = ((z + travel) / RIB) % 1, wide = .11, g = BAYER[(y & 3) << 2 | x & 3];
-    if (z > 11) continue;
-    const nx = (x - cx) / LW * 2 * wide2, side = clamp(.62 - nx * .75, .06, 1), ramp = LIGHT32[nx + g * .4 < -.25 ? 0 : nx + g * .4 < .4 ? 1 : 2];
-    const ang = Math.atan2(cy - y, x - cx);
-    if (ang > 2.2 && ang < 2.29) px32[i] = ang > 2.265 ? LIGHT32[1][6] : LIGHT32[1][1];
-    else if (q < wide) px32[i] = q < wide * .26 ? ramp[clamp((.2 + side * .5) * 10 + g, 0, 9) | 0] : LIGHT32[z > 4 ? 1 : 2][clamp(z * .35 + g, 0, 2) | 0];
-  }
-  /* wet floor: the tunnel upside down, dragged into long streaks */
-  for (let y = top; y < LH; y++){
-    const dy = (cy - y - .5) / FOC, z = GLASS_FLOOR / dy, my2 = 2 * cy - y, far = (y - cy) / (LH - cy);
-    for (let x = 0; x < LW; x++){
-      const i = y * LW + x; if (kind[i] !== 1) continue;
-      const X = (x + .5 - cx) / FOC * z, aX = Math.abs(X), nx = (x - cx) / LW * 2 * wide2;
-      if (aX > .575 && aX < .6){ px32[i] = LIGHT32[X < 0 ? 0 : 2][X < 0 ? 7 : 5]; continue; }
-      if (aX >= .6){ px32[i] = LIGHT32[1][aX > .67 ? 0 : 2]; continue; }
-      const col = Math.sin(x * 12.9898) * 43758.5453, drag = (col - Math.floor(col) - .5) * 34 * far + Math.sin(y * .9 + ca * 2 + x * .3) * 1.4;
-      const m = px32[clamp(Math.round(my2 + drag), 0, top - 1) * LW + clamp(x + Math.round(Math.sin(y * 1.1 + ca * 1.6)), 0, LW - 1)];
-      const seam = ((z + travel) / RIB) % 1 < .025, k = (seam ? .3 : .66) * clamp(1.05 - far * .5 - Math.max(0, nx) * .4, .2, 1);
-      px32[i] = rgb((m & 255) * k + 3, (m >> 8 & 255) * k + 4, (m >> 16 & 255) * k + 14);
-    }
-  }
-  sx.putImageData(image, 0, 0);
-}
+document.fonts?.load("20px 'Homemade Apple'").then(() => { size(); wake(); });
 
 /* =====================================================================
-   3. THE PAINTED TUNNEL
-   The same tunnel in brush strokes, drawn by the graphics card. First a
-   small, soft map of the light, then dabs of paint that each pick up one
-   colour from it. The pixel fish are laid in between water and ribs.
+   3. THE PAINTING
+   First a small, soft picture of the view, then dabs of paint that each
+   pick up one colour from it. The pixel birds are laid on top.
    ===================================================================== */
 const pc = $('#paint');
-let gl = null, glScale = 1, slow = 0;
+let gl = null;
 const HEAD = `#version 300 es
 precision highp float;
-uniform vec2 L, C; uniform float F, T, travel, asp; out vec4 o;
-const float RIB = ${RIB.toFixed(2)};
+uniform vec2 L, C; uniform float T, travel, wash; out vec4 o;
 float h1(vec2 p){ p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float no(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h1(i), h1(i + vec2(1, 0)), f.x), mix(h1(i + vec2(0, 1)), h1(i + 1.), f.x), f.y); }
-vec3 ramp(vec3 a, vec3 b, vec3 c, vec3 d, float v){ v = clamp(v, 0., 1.); return v < .3 ? mix(vec3(.018, .018, .055), a, v / .3) : v < .5 ? mix(a, b, (v - .3) / .2) : v < .72 ? mix(b, c, (v - .5) / .22) : mix(c, d, (v - .72) / .28); }
-vec3 light(float hue, float v){
-  vec3 t = ramp(vec3(.045, .19, .40), vec3(.06, .43, .69), vec3(.20, .77, .85), vec3(.85, .99, .96), v);
-  vec3 c = ramp(vec3(.075, .10, .41), vec3(.12, .24, .72), vec3(.30, .52, .93), vec3(.83, .90, 1.), v);
-  vec3 p = ramp(vec3(.15, .08, .34), vec3(.28, .18, .57), vec3(.49, .38, .79), vec3(.87, .81, .99), v);
-  return hue < 1. ? mix(t, c, smoothstep(.2, .85, hue)) : mix(c, p, smoothstep(1.1, 1.75, hue));
-}`;
+float fbm(vec2 p){ return no(p) * .52 + no(p * 2.1 + 7.) * .28 + no(p * 4.3 + 19.) * .14 + no(p * 8.7 + 31.) * .06; }`;
 const FIELD = HEAD + `
-uniform vec4 kelp[${kelp.length}];
+/* one big soft cloud, up on the left, with a few scraps trailing off it */
+float puff(vec2 p, float wide){
+  vec2 q = p - vec2(-.20 * wide + T * .0012, .285); q.x /= wide; q.y -= .03 * sin(q.x * 6. + 1.);
+  float body = 1. - length(q / vec2(.58, q.y > 0. ? .19 : .085)), bits = .55 - length((p - vec2(.66 * wide, .22)) / vec2(.42, .10));
+  return max(body * 1.05, bits * .5) + (fbm(p * vec2(4.2, 6.4) + vec2(T * .006, 2.)) - .5) * 1.35;
+}
+vec3 sky(vec2 p){
+  float y = clamp(p.y, 0., 1.), wide = min(1., L.x / L.y / 1.5);
+  vec3 c = mix(vec3(.93, .88, .90), vec3(.78, .84, .95), smoothstep(0., .09, y)); c = mix(c, vec3(.56, .69, .92), smoothstep(.06, .24, y)); c = mix(c, vec3(.36, .49, .83), smoothstep(.2, .46, y));
+  c += vec3(.08, .045, .02) * exp(-pow((p.x + .55 * wide) / .5, 2.)) * exp(-y * 9.);
+  float n = puff(p, wide), up = puff(p + vec2(-.035, .045), wide), k = smoothstep(.02, .30, n);
+  float lit = clamp(.62 - (up - n * .15) * .95 - (p.x + .2 * wide) * .55 + (p.y - .27) * 2.2, 0., 1.);
+  vec3 cl = mix(vec3(.48, .53, .77), vec3(.70, .72, .89), smoothstep(.0, .4, lit)); cl = mix(cl, vec3(.95, .87, .90), smoothstep(.35, .75, lit)); cl = mix(cl, vec3(1., .97, .97), smoothstep(.75, 1., lit));
+  c = mix(c, cl, k * .94);
+  float thin = smoothstep(.56, .74, fbm(vec2(p.x * 3. + 9., y * 26.))) * smoothstep(.02, .05, y) * smoothstep(.17, .09, y); return mix(c, vec3(.70, .73, .90), thin * .5);
+}
+float shoreAt(float x){ return .235 + .012 * sin(x * 3.1 + 1.) - .165 * smoothstep(.18, .95, x); }
 void main(){
-  vec2 P = vec2(gl_FragCoord.x, 200. - gl_FragCoord.y) / vec2(320., 200.) * L, d = vec2(P.x - C.x, C.y - P.y) / F;
-  float d2 = dot(d, d), zc = 1. / sqrt(d2 + 1e-5), nx = (P.x - C.x) / L.x * 2. * asp, ny = (C.y - P.y) / L.y * 2., ca = T * .55;
-  float pool = exp(-((nx + .62) * (nx + .62) * 2.4 + (ny - .3) * (ny - .3) * 1.5)), glow = exp(-d2 * 24.);
-  float v = .16 + pool * .44 + glow * .46 - .05 * clamp(nx, 0., 1.) + .12 * exp(-((nx - .75) * (nx - .75) * 4. + (ny - .5) * (ny - .5) * 2.5));
-  if (d.y > 0.){
-    float zs = 2.9 / (d.y + .02), xs = d.x * zs, near = clamp(1.25 - zs / 17., 0., 1.);
-    float w = sin(xs * 1.9 + ca + sin(zs * 1.3 - ca)) + sin(zs * 2.1 - ca * 1.3 + sin(xs * 1.6 + ca * .8)), c = 1. - abs(w) * .5;
-    v += near * c * c * c * (.09 + pool * .34);
-  } else { float zb = 1.02 / max(-d.y, 1e-3); if (zb > zc) v += clamp(1.1 - zb / 8., 0., 1.) * .07 * sin(d.x * zb * 7. + sin(zb * 5. + ca)) * (.4 + pool); }
-  float sh = (d.x + .25 + (1.3 - d.y) * .28) / (1.75 - d.y), beam = sin(sh * 19. + ca * .35) + sin(sh * 31. - ca * .5);
-  v += max(0., beam - .6) * .15 * pool;
-  for (int i = 0; i < ${kelp.length}; i++){
-    vec4 k = kelp[i]; if (k.y < zc) continue;
-    float h = (d.y * k.y + 1.02) / k.z; if (h < 0. || h > 1.) continue;
-    float X = k.x + sin(T * .9 + k.w + h * 3.4) * .1 * h, W = .055 * (1. - h * .7) * (1. + .5 * sin(h * k.z * 26. + k.w));
-    v *= 1. - .8 * smoothstep(W * 1.5, W * .5, abs(d.x * k.y - X)) * clamp(1.3 - k.y / 7., 0., 1.);
+  vec2 P = vec2(gl_FragCoord.x, 300. - gl_FragCoord.y) / vec2(480., 300.) * L, p = vec2(P.x - C.x, C.y - P.y) / L.y;
+  vec3 c; float x = p.x;
+  if (p.y > 0.){
+    c = sky(p);
+    /* the headland across the bay: scrubby green on top, ochre cliffs at its foot */
+    float e = smoothstep(.13, .22, x) * .022 + smoothstep(.2, .62, x) * .062 + (no(vec2(x * 16., 4.)) - .5) * .014 * smoothstep(.16, .3, x);
+    vec3 land = mix(vec3(.32, .42, .54), vec3(.42, .52, .60), no(vec2(x * 26., p.y * 60.))); land = mix(land, vec3(.66, .64, .74), smoothstep(.022, .004, p.y) * smoothstep(.62, .2, x)); land = mix(land, vec3(.62, .70, .90), .25);
+    c = mix(c, land, smoothstep(e + .003, e - .003, p.y) * step(.12, x));
+  } else {
+    float d = -p.y, z = 1. / (d + .02), X = x * z, sh = shoreAt(x), edge = sh + wash * .05 + (no(vec2(x * 9., 3.)) - .5) * .014, r = d / sh;
+    c = mix(vec3(.50, .63, .85), vec3(.27, .45, .73), smoothstep(0., .22, r)); c = mix(c, vec3(.34, .60, .78), smoothstep(.25, .65, r)); c = mix(c, vec3(.66, .83, .87), smoothstep(.62, 1., r));
+    float sw = no(vec2(X * .55 + T * .05, z * 1.7 + T * .3)) * .6 + no(vec2(X * 1.5 - T * .09, z * 3.6 + T * .5)) * .4; c *= .84 + .32 * sw;
+    float gold = exp(-pow((x + .52 * min(1., L.x / L.y / 1.6)) / (.07 + d * 1.3), 2.)); c += vec3(.30, .27, .24) * gold * smoothstep(.3, .75, sw);
+    /* rows of small breakers, bending round the bay */
+    for (int i = 0; i < 3; i++){
+      float a = fract(T / 24. + float(i) / 3.), at = mix(.30, 1.02, a) + (no(vec2(x * 5. + float(i) * 9., T * .08)) - .5) * .09, w = .018 + a * .05;
+      float crest = smoothstep(w, w * .15, abs(r - at)) * smoothstep(.28, .62, no(vec2(x * 11. + float(i) * 5., T * .22)) + a * .28), f = smoothstep(0., .2, a);
+      c = mix(c, vec3(.20, .38, .66), smoothstep(w * 2.6, 0., r - at) * step(at, r) * .0 + smoothstep(w * 3., 0., at - r) * step(r, at) * f * .4);
+      c = mix(c, vec3(.98, .99, 1.), crest * f * .92);
+      float lace = smoothstep(.52, .68, no(vec2(x * 30., r * 24. - T * .1))) * smoothstep(at, at - .02, r) * smoothstep(at - .28, at, r); c = mix(c, vec3(.96, .97, .95), lace * f * .5);
+    }
+    /* sand: glassy where a wave has just been, pale and soft above */
+    float up = d - sh; vec3 dry = mix(vec3(.83, .80, .84), vec3(.75, .73, .82), smoothstep(.05, .32, up)) * (.90 + .2 * fbm(vec2(x * 8., d * 24.)));
+    dry *= 1. - .10 * smoothstep(.5, .7, no(vec2(x * 26., d * 60.)));
+    vec3 wetc = mix(sky(vec2(x, .10 + up * 1.6)), vec3(.60, .60, .74), .42);
+    vec3 sand = mix(wetc, dry, smoothstep(.055, .10, up + (no(vec2(x * 6., 8.)) - .5) * .03));
+    /* the thin sheet of the last wave sliding up and back */
+    float in1 = d - edge; vec3 sheet = mix(sand, vec3(.78, .88, .94), .55); sheet = mix(sheet, vec3(.98, .99, 1.), smoothstep(.5, .7, no(vec2(x * 26., d * 46. - wash * 3.))) * .55);
+    vec3 beach = mix(sheet, sand, smoothstep(-.002, .003, in1)); beach = mix(beach, vec3(.46, .47, .64), smoothstep(.010, .002, in1) * step(0., in1) * .28);
+    beach = mix(beach, vec3(1., .99, .96), smoothstep(.0075, .001, abs(in1 + .003)) * .95);
+    c = mix(c, beach, smoothstep(-.012, .012, up));
+    /* the dunes close in on both sides of the path */
+    float side = abs(x) / (L.x / L.y * .5), bank = smoothstep(.60, .98, side + (no(vec2(x * 9., d * 9.)) - .5) * .16 - (.45 - d) * .7) * smoothstep(.18, .30, up + .02);
+    c = mix(c, mix(vec3(.40, .52, .58), vec3(.60, .66, .68), no(vec2(x * 30., d * 14.))), bank * .85);
   }
-  float bay = floor((zc + travel) / RIB), hue = nx * 1.15 + .86 - pool * .35 + (mod(bay * 5., 3.) - 1.) * .16 - glow * .9;
-  o = vec4(v, hue * .4 + .3, 0, 1);
+  o = vec4(clamp(c, 0., 1.), 1);
 }`;
-const BRUSH = HEAD + `
-uniform vec2 R; uniform sampler2D field, fish;
-vec2 at(vec2 P){ return texture(field, vec2(P.x / L.x, 1. - P.y / L.y)).rg; }
-/* one coat of dabs laid around the arch, bigger the nearer they are */
-vec3 coat(vec3 base, float th, float lr, float n, float dens, float seed){
-  float k = n / 6.2831853; vec2 q = vec2(th * k, lr * k + travel * n * .12), c0 = floor(q);
+/* Working out the brush strokes is slow, but they never move. So it is done once: for every pixel, STROKES
+   writes down which two dabs cover it, as steps to the spots they take their colour from, and how they mix. */
+const SPAN = 1.12;                                          /* the painting is a little bigger than the screen, so the view can drift */
+const STROKES = HEAD.replace('out vec4 o;', 'layout(location = 0) out vec4 o;') + `
+uniform vec2 R; layout(location = 1) out vec4 o2;
+const float K = .13;                                         /* dabs get smaller towards the horizon */
+vec2 s1, s2; float mixed, j1, j2;
+void coat(vec2 uv, vec2 P, float side, float n, float dens, float seed){
+  vec2 q = uv * vec2(n * .62, n), c0 = floor(q);
   for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++){
-    vec2 c = c0 + vec2(i, j), id = vec2(mod(c.x, n), c.y) + seed;
+    vec2 c = c0 + vec2(i, j), id = c + seed + side * 131.;
     float a = h1(id), b = h1(id + 17.3), e = h1(id + 41.7); if (e > dens) continue;
     vec2 m = c + .5 + (vec2(a, b) - .5) * .8, p = q - m;
-    float tilt = (b - .5) * 1.1, cs = cos(tilt), sn = sin(tilt); p = vec2(p.x * cs + p.y * sn, p.y * cs - p.x * sn);
-    p.y += p.x * p.x * .12 * (a - .5);
+    float tilt = (b - .5) * (side > 0. ? 1.3 : .28) + (side > 0. ? .12 : 0.), cs = cos(tilt), sn = sin(tilt); p = vec2(p.x * cs + p.y * sn, p.y * cs - p.x * sn);
+    p.y += p.x * p.x * .16 * (a - .5);
     float hair = no(vec2(p.y * 13. + a * 90., p.x * 1.6 + b * 30.));
-    float al = smoothstep(1.02, .72, abs(p.x) + (hair - .5) * .5) * smoothstep(.40 + .14 * a, .26, abs(p.y)) * (.55 + .45 * hair);
-    vec2 ang = vec2(m.x / k, (m.y - travel * n * .12) / k);
-    vec2 g = at(C + vec2(cos(ang.x), -sin(ang.x)) * exp(ang.y) * F);
-    float v = g.r + (a - .5) * (.05 + g.r * .22) + (hair - .5) * .06, hue = (g.g - .3) / .4 + (b - .5) * .8;
-    base = mix(base, light(hue, v), al * .92);
+    float al = smoothstep(1.02, .72, abs(p.x) + (hair - .5) * .5) * smoothstep(.42 + .14 * a, .27, abs(p.y)) * (.55 + .45 * hair) * .94;
+    vec2 w = m / vec2(n * .62, n); float d = max(exp(w.y) - K, .001), tone = .5 + (a - .5) * .5 + (hair - .5) * .5;
+    vec2 step_ = (C + vec2(w.x * (d + K), -d * side) * L.y - P) / L.y;
+    if (al > .5){ if (al < .97){ s2 = s1; j2 = j1; } s1 = step_; j1 = tone; mixed = 1. - al; if (al >= .97) { s2 = step_; j2 = tone; } }
+    else if (al > mixed){ s2 = step_; j2 = tone; mixed = al; }
   }
-  return base;
 }
 void main(){
-  vec2 P = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) / R * L, d = vec2(P.x - C.x, C.y - P.y) / F;
-  float r = length(d) + 1e-4, zc = 1. / r, th = atan(d.y, d.x), lr = log(r), nx = (P.x - C.x) / L.x * 2. * asp;
-  float zf = d.y < 0. ? -.72 / d.y : 1e6, grain = no(vec2(th * 60., lr * 9.)) - .5;
-  vec3 col;
-  float edge = zc - zf;                                    /* > 0: floor */
-  if (edge <= 0.){
-    vec2 g = at(P); col = light((g.g - .3) / .4, g.r);
-    float show = smoothstep(.05, .2, r);
-    if (show > 0.){ vec3 b = coat(col, th, lr, 30., .95, 3.); b = coat(b, th, lr, 54., .7, 60.); col = mix(col, b, show); }
-    vec4 f = texture(fish, P / L); col = mix(col, f.rgb, f.a);
-    /* ribs: dark paint with one lit edge */
-    float s = (zc + travel) / RIB + (no(d / r * 2.6 + 20. + floor((zc + travel) / RIB) * 7.) - .5) * .03, w = fwidth(zc / RIB) * 1.2 + .004, q = fract(s), fade = smoothstep(.55, .12, w);
-    float body = smoothstep(0., w, q) * smoothstep(.12 + w, .12, q), lit = smoothstep(0., w, q) * smoothstep(.034 + w, .034, q);
-    float side = clamp(.66 - nx * .72, .1, 1.);
-    col = mix(col, mix(vec3(.02, .02, .07), vec3(.05, .05, .17), clamp(zc * .3 + grain * .5, 0., 1.)), body * fade * .94);
-    col = mix(col, light(nx * 1.2 + .8, .2 + side * .5 + grain * .16), lit * fade * .9);
-    /* the long beam along the ceiling */
-    float bw = L.x / (R.x * r * F) * 1.5 + .001, wob = (no(vec2(lr * 7., 2.)) - .5) * .012, bt = th + wob;
-    float bm = d.x < 0. && d.y > 0. ? smoothstep(2.2 - bw, 2.2, bt) * smoothstep(2.29 + bw, 2.29, bt) : 0., bl = smoothstep(2.262 - bw, 2.262, bt);
-    col = mix(col, mix(vec3(.03, .04, .15), light(1., .52 + grain * .2), bl), bm * .95 * smoothstep(.06, .14, r));
-  } else {
-    /* wet floor: long vertical streaks of the light above */
-    float X = d.x * zf, aX = abs(X), far = (P.y - C.y) / (L.y - C.y);
-    float st = no(vec2(P.x * .55, P.y * .035)), fine = no(vec2(P.x * 1.7 + 9., P.y * .06));
-    vec2 M = vec2(P.x + sin(P.y * .5 + T * .9) * .8 * (1. + far), 2. * C.y - P.y);
-    M.y = min(M.y + (st - .5) * 46. * far, C.y - 1.);
-    vec2 g = at(vec2(M.x, max(M.y, 1.))); col = light((g.g - .3) / .4, g.r * (.72 + .5 * fine) + .02);
-    vec3 fs = vec3(0); float fa = 0.;
-    for (int i = 0; i < 7; i++){ vec4 f = texture(fish, vec2(M.x, clamp(M.y + (float(i) - 3.) * (1. + 4. * far), 0., C.y - 1.)) / L); fs += f.rgb * f.a; fa += f.a; }
-    if (fa > 0.) col = mix(col, fs / fa, fa / 7. * (.45 + .5 * fine));
-    float sm = (zf + travel) / RIB, sw = fwidth(zf / RIB) + .003, seam = smoothstep(.02 + sw, .02, abs(fract(sm) - .5)) * smoothstep(.4, .1, sw);
-    col *= (.7 - .3 * far) * (1. - .35 * clamp(nx, 0., 1.)) * (1. - .45 * seam); col += vec3(.012, .012, .045);
-    float xw = fwidth(X) + .004;
-    vec3 curb = mix(vec3(.02, .02, .07), vec3(.05, .06, .2), smoothstep(.74, .6, aX) * (.7 + fine * .6));
-    col = mix(col, curb, smoothstep(.6 - xw, .6, aX));
-    float ln = smoothstep(xw + .012, .008, abs(aX - .59));
-    col = mix(col, light(X < 0. ? .1 : 1.7, (X < 0. ? .74 : .5) - far * .16 + (fine - .5) * .2), ln * .9);
-  }
-  col += grain * .018 + (h1(gl_FragCoord.xy) - .5) * .016;                /* tooth of the paper; hides banding */
-  col *= 1. - .45 * smoothstep(.75, 1.5, length((P / L - vec2(.42, .5)) * vec2(1.7, 1.6)));
+  vec2 P = (vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) / R - .5) * ${SPAN.toFixed(2)} * L + .5 * L, p = vec2(P.x - C.x, C.y - P.y) / L.y;
+  float side = p.y > 0. ? 1. : -1., d = abs(p.y); vec2 uv = vec2(p.x / (d + K), log(d + K));
+  s1 = s2 = vec2(0); mixed = 0.; j1 = j2 = .5;
+  coat(uv, P, side, 11., .95, 3.); coat(uv, P, side, 21., .72, 60.); if (side < 0.) coat(uv, P, side, 36., .55, 90.);
+  float near = smoothstep(.0, .02, d); s1 *= near; s2 *= near;
+  o = vec4(s1, s2) * 2.5 + .5; o2 = vec4(clamp(mixed, 0., 1.), j1, j2, no(gl_FragCoord.xy * .35));
+}`;
+/* every frame: look the strokes up, and give each one its colour from the soft picture */
+const BRUSH = HEAD + `
+uniform vec2 R, D; uniform float zoom; uniform sampler2D field, birds, dabs, mixes;
+vec3 at(vec2 P){ return texture(field, vec2(P.x / L.x, 1. - P.y / L.y)).rgb; }
+void main(){
+  vec2 S = vec2(gl_FragCoord.x, R.y - gl_FragCoord.y) / R * L, P = (S - C - D) / zoom + C, m = (P / L - .5) / ${SPAN.toFixed(2)} + .5; m.y = 1. - m.y;
+  vec4 s = (texture(dabs, m) - .5) / 2.5 * L.y, k = texture(mixes, m);
+  vec3 a = at(P + s.xy) * (.91 + .18 * k.g), b = at(P + s.zw) * (.91 + .18 * k.b), col = mix(mix(a, b, k.r), at(P), .10);
+  vec4 f = texture(birds, P / L); if (P.x > 0. && P.y > 0. && P.x < L.x && P.y < L.y) col = mix(col, f.rgb, f.a);
+  col += (k.a - .5) * .024 + (h1(gl_FragCoord.xy) - .5) * .012;                /* tooth of the paper; hides banding */
+  col *= 1. - .16 * smoothstep(.7, 1.5, length((S / L - vec2(.46, .5)) * vec2(1.7, 1.5)));
   o = vec4(col, 1);
 }`;
 function initPaint(){
@@ -586,25 +635,36 @@ function initPaint(){
   };
   const tex = (unit, filter) => { const t = g.createTexture(); g.activeTexture(g.TEXTURE0 + unit); g.bindTexture(g.TEXTURE_2D, t);
     for (const [k, v] of [[g.TEXTURE_MIN_FILTER, filter], [g.TEXTURE_MAG_FILTER, filter], [g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE], [g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE]]) g.texParameteri(g.TEXTURE_2D, k, v); return t; };
-  const field = prog(FIELD), brush = prog(BRUSH); if (!field || !brush) return null;
-  const soft = tex(0, g.LINEAR); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 320, 200, 0, g.RGBA, g.UNSIGNED_BYTE, null);
+  const field = prog(FIELD), strokes = prog(STROKES), brush = prog(BRUSH); if (!field || !strokes || !brush) return null;
+  const soft = tex(0, g.LINEAR); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, 480, 300, 0, g.RGBA, g.UNSIGNED_BYTE, null);
   const fb = g.createFramebuffer(); g.bindFramebuffer(g.FRAMEBUFFER, fb); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, soft, 0);
   tex(1, g.NEAREST);
-  return {g, field, brush, fb};
+  const dabs = tex(2, g.NEAREST), mixes = tex(3, g.NEAREST), fb2 = g.createFramebuffer();
+  return {g, field, strokes, brush, fb, dabs, mixes, fb2};
 }
 function brushSize(){
-  const area = innerWidth * innerHeight, s = Math.min(Math.min(devicePixelRatio || 1, 1.5), Math.sqrt(1.5e6 / area)) * glScale;
+  if (!gl) return;
+  const {g, strokes, dabs, mixes, fb2} = gl, s = Math.min(Math.min(devicePixelRatio || 1, 1.5), Math.sqrt(2.2e6 / (innerWidth * innerHeight)));
   pc.width = Math.round(innerWidth * s); pc.height = Math.round(innerHeight * s);
+  /* the strokes, once per window size */
+  const w = Math.round(pc.width * SPAN), h = Math.round(pc.height * SPAN);
+  for (const [unit, t] of [[2, dabs], [3, mixes]]){ g.activeTexture(g.TEXTURE0 + unit); g.bindTexture(g.TEXTURE_2D, t); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA8, w, h, 0, g.RGBA, g.UNSIGNED_BYTE, null); }
+  g.bindFramebuffer(g.FRAMEBUFFER, fb2);
+  g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT0, g.TEXTURE_2D, dabs, 0); g.framebufferTexture2D(g.FRAMEBUFFER, g.COLOR_ATTACHMENT1, g.TEXTURE_2D, mixes, 0); g.drawBuffers([g.COLOR_ATTACHMENT0, g.COLOR_ATTACHMENT1]);
+  g.useProgram(strokes.p); g.viewport(0, 0, w, h); g.uniform2f(strokes.u('L'), LW, LH); g.uniform2f(strokes.u('C'), LW / 2, LH * HORIZON); g.uniform2f(strokes.u('R'), w, h);
+  g.drawArrays(g.TRIANGLES, 0, 3);
 }
 function brush(t, fresh){
   const {g, field, brush, fb} = gl;
   const use = (q, w, h) => { g.useProgram(q.p); g.viewport(0, 0, w, h); g.uniform2f(q.u('L'), LW, LH); g.uniform2f(q.u('C'), cx, cy);
-    g.uniform1f(q.u('F'), FOC); g.uniform1f(q.u('T'), t); g.uniform1f(q.u('travel'), travel); g.uniform1f(q.u('asp'), LW > LH ? 1 : .8); };
-  if (fresh){ g.activeTexture(g.TEXTURE1); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, LW, LH, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(image.data.buffer)); }
-  g.bindFramebuffer(g.FRAMEBUFFER, fb); use(field, 320, 200);
-  g.uniform4fv(field.u('kelp'), kelp.flatMap(k => [k.x, k.z, k.h, k.p])); g.drawArrays(g.TRIANGLES, 0, 3);
+    g.uniform1f(q.u('T'), t); g.uniform1f(q.u('wash'), wash(t)); };
+  if (fresh){
+    g.activeTexture(g.TEXTURE1); g.texImage2D(g.TEXTURE_2D, 0, g.RGBA, LW, LH, 0, g.RGBA, g.UNSIGNED_BYTE, new Uint8Array(image.data.buffer));
+    g.bindFramebuffer(g.FRAMEBUFFER, fb); use(field, 480, 300); g.drawArrays(g.TRIANGLES, 0, 3);
+  }
   g.bindFramebuffer(g.FRAMEBUFFER, null); use(brush, pc.width, pc.height);
-  g.uniform2f(brush.u('R'), pc.width, pc.height); g.uniform1i(brush.u('field'), 0); g.uniform1i(brush.u('fish'), 1); g.drawArrays(g.TRIANGLES, 0, 3);
+  g.uniform2f(brush.u('R'), pc.width, pc.height); g.uniform2f(brush.u('D'), driftX() / innerWidth * LW, driftY() / innerHeight * LH); g.uniform1f(brush.u('zoom'), Math.exp(travel * .1));
+  ['field', 'birds', 'dabs', 'mixes'].forEach((n, i) => g.uniform1i(brush.u(n), i)); g.drawArrays(g.TRIANGLES, 0, 3);
 }
 function setStyle(p){
   painted = p && !!gl; pc.hidden = !painted; sea.hidden = painted;
@@ -613,25 +673,21 @@ function setStyle(p){
 gl = initPaint();
 pc.addEventListener('webglcontextlost', () => { gl = null; setStyle(false); });
 
-/* browsers without WebGL 2 get the plain pixel tunnel from part 2 instead */
 /* ---------- run ---------- */
 let last = 0, still = 0;
 function frame(now){
   const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (diving && !RM) travel += dt * diving * (diving = Math.min(9, diving + dt * 6));
   pose(now, dt);
-  const time = RM ? 12 : now / 1000 + 20, fresh = now - lastSea > 32;
+  const time = RM ? 12 : now / 1000 + 20, fresh = now - lastSea > 30;
   if (fresh){ paint(time); lastSea = now; }
-  if (painted){
-    brush(time, fresh);
-    /* on a slow graphics card, paint on a smaller canvas */
-    if (now - t0 > 1500){ slow = slow * .95 + dt * .05; if (slow > .026 && glScale > .5){ glScale *= .8; slow = 0; brushSize(); } }
-  }
+  dune(time);
+  if (painted) brush(time, fresh);
   if (!RM || --still > 0) requestAnimationFrame(frame);
 }
 /* with reduced motion the page only redraws when something changes */
 function wake(){ if (!RM || !started) return; const idle = still <= 0; still = 3; lastSea = -1e9; if (idle) requestAnimationFrame(frame); }
-size(); brushSize(); addEventListener('resize', () => { size(); brushSize(); lastSea = -1e9; wake(); });
+size(); brushSize(); let sizing = 0; addEventListener('resize', () => { cancelAnimationFrame(sizing); sizing = requestAnimationFrame(() => { size(); brushSize(); lastSea = -1e9; wake(); }); });
 setStyle(true); paint(RM ? 12 : 20); if (painted) brush(RM ? 12 : 20, true);
 Promise.race([Promise.all(PIECES.map(L => L.ready)), new Promise(r => setTimeout(r, 6000))]).then(() => {
   started = true; last = t0 = performance.now(); still = 3; requestAnimationFrame(frame);
