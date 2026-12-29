@@ -6,17 +6,17 @@
 <title>Lisa Art Portfolio</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
 /* Layout: Lisa's homepage world: white paper, lavender airbrush haze, navy ink, periwinkle + mint + peach. Zines lie on the page; an opened zine lifts into a night-water reading stage. Single committed light look, all colors explicit. */
 :root{
   --paper:#fbfaf7; --haze:rgba(184,181,240,.62); --haze-soft:rgba(184,181,240,.32);
   --ink:#26254a; --night:#22214a; --indigo:#4b4fb4; --peri:#8080e0; --lav:#c9c7f3;
   --mint:#a3f2dc; --mint-line:#3fcf9f; --sage:#8fb3a3; --peach:#f5b766; --cream:#f3efe4;
-  --f-hand:'Jost','Century Gothic',system-ui,sans-serif;
-  --f-body:'Jost','Century Gothic',system-ui,sans-serif;
+  --f-hand:'Spectral',Georgia,'Times New Roman',serif;
+  --f-body:'Spectral',Georgia,'Times New Roman',serif;
   --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .35 .9 0 0 0 -.4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  --zw:clamp(118px,min(37vw,24vh),216px);
+  --zw:clamp(118px,min(39vw,29vh),340px);
   --pw:min(340px, calc((100vw - 40px) / 2), calc((100dvh - 190px) / 1.38));
   color-scheme:dark;
 }
@@ -41,40 +41,43 @@ a{color:inherit}
 
 /* ---------- the page: a rowboat in a sea cave (boat.js paints it) ---------- */
 #desk{position:relative;box-sizing:border-box;min-height:max(720px,100vh);min-height:max(720px,100svh);padding:26px 16px 0;display:flex;flex-direction:column;overflow:hidden;background:#0b0a22;color:#eceaff}
-#rock,#glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#rock,#hull{position:absolute;max-width:none;pointer-events:none}
 .desk-inner{position:relative;z-index:3;width:100%;max-width:1160px;margin:0 auto;display:flex;flex-direction:column;gap:30px}
 .desk-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 28px;align-items:start}
 .ident{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
 .logo{display:block;width:clamp(190px,23vw,270px);height:auto}
-.home-fish{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font:300 19px/1 var(--f-hand);color:#fff;text-shadow:0 0 10px #0b0a22,0 0 3px #0b0a22}
+.home-fish{display:inline-flex;align-items:center;min-height:44px;gap:6px;text-decoration:none;font:300 19px/1 var(--f-hand);color:#fff;text-shadow:0 0 10px #0b0a22,0 0 3px #0b0a22}
 .home-fish svg{width:66px;transition:transform .3s}
 .home-fish:hover svg{transform:translateX(-6px) rotate(-4deg)}
 .home-fish:focus-visible,.sound:focus-visible,.btn:focus-visible,.sheet-item:focus-visible{outline:2px dashed var(--mint);outline-offset:4px}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}
-.welcome{width:min(300px,100%);font:300 18px/1.45 var(--f-body);text-shadow:0 0 12px #0b0a22,0 0 12px #0b0a22,0 0 3px #0b0a22;position:relative}
+.tools{display:flex;flex-wrap:wrap;gap:4px 22px;margin:-4px 0 0 -4px}
+.welcome{isolation:isolate;width:min(300px,100%);font:400 18px/1.45 var(--f-body);text-shadow:0 0 12px #0b0a22,0 0 12px #0b0a22,0 0 3px #0b0a22;position:relative}
+.welcome::before{content:"";position:absolute;inset:-26px -34px;z-index:-1;background:radial-gradient(closest-side,rgba(8,8,28,.72),rgba(8,8,28,.5) 55%,transparent);pointer-events:none}
 .welcome p{margin:0 0 .35em}
-.sound{background:rgba(11,10,34,.55);border:1px solid rgba(201,199,243,.55);color:#eceaff;font:400 15px/1 var(--f-body);min-height:40px;padding:0 16px;cursor:pointer;border-radius:20px}
+.sound,.btn{background:none;border:0;color:#fff;cursor:pointer;text-shadow:0 0 10px #0b0a22,0 0 3px #0b0a22;text-decoration:underline transparent 1px;text-underline-offset:6px;transition:text-decoration-color .2s,color .2s}
+.sound:hover,.btn:hover,.home-fish:hover{text-decoration:underline 1px;text-underline-offset:6px}
+.sound{font:400 16px/1 var(--f-body);min-height:44px;padding:0 4px}
 .signpost img{display:block;width:clamp(120px,19vw,240px);height:auto;filter:drop-shadow(0 12px 16px rgba(5,4,20,.6))}
 
 
 /* ---------- the boat: you sit in the stern, the zines lie on the floorboards ---------- */
 .boat{position:relative;z-index:2;flex:1;width:calc(100% + 32px);margin:-12px -16px 0;min-height:600px;animation:drift 9s ease-in-out infinite;transform-origin:50% 80%}
 @keyframes drift{0%,100%{transform:translateY(-2px) rotate(-.35deg)}50%{transform:translateY(4px) rotate(.35deg)}}
-#hull{position:absolute;left:0;top:0;width:100%;height:calc(100% + 24px);pointer-events:none}
-.deck{position:absolute;left:0;right:0;bottom:22px;perspective:900px;perspective-origin:50% 100%;display:grid;justify-content:center;pointer-events:none}
-.zines{display:grid;grid-template-columns:repeat(2,var(--zw));gap:34px 46px;transform:rotateX(34deg);transform-origin:50% 100%;pointer-events:auto}
+.deck{position:absolute;left:0;right:0;bottom:clamp(30px,8.5vh,110px);perspective:900px;perspective-origin:50% 100%;display:grid;justify-content:center;pointer-events:none}
+.zines{display:grid;grid-template-columns:repeat(2,var(--zw));gap:34px 46px;transform:rotateX(29deg);transform-origin:50% 100%;pointer-events:auto}
 .zine{position:relative;width:var(--zw);aspect-ratio:1/1.38;transform:rotate(var(--rot));cursor:pointer;outline:none;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .zine::before{content:"";position:absolute;inset:0;background:#fff;box-shadow:1.5px 1.5px 0 var(--lav),3px 3px 0 #fff,4.5px 4.5px 0 var(--lav),6px 6px 0 #fff,4px 12px 18px 4px rgba(14,6,24,.75)}
 .zine:hover,.zine:focus-visible{transform:rotate(calc(var(--rot) * .4)) translateY(-12px) scale(1.04)}
 .zine:focus-visible .cover{outline:3px dashed var(--mint);outline-offset:8px}
 .zine.away{visibility:hidden}
 /* on wide screens the words sit beside the boat, not above it */
-@media (min-width:1000px){.desk-inner{height:176px}}
+@media (min-width:1000px){.desk-inner{height:64px}}
 /* lamplight: warm near the lantern, falling off toward you */
-.lamplight{position:absolute;inset:-330px 0 0;pointer-events:none;background:radial-gradient(ellipse 330px 470px at 50% 480px,rgba(255,190,96,.3),rgba(255,160,90,.12) 55%,transparent 78%)}
-.lantern{position:absolute;left:50%;top:26px;width:58px;margin-left:-29px;transform-origin:50% 0;animation:sway 6s ease-in-out infinite;pointer-events:none}
-.lantern::before{content:"";position:absolute;left:50%;top:58px;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,130,.75),rgba(255,170,80,.26) 30%,transparent 68%)}
-.lantern svg{position:relative;display:block;width:100%}
+.lamplight{position:absolute;inset:-330px 0 0;pointer-events:none;background:radial-gradient(ellipse 330px 440px at 50% calc(330px + var(--ly,150px)),rgba(255,190,96,.20),rgba(255,160,90,.08) 55%,transparent 78%)}
+.lantern{position:absolute;left:50%;top:26px;width:90px;transform-origin:50% 0;animation:sway 6s ease-in-out infinite;pointer-events:none}
+.lantern::before{content:"";position:absolute;left:50%;top:66%;width:300px;height:300px;margin:-150px;border-radius:50%;background:radial-gradient(circle,rgba(255,206,120,.50),rgba(255,160,76,.17) 30%,transparent 68%)}
+.lantern img{position:relative;display:block;width:100%;height:auto}
 @keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 
 /* ---------- covers (scale with their own width via cqw) ---------- */
@@ -84,9 +87,9 @@ a{color:inherit}
 .cover-in::after,.face::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:var(--grain);background-size:180px;opacity:.45;mix-blend-mode:multiply}
 .staple{position:absolute;left:-.5cqw;width:2.4cqw;height:10%;z-index:3;border-radius:1px;background:linear-gradient(90deg,#8b90a6,#f2f4fa 45%,#767c96);box-shadow:0 1px 1px rgba(0,0,0,.3)}
 .staple.s1{top:22%}.staple.s2{bottom:22%}
-.c-top,.c-foot{display:flex;justify-content:space-between;gap:2cqw;font:300 5.4cqw/1.05 var(--f-body);position:relative;z-index:1}
+.c-top,.c-foot{display:flex;justify-content:space-between;gap:2cqw;font:400 5.4cqw/1.05 var(--f-body);position:relative;z-index:1}
 .c-top{border-bottom:.7cqw solid currentColor;padding-bottom:1.4cqw}
-.c-title{margin:0;font:300 21cqw/.85 var(--f-hand);font-weight:300;letter-spacing:-.035em}
+.c-title{margin:0;font:300 18.5cqw/1.04 var(--f-hand);font-weight:300;letter-spacing:-.03em}
 .c-portfolio{background:var(--night);color:var(--mint)}
 .c-portfolio .c-title{color:var(--mint)}
 .c-portfolio .c-art{flex:1;min-height:0;border:.9cqw solid var(--peri);box-shadow:0 0 0 .6cqw var(--ink)}
@@ -151,11 +154,11 @@ a{color:inherit}
 @keyframes fadeOut{to{opacity:0}}
 .stage-bar{position:relative;z-index:2;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;padding:16px}
 .stage-top{box-sizing:border-box;justify-content:space-between;max-width:900px;width:100%;margin:0 auto}
-.stage-name{font:300 clamp(28px,3.6vw,38px)/1 var(--f-hand);color:var(--mint)}
-.btn{background:rgba(11,10,34,.6);border:1px solid rgba(201,199,243,.6);border-radius:24px;color:#fff;min-height:44px;padding:9px 16px;font:300 19px/1 var(--f-body);cursor:pointer;transition:transform .15s}
-.btn:hover{transform:translateY(-2px) rotate(-1deg)}
-.btn.round{width:48px;height:48px;padding:0;font-size:22px}
-.btn:disabled{opacity:.35;cursor:default;transform:none}
+.stage-name{font:200 clamp(28px,3.6vw,38px)/1 var(--f-hand);color:var(--mint)}
+.btn{min-height:44px;padding:9px 6px;font:300 20px/1 var(--f-body)}
+.btn.round{width:52px;height:48px;padding:0;font-size:30px}
+.btn.round:hover{text-decoration:none;color:var(--mint)}
+.btn:disabled{opacity:.35;cursor:default}
 .page-label{font:300 19px var(--f-body);color:var(--lav);min-width:15ch;text-align:center;font-variant-numeric:tabular-nums}
 .mount{position:relative;z-index:1;display:grid;place-items:center;min-height:0;pointer-events:none}
 .mount > *{pointer-events:auto}
@@ -176,19 +179,19 @@ a{color:inherit}
 .bk-portfolio,.bk-design{--page-bg:#f7f6fd}.bk-people{--page-bg:#f6f3ea}.bk-illustrations{--page-bg:#fff9ef}
 .soon{justify-content:center;text-align:center}
 .soon svg{width:64cqw}
-.soon p{margin:0;font:300 11cqw/1 var(--f-hand);}
+.soon p{margin:0;font:200 11cqw/1 var(--f-hand);}
 
 /* pages */
 .pg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:3.5cqw;padding:9cqw 9cqw 13cqw;color:var(--ink);overflow:hidden}
-.pg-num{position:absolute;left:0;right:0;bottom:4.5cqw;text-align:center;font:300 4.6cqw var(--f-hand);color:var(--indigo);pointer-events:none}
+.pg-num{position:absolute;left:0;right:0;bottom:4.5cqw;text-align:center;font:400 4.6cqw var(--f-hand);color:var(--indigo);pointer-events:none}
 .pg-num.light{color:#fff}
 .art{all:unset;position:relative;display:block;box-sizing:border-box;cursor:zoom-in;transition:transform .25s ease}
 .art:hover{transform:rotate(-.8deg) scale(1.02)}
 .art:focus-visible{outline:.8cqw dashed var(--indigo);outline-offset:1cqw}
 .art img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
 .v0{--page-bg:var(--night);background:var(--night);padding:7cqw 0 0}
-.v0 .art{width:min(88cqw,calc(116cqw*var(--r)));aspect-ratio:var(--r)}
-.v0-cap{background:#fff;color:var(--ink);font:300 5.4cqw/1 var(--f-body);padding:1.6cqw 3cqw;border:.7cqw solid var(--ink);pointer-events:none;transform:translateY(-7cqw) rotate(-1.5deg)}
+.v0 .art{width:min(88cqw,calc(111cqw*var(--r)));aspect-ratio:var(--r)}
+.v0-cap{background:#fff;color:var(--ink);font:400 5.4cqw/1 var(--f-body);padding:1.6cqw 3cqw;border:.7cqw solid var(--ink);pointer-events:none;transform:translateY(-7cqw) rotate(-1.5deg)}
 .v0 .hint{color:var(--mint);text-shadow:0 0 1.5cqw var(--night),0 0 1cqw var(--night)}
 .face:has(>.v0),.face:has(>.spread){--page-bg:var(--night)}
 .v1,.v2,.v3{justify-content:center}
@@ -208,27 +211,27 @@ a{color:inherit}
 .spread .art img{width:188cqw;max-width:none;height:100%}
 .sp-l .art{right:0}.sp-r .art{left:0}.sp-r .art img{margin-left:-94cqw}
 .sp-cap{position:absolute;left:6cqw;top:calc(65cqw + 94cqw/var(--r) + 4cqw);margin:0;font:300 8.6cqw/1 var(--f-hand);color:var(--mint)}
-.v3-note{font:300 8cqw/.95 var(--f-hand);margin:0;align-self:flex-end;text-align:right;}
+.v3-note{font:300 7.6cqw/1.1 var(--f-hand);margin:0;align-self:flex-end;text-align:right;}
 .hint{position:absolute;top:2.5cqw;right:5cqw;font:300 8cqw/1 var(--f-hand);color:var(--indigo);transform:rotate(8deg);pointer-events:none;z-index:2;text-shadow:0 0 1.5cqw #fff,0 0 1cqw #fff}
 .intro{align-items:flex-start;gap:2.6cqw}
-.i-k{font:300 4.6cqw var(--f-body);margin:0;color:var(--indigo)}
-.i-hand{font:300 10cqw/.9 var(--f-hand);margin:0 0 3cqw;}
-.i-t{font:300 12cqw/.9 var(--f-hand);font-weight:300;margin:2cqw 0 1cqw;color:var(--indigo)}
-.i-list{list-style:none;margin:0;padding:0;width:100%;font:300 5cqw/1.3 var(--f-body)}
+.i-k{font:400 4.6cqw var(--f-body);margin:0;color:var(--indigo)}
+.i-hand{font:200 8.8cqw/1.1 var(--f-hand);margin:0 0 3cqw;}
+.i-t{font:200 12cqw/1 var(--f-hand);font-weight:200;margin:2cqw 0 1cqw;color:var(--indigo)}
+.i-list{list-style:none;margin:0;padding:0;width:100%;font:400 5cqw/1.3 var(--f-body)}
 .i-list li{display:grid;grid-template-columns:18cqw 1fr;gap:2cqw;border-bottom:.35cqw dashed var(--peri);padding:1.4cqw 0}
 .i-list span{color:var(--indigo)}
 .i-list b{font-weight:300}
-.i-hand2{font:300 7.6cqw/.95 var(--f-hand);margin:auto 0 0;color:var(--indigo);}
+.i-hand2{font:300 7cqw/1.15 var(--f-hand);margin:auto 0 0;color:var(--indigo);}
 .notes .lines{flex:1;width:100%;background:repeating-linear-gradient(transparent 0 9cqw,rgba(128,128,224,.35) 9cqw calc(9cqw + 1px))}
 .back-cover{justify-content:flex-end;align-items:flex-start;gap:4cqw}
 .back-cover.c-portfolio{background:var(--night);color:var(--mint)}
 .back-cover.c-people{background:var(--cream)}
 .back-cover.c-design{background:var(--lav)}
 .back-cover.c-illustrations{background:var(--peach)}
-.bc-price{position:absolute;top:10cqw;right:9cqw;width:32cqw;aspect-ratio:1;border-radius:50%;border:.8cqw solid currentColor;display:grid;place-content:center;text-align:center;transform:rotate(12deg);font:300 4.4cqw/1.05 var(--f-body)}
-.bc-price b{font:300 13cqw/1 var(--f-hand);font-weight:300}
-.bc-text{font:300 5cqw/1.4 var(--f-body);margin:0}
-.bc-small{font:300 4cqw var(--f-body);margin:0;opacity:.75}
+.bc-price{position:absolute;top:10cqw;right:9cqw;width:32cqw;aspect-ratio:1;border-radius:50%;border:.8cqw solid currentColor;display:grid;place-content:center;text-align:center;transform:rotate(12deg);font:400 4.4cqw/1.05 var(--f-body)}
+.bc-price b{font:200 13cqw/1 var(--f-hand);font-weight:200}
+.bc-text{font:400 5cqw/1.4 var(--f-body);margin:0}
+.bc-small{font:400 4cqw var(--f-body);margin:0;opacity:.75}
 
 /* detail: one of Lisa's comic panels */
 .detail{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px}
@@ -244,7 +247,7 @@ a{color:inherit}
 .slip-art img{display:block;width:100%;height:auto}
 .slip-text{position:relative;min-width:0;display:flex;flex-direction:column;gap:8px}
 .slip-no{margin:0;font:300 18px var(--f-body);color:var(--indigo)}
-.slip h2{margin:0;font:300 clamp(34px,4.6vw,50px)/.95 var(--f-hand);font-weight:300;text-wrap:balance}
+.slip h2{margin:0;font:200 clamp(32px,4.4vw,48px)/1.05 var(--f-hand);font-weight:200;text-wrap:balance}
 .slip dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:2px 16px;font:300 19px/1.4 var(--f-body)}
 .slip dt{color:var(--indigo)}
 .slip dd{margin:0}
@@ -277,7 +280,7 @@ a{color:inherit}
 </svg>
 
 <main id="desk" class="stickable">
-  <canvas id="rock" aria-hidden="true"></canvas>
+  <img id="rock" alt="">
   <canvas id="glow" aria-hidden="true"></canvas>
   <div class="desk-inner">
     <header class="desk-head">
@@ -297,10 +300,10 @@ a{color:inherit}
 
   </div>
   <div class="boat" id="boat">
-    <canvas id="hull" aria-hidden="true"></canvas>
+    <img id="hull" alt="">
     <div class="deck"><section class="zines" id="zines" aria-label="Zines"></section></div>
     <div class="lamplight" aria-hidden="true"></div>
-    <div class="lantern" aria-hidden="true"><svg viewBox="0 0 58 100" stroke="#26254a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M29 0v18" fill="none"/><path d="M13 38C13 12 45 12 45 38" fill="none" stroke="#d9a06a" stroke-width="3.5"/><path d="M14 38h30l-5-10H19z" fill="#8a5a6c"/><path d="M12 42h34l3 42H9z" fill="#ffe2a0"/><path d="M29 52c9 11 10 26 0 27-10-1-9-16 0-27z" fill="#ff9a4a" stroke="none"/><path d="M29 62c5 7 5 15 0 16-5-1-5-9 0-16z" fill="#fff6d2" stroke="none"/><path d="M22 42l-2 42M36 42l2 42" stroke-width="2"/><path d="M7 84h44v9H7z" fill="#8a5a6c"/></svg></div>
+    <div class="lantern" id="lantern" aria-hidden="true"><img src="assets/cave/lantern.webp" width="240" height="384" alt=""></div>
   </div>
   <section class="sheet" id="sheet" hidden aria-label="Sticker sheet">
     <div class="sheet-head"><b>sticker sheet</b><span>drag one out ↗</span></div>
@@ -401,7 +404,7 @@ const STICKERS = {
   moon:   {size:44, svg:`<svg viewBox="0 0 100 100"><path d="M64 8A44 44 0 1 0 92 68 34 34 0 1 1 64 8z" fill="#8080e0" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="M64 8A44 44 0 1 0 92 68 34 34 0 1 1 64 8z" fill="none" stroke="#26254a" stroke-width="3" stroke-linejoin="round"/><circle cx="34" cy="56" r="4" fill="#c9c7f3"/><circle cx="44" cy="74" r="3" fill="#c9c7f3"/></svg>`},
   spark:  {size:40, svg:`<svg viewBox="0 0 100 100"><path d="M50 4C54 38 62 46 96 50 62 54 54 62 50 96 46 62 38 54 4 50 38 46 46 38 50 4z" fill="#f4f0b8" stroke="#fff" stroke-width="9" stroke-linejoin="round" paint-order="stroke"/><path d="M50 4C54 38 62 46 96 50 62 54 54 62 50 96 46 62 38 54 4 50 38 46 46 38 50 4z" fill="none" stroke="#26254a" stroke-width="2.5" stroke-linejoin="round"/></svg>`},
   bubbles:{size:42, cls:'clear', svg:`<svg viewBox="0 0 100 100" fill="rgba(201,199,243,.45)" stroke="#4b4fb4" stroke-width="3"><circle cx="40" cy="60" r="26"/><circle cx="76" cy="30" r="15"/><circle cx="74" cy="78" r="9"/><path d="M28 50a14 14 0 0 1 10-10M70 24a7 7 0 0 1 6-4" stroke="#fff" stroke-linecap="round"/></svg>`},
-  hey:    {size:72, svg:`<svg viewBox="0 0 150 70"><rect x="4" y="4" width="142" height="62" fill="#fff" stroke="#fff" stroke-width="8"/><rect x="6" y="6" width="138" height="58" fill="#fff" stroke="#26254a" stroke-width="4"/><text x="75" y="48" text-anchor="middle" font-family="Jost, sans-serif" font-weight="300" font-size="34" fill="#4b4fb4">hey!</text></svg>`},
+  hey:    {size:72, svg:`<svg viewBox="0 0 150 70"><rect x="4" y="4" width="142" height="62" fill="#fff" stroke="#fff" stroke-width="8"/><rect x="6" y="6" width="138" height="58" fill="#fff" stroke="#26254a" stroke-width="4"/><text x="75" y="48" text-anchor="middle" font-family="Spectral, Georgia, serif" font-weight="300" font-size="34" fill="#4b4fb4">hey!</text></svg>`},
   washi1: {size:104, cls:'washi', svg:`<svg viewBox="0 0 200 44"><polygon points="6,0 194,0 199,8 195,16 200,25 196,34 199,44 5,44 0,36 4,27 0,18 5,9" fill="url(#g-washi1)" opacity=".85"/></svg>`},
   washi2: {size:96, cls:'washi', svg:`<svg viewBox="0 0 200 44"><polygon points="4,0 196,0 200,9 196,18 199,27 195,36 198,44 6,44 1,35 5,26 0,17 4,8" fill="url(#g-washi2)" opacity=".88"/></svg>`}
 };

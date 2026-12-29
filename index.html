@@ -4,12 +4,12 @@
 <meta name="claude:search" content="An illustrated personal homepage built as a pop-up book on a painted beach in cool, soft daylight: a big pale cloud, a curved periwinkle bay, dune grass and weathered posts. Hand-drawn paper cut-outs stand up from an open book while pixel sandpipers run from the waves and back. An optional sound button plays waves and distant gulls. A poem is handwritten across the open book. Hover or tap a cut-out to fly to it and follow its link; the easel leads to an art portfolio, the headphones and the spilled cup to a night beach of favourite music, drinks and books.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Homemade+Apple&family=Spectral:wght@200;300;400&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--paper:#fffdf8;--ink:#26254a;--indigo:#4b4fb4;--peach:#f5b766;--mint:#a3f2dc;--night:#070716}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;overflow:hidden}
-body{background:#c9d6ec;font:300 16px/1.4 Jost,'Century Gothic',system-ui,sans-serif;letter-spacing:.01em;color:var(--ink)}
+body{background:#c9d6ec;font:300 17px/1.4 Spectral,Georgia,serif;color:var(--ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #dune{will-change:transform;pointer-events:none}#dune canvas{position:absolute;left:0;bottom:0;transform-origin:50% 100%;will-change:transform}
 #sea,#paint,#dune{position:fixed;inset:0;width:100%;height:100%}#sea{image-rendering:pixelated}
@@ -22,22 +22,19 @@ body{background:#c9d6ec;font:300 16px/1.4 Jost,'Century Gothic',system-ui,sans-s
 .piece span{position:absolute;inset:0 0 6%;display:grid;place-items:center;font-weight:300;font-size:calc(var(--u)*33);letter-spacing:.02em;transform:rotate(-1.5deg)}
 /* the welcome card: greeting and bio. Its paper is assets/cut/welcome.webp, so a new drawing can replace that file */
 .piece .bio{inset:13% 10% 12%;display:flex;flex-direction:column;justify-content:center;align-items:stretch;place-items:normal;text-align:left;transform:none;color:#1f2050;font-weight:400;font-size:calc(var(--u)*var(--k,1)*17.6);line-height:1.3;letter-spacing:0}
-.bio b{font-weight:300;font-size:1.62em;line-height:1.15;letter-spacing:.01em;margin-bottom:.2em}.bio i{font-style:normal}.bio i+i{margin-top:.28em}
-/* the poem, written across the open book */
-#verse{position:absolute;pointer-events:none}
+.bio b{font-weight:200;font-size:1.78em;line-height:1.1;letter-spacing:-.01em;margin-bottom:.2em}.bio i{font-style:normal}.bio i+i{margin-top:.28em}
 .piece:focus-visible{outline:3px dashed var(--indigo);outline-offset:4px;border-radius:12px}
 /* the open book the cut-outs stand on */
 #book{position:absolute;left:0;width:100%;transform-style:preserve-3d;transform-origin:50% 0;pointer-events:none}
-.leaf{position:absolute;top:0;width:50%;height:100%;background:var(--paper);transform-style:preserve-3d}
-.leaf.l{left:0;transform-origin:100% 50%;border-radius:10px 0 0 10px;background:linear-gradient(270deg,#8f95bd 0,#ccd2ea 4%,#eaeefa 16%,#f7f8fe 65%,#e6eaf7)}
-.leaf.r{left:50%;transform-origin:0 50%;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#8f95bd 0,#c6cce6 5%,#e4e8f7 20%,#f1f3fc 70%,#d9def0)}
-.leaf::after{content:'';position:absolute;inset:-6% 4% 74%;background:radial-gradient(closest-side,rgba(66,72,130,.34),rgba(66,72,130,0))}
-.edge{position:absolute;left:0;width:100%;top:100%;height:calc(var(--u)*24);transform-origin:50% 0;transform:rotateX(-90deg);background:repeating-linear-gradient(#eef1fb 0 2px,#b3bbdc 2px 3px);border-bottom:calc(var(--u)*7) solid #6b79b8}
+#book div,#book canvas{position:absolute}#book .leaf{top:0;width:50%;height:100%;transform-style:preserve-3d}
+#book .leaf.l{left:0;transform-origin:100% 50%}#book .leaf.r{left:50%;transform-origin:0 50%}
+#book .leaf *{backface-visibility:visible}
+.shade{background:radial-gradient(closest-side,rgba(38,38,78,.62) 0,rgba(38,38,78,.5) 62%,rgba(38,38,78,0));pointer-events:none}
 [hidden]{display:none!important}
-#sound i{font-style:normal}@media (max-width:640px){#sound span{display:none}#sound{min-width:44px}}
+#sound i{font-style:normal}@media (max-width:640px){#sound span{display:none}#sound{min-width:44px;font-size:28px;line-height:1}}
 #bar{position:fixed;display:flex;gap:8px;right:max(16px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top))}
-.btn{font:inherit;min-height:44px;background:rgba(250,251,255,.78);color:var(--ink);border:1px solid rgba(38,37,74,.35);border-radius:22px;padding:4px 16px;cursor:pointer}
-.btn:hover{border-color:var(--ink);background:#fafbff}.btn:active{transform:translateY(2px)}
+.btn{font:inherit;font-weight:400;font-size:18px;min-height:44px;min-width:44px;background:none;color:#10123c;border:0;padding:4px 8px;cursor:pointer;text-shadow:0 0 12px rgba(255,255,255,.55)}
+.btn:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}.btn:active{transform:translateY(2px)}
 .btn:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
 #veil{position:fixed;inset:0;background:var(--night);opacity:0;pointer-events:none;transition:opacity .6s .45s}
 #veil.on{opacity:1}
@@ -48,7 +45,7 @@ body{background:#c9d6ec;font:300 16px/1.4 Jost,'Century Gothic',system-ui,sans-s
 <canvas id="paint" aria-hidden="true" hidden></canvas>
 <div id="dune" aria-hidden="true"></div>
 <div id="room"><div id="cam"><div id="world">
-  <div id="book" aria-hidden="true"><div class="leaf r"><div class="edge"></div></div><div class="leaf l"><div class="edge"></div></div></div>
+  <div id="book" aria-hidden="true"><div class="leaf r"></div><div class="leaf l"></div></div>
 </div></div></div>
 <div id="bar"><button class="btn" id="sound"><i aria-hidden="true">♪</i> <span>hear the waves</span></button><button class="btn" id="replay">fold it up again</button></div>
 <p id="poem" class="sr">my dreams always converged to one spot—the beach.
@@ -95,7 +92,7 @@ const BOX = {
 const PIECES = [
   {id:'easel',   z:20,  label:'art portfolio', go:'zine-portfolio.html'},
   {id:'bed',     z:40,  label:'fish dreams'},
-  {id:'phones',  z:75,  label:'my music'},
+  {id:'phones',  z:75,  label:'my music', go:'beach.html#music'},
   {id:'pool',    z:85, still:1,  label:'the pool'},
   {id:'logo',    z:300, bob:4, label:'lisa zheng'},
   {id:'jelly',   z:140, still:1, bob:3, label:'jellyfish'},
@@ -103,7 +100,7 @@ const PIECES = [
   {id:'laptop',  z:165, bob:3, label:'code + tech'},
   {id:'figure',  z:185, label:'me'},
   {id:'eel',     z:200, bob:7, swim:9,  line:1, label:'dream eel'},
-  {id:'bottle',  z:210, bob:2, label:'starbucks ratings'},
+  {id:'bottle',  z:210, bob:2, label:'starbucks ratings', go:'beach.html#drinks'},
   {id:'insta',   z:215, bob:3, swim:5,  label:'instagram', out:'https://www.instagram.com/lisaazheng/'},
   {id:'twit',    z:235, bob:3, swim:-6, label:'twitter', out:'https://twitter.com/lisathing'},
   {id:'email',   z:225, bob:3, swim:5,  label:'lisa.zheng000@gmail.com', out:'mailto:lisa.zheng000@gmail.com'},
@@ -178,15 +175,15 @@ function size(){
   [W, H, FLOOR] = tall ? [700, 1440, 1424] : [1200, 859, 846];
   SW = tall ? Math.min(vw * .92, (vh - 134) * W / H) : Math.min(vw * .86, vh * .775 * W / H, 1500);
   U = SW / W; SH = H * U; P = Math.max(SW, SH * .8) * 1.7;
-  cam.style.cssText = `width:${SW}px;height:${SH}px;perspective:${P}px;margin-top:${tall ? -62 : -SH * .075}px;--u:${U}px`;
+  cam.style.cssText = `width:${SW}px;height:${SH}px;perspective:${P}px;margin-top:${tall ? -62 : -SH * .1}px;--u:${U}px`;
   for (const L of PIECES){
     const [x, y, w, h] = BOX[L.id], [dx, dy, grow = 1] = tall ? TALL[L.id] : [0, 0];
     L.box = [x + dx, y + dy, w * grow, h * grow];
     L.b.style.cssText = `left:${(x + dx) * U}px;top:${(y + dy) * U}px;width:${w * grow * U}px;height:${h * grow * U}px;--k:${grow};transform-origin:50% ${(FLOOR - y - dy) * U}px`;
   }
-  const depth = tall ? 620 : 560;
+  const depth = tall ? 620 : 505;
   book.style.top = FLOOR * U + 'px'; book.style.height = depth * U + 'px'; book.style.left = -W * .03 * U + 'px'; book.style.width = W * 1.06 * U + 'px';
-  bookZ = -150 * U; writeVerse(tall, depth);
+  bookZ = -150 * U; bind(tall, depth);
   seaSize();
 }
 
@@ -216,7 +213,7 @@ function pose(now, dt){
   for (const p in camS) camS[p] += (camT[p] - camS[p]) * k;
   const open = smooth(t / 1.5), tip = 1 - smooth(t / 1.9);
   cam.style.opacity = RM ? 1 : smooth(t / .6);                /* the book fades in as it starts to open */
-  verse.style.opacity = RM ? 1 : smooth((t - 1.15) / .8);     /* the writing shows once the page is down */
+  inkTo(RM ? 1 : Math.round(smooth((t - 1.15) / .8) * 12) / 12);     /* the writing shows once the page is down */
   world.style.transform = `translateZ(${camS.zc}px) rotateX(${camS.rx - tip * 16}deg) rotateY(${camS.ry}deg) translate(${-camS.fx}px,${-camS.fy}px)`;
   book.style.transform = `translateZ(${bookZ}px) rotateX(90deg)`;
   leafL.style.transform = `rotateY(${(1 - open) * 179}deg)`;
@@ -376,8 +373,7 @@ function drawPiper(set, X, Y, k, dir, pose, legs, shade){
 }
 /* the flock. x: where it likes to be (0 is the middle of the screen, in screen heights), gap: how near the water it dares to go, k: size */
 const FLOCK = [
-  {x:-.72, gap:.012, k:1}, {x:-.62, gap:.030, k:1.08}, {x:-.50, gap:.016, k:.95}, {x:-.655, gap:.052, k:.66}, {x:-.30, gap:.022, k:1}, {x:-.05, gap:.014, k:1.05},
-  {x:.10, gap:.034, k:.68}, {x:.30, gap:.018, k:1}, {x:.50, gap:.020, k:1.05}, {x:.585, gap:.034, k:1}, {x:.63, gap:.016, k:.7},
+  {x:-.40, gap:.018, k:1}, {x:.60, gap:.020, k:1}, {x:-.60, gap:.030, k:.7},
 ];
 /* each wave sends them up the sand, then they chase it back down and peck at what it left behind */
 function piperAt(f, i, t){
@@ -409,7 +405,7 @@ function paint(t){
     const X = -S * 2 + a * (LW + S * 4), Y = cy * (1 - g.y) + Math.sin(t * .3 + g.p) * LH * .015;
     for (const side of [-1, 1]) for (let i = 0; i <= S; i++){ const q = i / S, h = q < .5 ? q * (.5 + flap * .5) : .25 + flap * .25 - (q - .5) * .55; dot(Math.round(X + side * i), Math.round(Y - h * S), q > .75 ? [70, 72, 104] : [250, 248, 246], 255); if (q < .5) dot(Math.round(X + side * i), Math.round(Y - h * S) + 1, [150, 156, 184], 255); }
   }
-  const birds = (LW < LH ? FLOCK.slice(0, 7) : FLOCK).map((f, i) => { const a = piperAt(f, i, t), b = piperAt(f, i, t + .06); return {f, i, ...a, vx:(b.x - a.x) / .06, vd:(b.d - a.d) / .06}; }).sort((a, b) => a.d - b.d);
+  const birds = (LW < LH ? FLOCK.slice(0, 2) : FLOCK).map((f, i) => { const a = piperAt(f, i, t), b = piperAt(f, i, t + .06); return {f, i, ...a, vx:(b.x - a.x) / .06, vd:(b.d - a.d) / .06}; }).sort((a, b) => a.d - b.d);
   for (const b of birds){
     const speed = Math.hypot(b.vx, b.vd * 2), run = speed > .012, [X, Y] = at(b.x, b.d), size = b.f.k * Math.min(LH, LW * 1.25) * .043 / 13 * clamp(b.d / .25, .45, 1.5) * zoom;
     const dir = Math.abs(b.vx) > .004 ? Math.sign(b.vx) : rand(b.i, Math.floor(t / WAVE)) > .5 ? 1 : -1, peck = !run && Math.sin(t * 5.5 + b.i * 2.3) > .1 && Math.sin(t * .9 + b.i * 1.7) > -.3;
@@ -435,22 +431,49 @@ function plainBeach(t){
 }
 
 /* ---------- dune grass and weathered posts, either side of the sandy path ---------- */
-const dn = $('#dune'); let blades = [], posts = [], tufts = [];
+const dn = $('#dune'); let clumps = [], posts = [], tufts = [];
 function duneSize(){
   const w = innerWidth, h = innerHeight, u = Math.min(h, w * 1.3), keep = seed; seed = 77;
-  /* how far in the dunes reach, from each side, at a height y (0 at the top of the grass, 1 at the bottom of the screen) */
-  const reach = w < h ? .2 : clamp((w - h * .95) / 2 / w, .12, .3), top = .70, C = ['#3f6470','#5b7f83','#7f9c97','#a5b6a8','#c6cdbd','#e4e2d3'];
-  blades = [];
-  const n = Math.round(clamp(w / 2.6, 170, 620));
+  /* Marram grass grows in clumps: every blade fans out from one root, tapers to a point and bows over with the wind.
+     y runs from 0 at the back of the dune to 1 at the bottom of the screen. */
+  const reach = w < h ? .2 : clamp((w - h * .95) / 2 / w, .12, .3), top = .72, n = Math.round(clamp(w / 21, 26, 74));
+  clumps = [];
   for (let i = 0; i < n; i++){
-    const side = i % 2 ? 1 : -1, y = i / n, inn = reach * (.42 + .75 * y) * Math.sqrt(rnd()), X = side < 0 ? inn * w : w - inn * w;
-    const crest = (side < 0 ? .06 : -.03) * h * (1 - y) + Math.abs(X - (side < 0 ? 0 : w)) / w * h * .16;
-    blades.push({x:X, y:h * (top + .36 * y) + crest, l:u * rnd(.15, .07) * (.75 + .5 * y), b:rnd(1.1, .2) - (side > 0 ? .25 : 0), w:rnd(2.6, 1.1) * u / 800, c:C[clamp(Math.floor(rnd() * 3.4 + y * 1.2 + rnd() * rnd() * 2), 0, 5)], p:X / w * 7 + rnd(1)});
+    const side = i % 2 ? 1 : -1, y = clamp((i + rnd()) / n, 0, 1), inn = reach * (.34 + .72 * y) * Math.pow(rnd(), .62), X = side < 0 ? inn * w : w - inn * w;
+    const crest = (side < 0 ? .06 : -.03) * h * (1 - y) + Math.abs(X - (side < 0 ? 0 : w)) / w * h * .16, near = .5 + .62 * y, B = [];
+    for (let k = Math.round(17 + rnd(15)); k--;){
+      const fan = (rnd() + rnd() - 1), old = rnd() < .16, len = u * (.105 + rnd(.095)) * near * (1 - Math.abs(fan) * .25);
+      B.push({x:fan * 11 * near * u / 800, a:fan * .62 + .1, l:len, bow:.25 + rnd(.75) + Math.abs(fan) * .3, w:(1.5 + rnd(1.9)) * near * u / 800, tone:rnd(), old, d:rnd()});
+    }
+    const S = []; for (let k = rnd() < .55 ? 1 + Math.floor(rnd(2.4)) : 0; k--;) S.push({x:rnd(6, -6) * near * u / 800, a:rnd(.3, -.12), l:u * (.19 + rnd(.07)) * near, bow:.18 + rnd(.2), w:1.25 * near * u / 800, h:rnd(.24, .19)});
+    clumps.push({x:X, y:h * (top + .36 * y) + crest, near, z:y, B:B.sort((a, b) => a.d - b.d), S});
   }
+  clumps.sort((a, b) => a.y - b.y);
   posts = (w < h ? [[.035, .80, .13], [.96, .76, .11]] : [[.040, .86, .22], [.122, .775, .145], [.172, .735, .10], [.965, .80, .20], [.900, .725, .13], [.858, .685, .088], [.832, .66, .062]]).map(([x, y, s], i) => ({x:x * w, y:y * h, s:s * u, lean:rnd(.05, -.05), i}));
   seed = keep; growDune();
 }
-/* Drawn once, onto four sheets: the posts, then three of grass. After that the sheets only slide and lean. */
+const tint = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t)), ink = (c, a = 1) => `rgba(${c.join()},${a})`;
+/* the middle line of a blade, bowing further over the nearer it gets to its tip */
+function bend(b, X, Y){ const pts = [], N = 9; let x = X + b.x, y = Y, a = b.a * .55; for (let i = 0; i <= N; i++){ pts.push([x, y, a]); a += (b.bow * .30 + b.a * .1) * (i / N) * .62; x += Math.sin(a) * b.l / N; y -= Math.cos(a) * b.l / N; } return pts; }
+function blade(x, b, X, Y, haze){
+  const P = bend(b, X, Y), N = P.length - 1, tip = P[N], wide = i => b.w * (i < 2 ? .75 + i * .13 : 1) * Math.pow(1 - i / N, .7) * .5;
+  const root = tint(b.old ? [104, 92, 74] : [38, 62, 58], haze, .1 + .35 * (1 - b.near)), mid = tint(b.old ? [186, 168, 128] : tint([70, 104, 84], [118, 146, 104], b.tone), haze, .12 + .4 * (1 - b.near)), end = tint(b.old ? [224, 208, 168] : tint([128, 156, 118], [196, 204, 156], b.tone), haze, .1 + .35 * (1 - b.near));
+  const g = x.createLinearGradient(P[0][0], P[0][1], tip[0], Math.min(tip[1], P[0][1] - 4)); g.addColorStop(0, ink(root)); g.addColorStop(.42, ink(mid)); g.addColorStop(1, ink(end));
+  const L = P.map(([a, c, k], i) => [a - Math.cos(k) * wide(i), c - Math.sin(k) * wide(i)]), R = P.map(([a, c, k], i) => [a + Math.cos(k) * wide(i), c + Math.sin(k) * wide(i)]);
+  const run = (q, first) => q.forEach(([a, c], i) => { if (!i) first ? x.moveTo(a, c) : x.lineTo(a, c); else { const [d, e] = q[i - 1]; x.quadraticCurveTo(d, e, (a + d) / 2, (c + e) / 2); if (i === q.length - 1) x.lineTo(a, c); } });
+  x.fillStyle = g; x.beginPath(); run(L, true); run(R.reverse(), false); x.closePath(); x.fill();
+  if (b.w > 1.7){                                          /* light catches one side of the wider blades */
+    x.strokeStyle = b.old ? 'rgba(255,244,214,.4)' : 'rgba(226,238,206,.36)'; x.lineWidth = b.w * .2; x.beginPath(); L.slice(1, -1).forEach(([a, c], i) => i ? x.lineTo(a + b.w * .16, c) : x.moveTo(a + b.w * .16, c)); x.stroke(); }
+}
+/* a flower stalk: thin and upright, with a long pale seed head */
+function stalk(x, b, X, Y, haze, near){
+  const P = bend(b, X, Y), N = P.length - 1, dry = tint([178, 160, 118], haze, .1 + .3 * (1 - near)), pale = tint([232, 216, 176], haze, .08 + .3 * (1 - near)), dark = tint([134, 114, 82], haze, .1 + .3 * (1 - near));
+  x.strokeStyle = ink(dry); x.lineWidth = b.w; x.beginPath(); P.forEach(([a, c], i) => i ? x.lineTo(a, c) : x.moveTo(a, c)); x.stroke();
+  const at = t => { const q = Math.min(N - .001, t * N), i = q | 0, f = q - i; return [P[i][0] + (P[i + 1][0] - P[i][0]) * f, P[i][1] + (P[i + 1][1] - P[i][1]) * f, P[i][2]]; };
+  for (let k = 0; k < 46; k++){ const t = k / 46, [a, c, d] = at(1 - b.h + b.h * t), fat = Math.sin(Math.PI * Math.min(1, t * .92 + .1)) * b.w * 2.1, sd = k % 2 ? 1 : -1, len = b.l * .03;
+    x.strokeStyle = ink(k % 5 === 0 ? dark : k % 3 ? pale : dry); x.lineWidth = b.w * .62; x.beginPath(); x.moveTo(a + sd * fat * .2, c); x.lineTo(a + sd * fat + Math.sin(d) * len, c - Math.cos(d) * len); x.stroke(); }
+}
+/* Drawn once, onto four sheets: the posts, then the grass from back to front. After that the sheets only slide and lean. */
 function growDune(){
   const w = innerWidth, h = innerHeight, S = Math.min(devicePixelRatio || 1, 2), M = 40, from = h * .5;
   dn.replaceChildren(); tufts = [];
@@ -469,9 +492,10 @@ function growDune(){
         x.restore();
       }
 
-    } else blades.forEach((b, i) => { if ((i >> 1) % 3 !== n - 1) return;
-      const k = b.b * .55 + .1 + Math.sin(b.p) * .1, X = b.x + Math.sin(k) * b.l, Y = b.y - Math.cos(k) * b.l;
-      x.strokeStyle = b.c; x.lineWidth = b.w; x.beginPath(); x.moveTo(b.x, b.y); x.quadraticCurveTo(b.x + b.l * .04, b.y - b.l * .62, X + b.l * .16 * Math.sign(k), Y + b.l * .05); x.stroke(); });
+    } else clumps.forEach((c, i) => { if (Math.min(2, Math.floor(i / clumps.length * 3)) !== n - 1) return;
+      const haze = [138, 158, 190], R = 30 * c.near * innerHeight / 800, g = x.createRadialGradient(0, 0, 0, 0, 0, R);
+      g.addColorStop(0, 'rgba(48,52,74,.42)'); g.addColorStop(1, 'rgba(48,52,74,0)'); x.save(); x.translate(c.x + R * .15, c.y); x.scale(1.5, .36); x.fillStyle = g; x.fillRect(-R, -R, R * 2, R * 2); x.restore();
+      c.S.forEach(b => stalk(x, b, c.x, c.y, haze, c.near)); c.B.forEach(b => { b.near = c.near; blade(x, b, c.x, c.y, haze); }); });
   }
 }
 /* how far the view has drifted, in screen pixels */
@@ -480,31 +504,108 @@ function dune(t){
   dn.style.transform = `translate3d(${driftX() * 1.4}px,${driftY() * 1.4}px,0) scale(${Math.exp(travel * .16)})`; dn.style.transformOrigin = `50% ${HORIZON * 100}%`;
   if (!RM) tufts.forEach((c, i) => { c.style.transform = `skewX(${(Math.sin(t * (.8 + i * .17) + i * 2.1) * .9 + Math.sin(t * 1.9 + i) * .35).toFixed(3)}deg)`; });
 }
-/* one little sandpiper that has wandered up onto the right-hand page of the book */
+/* one sandpiper that has wandered up onto the near corner of the right-hand page, close to you */
 const pal = document.createElement('div'), perch = document.createElement('canvas'); pal.className = 'layer'; pal.append(perch); world.append(pal); perch.style.cssText = 'position:absolute;image-rendering:pixelated'; perch.setAttribute('aria-hidden', 'true');
 let palAt = -1;
 function friend(t){
   if (t - palAt < .07 && t >= palAt) return; palAt = t;
   const tall = W < 1000; pal.hidden = tall; if (tall) return;
-  const S = Math.max(2, U * 3.6), w = 150, h = 15; if (perch.width !== w){ perch.width = w; perch.height = h; }
-  perch.style.width = w * S + 'px'; perch.style.height = h * S + 'px'; perch.style.left = 640 * U + 'px'; perch.style.top = FLOOR * U - h * S + 'px'; pal.style.transform = `translateZ(${120 * U}px)`;
+  const S = Math.max(2, U * 6), w = 70, h = 17; if (perch.width !== w){ perch.width = w; perch.height = h; }
+  perch.style.width = w * S + 'px'; perch.style.height = h * S + 'px'; perch.style.left = 660 * U + 'px'; perch.style.top = FLOOR * U - (h - 2) * S + 'px'; pal.style.transform = `translateZ(${285 * U}px)`;
   const x = perch.getContext('2d'), T = 7, k = Math.floor(t / T), p = t / T - k, spot = q => 12 + rand(q, 9) * (w - 24), go = step(0, .22, p), X = spot(k) + (spot(k + 1) - spot(k)) * go, run = p < .2 && !RM;
   x.clearRect(0, 0, w, h);
-  drawPiper((i, j, c) => { x.fillStyle = `rgb(${c})`; x.fillRect(i, j, 1, 1); }, X, h - 1 - (run && Math.sin(t * 30) > 0 ? 1 : 0), 1, spot(k + 1) > spot(k) ? 1 : -1, !run && Math.sin(t * 5) > .3 && Math.sin(t * .8) > .1 ? 'peck' : 'up', run ? 'abcb'[Math.floor(t * 14) & 3] : 'stand', false);
+  drawPiper((i, j, c, a) => { x.fillStyle = `rgba(${c},${a / 255 * (a < 255 ? .6 : 1)})`; x.fillRect(i, j, 1, 1); }, X, h - 3 - (run && Math.sin(t * 30) > 0 ? 1 : 0), 1, spot(k + 1) > spot(k) ? 1 : -1, !run && Math.sin(t * 5) > .3 && Math.sin(t * .8) > .1 ? 'peck' : 'up', run ? 'abcb'[Math.floor(t * 14) & 3] : 'stand', true);
 }
 
-/* ---------- the poem, handwritten across the open book ---------- */
-const verse = document.createElement('canvas'); verse.id = 'verse'; verse.setAttribute('aria-hidden', 'true');
-function writeVerse(tall, depth){
-  const host = tall ? book : leafL; if (verse.parentNode !== host) host.append(verse);
-  const lines = $('#poem').textContent.trim().split('\n').map(l => l.trim()), pw = (tall ? W * 1.06 : W * .53) * U, x = verse.getContext('2d'), F = "'Homemade Apple', cursive";
-  const S = 2 * Math.min(2, Math.max(1, devicePixelRatio || 1)), wide = pw * (tall ? .80 : .87), w = Math.round(wide * S); x.font = `40px ${F}`;
-  const size = w / Math.max(...lines.map(l => x.measureText(l).width)) * 40 * .97, gap = size * 1.6;
-  verse.width = w; verse.height = Math.round(gap * 4.1);
-  /* the page lies almost flat, so the writing is stretched away from you, like lettering painted on a road */
-  verse.style.cssText = `left:${pw * (tall ? .10 : .07)}px;top:${depth * U * (tall ? .27 : VERSE[0])}px;width:${wide}px;height:${depth * U * (tall ? .44 : VERSE[1])}px`;
-  x.font = `${size}px ${F}`; x.fillStyle = '#23255e'; x.strokeStyle = '#23255e'; x.lineWidth = size * .022; x.textBaseline = 'alphabetic';
+/* ---------- the book ----------
+   Each side is one sheet of paper cut into narrow strips, and the strips are set along a curve, so the page
+   rises out of the spine and settles towards its edge. In front are the cut edges of all the pages under it,
+   and under those a cloth cover. Drawn once for each window size. */
+const STRIPS = 14, LAP = 3, BLOCK = 34;                               /* how many strips to a page, and how thick the pages are */
+/* the height of the page, u from 0 at the spine to 1 at the outer edge */
+let dip = 20; const swell = u => -dip * Math.exp(-u * 15) + 9 * Math.exp(-Math.pow((u - .27) / .27, 2)) - 5 * u * u;
+let sides = [], poemCv = null, poemAt = null, inked = -1, shade = null;
+const sheetOf = (w, h) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); return c; };
+/* the poem, handwritten. The page lies almost flat, so the letters are stretched away from you, like lettering painted on a road */
+function poem(tall, pw, dh, S){
+  const lines = $('#poem').textContent.trim().split('\n').map(l => l.trim()), F = "'Homemade Apple', cursive", wide = pw * (tall ? 1.6 : .87), w = Math.round(wide * S), c = sheetOf(w, 8), x = c.getContext('2d');
+  x.font = `40px ${F}`; const size = w / Math.max(...lines.map(l => x.measureText(l).width)) * 40 * .97, gap = size * 1.6; c.height = Math.round(gap * 4.1);
+  x.font = `${size}px ${F}`; x.fillStyle = x.strokeStyle = '#23255e'; x.lineWidth = size * .022;
   lines.forEach((l, i) => { x.fillText(l, size * .1, gap * (i + .72)); x.strokeText(l, size * .1, gap * (i + .72)); });
+  poemCv = c; poemAt = [pw * (tall ? .20 : .05), dh * (tall ? .27 : VERSE[0]), wide, dh * (tall ? .44 : VERSE[1])];   /* across the whole spread, from the left edge */
+}
+let footAt = .3;
+/* whatever stands on the page leaves a soft shadow on it */
+function shadows(w, h, S, feet){
+  const c = sheetOf(w * S / 2, h * S / 2), x = c.getContext('2d'); x.scale(S / 2, S / 2);
+  for (const [a, b] of feet){ const R = (b - a) / 2, q = x.createRadialGradient(0, 0, 0, 0, 0, 1); q.addColorStop(0, 'rgba(44,46,96,.5)'); q.addColorStop(.6, 'rgba(44,46,96,.26)'); q.addColorStop(1, 'rgba(44,46,96,0)'); x.save(); x.translate(a + R, h * footAt); x.scale(R * 1.12, h * .085); x.fillStyle = q; x.fillRect(-1, -1, 2, 2); x.restore(); }
+  return c;
+}
+function paper(side, w, h, S){
+  const c = sheetOf(w * S, h * S), x = c.getContext('2d'), keep = seed; seed = side + 40; x.scale(S, S); if (side < 0){ x.translate(w, 0); x.scale(-1, 1); }   /* always drawn as the right-hand page */
+  x.fillStyle = '#f6f3ee'; x.fillRect(0, 0, w, h);
+  /* light comes from the left: slopes facing it are bright, the others fall into a cool shade */
+  const g = x.createLinearGradient(0, 0, w, 0);
+  for (let i = 0; i <= 40; i++){ const u = i / 40, k = (swell(u + .01) - swell(u - .01)) / .02 / 100 * -side, deep = Math.exp(-u * 13) * (side > 0 ? .40 : .56) * dip / 20, v = clamp(deep + Math.max(0, -k) * .32 + (side > 0 ? .03 : .01) + u * u * .05, 0, .85); g.addColorStop(u, `rgba(72,74,122,${v.toFixed(3)})`); }
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  /* paper fibres and a faint mottle */
+  for (let i = 0; i < 900; i++){ x.strokeStyle = rnd() < .5 ? 'rgba(120,112,120,.07)' : 'rgba(255,255,255,.22)'; x.lineWidth = .6; const X = rnd(w), Y = rnd(h), a = rnd(6.3), l = 1 + rnd(5); x.beginPath(); x.moveTo(X, Y); x.lineTo(X + Math.cos(a) * l, Y + Math.sin(a) * l); x.stroke(); }
+  for (let i = 0; i < 26; i++){ const X = rnd(w), Y = rnd(h), R = w * rnd(.22, .08), q = x.createRadialGradient(X, Y, 0, X, Y, R); q.addColorStop(0, i % 2 ? 'rgba(206,186,160,.075)' : 'rgba(150,164,216,.07)'); q.addColorStop(1, 'rgba(200,190,170,0)'); x.fillStyle = q; x.fillRect(X - R, Y - R, R * 2, R * 2); }
+  /* the pages underneath show as fine lines along the outer edge */
+  for (let i = 0; i < 5; i++){ x.strokeStyle = `rgba(92,94,140,${.34 - i * .05})`; x.lineWidth = .8; x.beginPath(); const X = w - 1.2 - i * 1.9 * U; x.moveTo(X, 0); x.quadraticCurveTo(X - 1.5 * U, h * .5, X, h); x.stroke(); }
+  seed = keep; return c;
+}
+/* the front of the block of pages: a few hundred thin lines that follow the curve above them */
+function edges(side, w, S){
+  const up = 10, h = (up + BLOCK) * U, c = sheetOf(w * S, h * S), x = c.getContext('2d'), keep = seed; seed = side + 60; x.scale(S, S); if (side < 0){ x.translate(w, 0); x.scale(-1, 1); }
+  const Y = (u, t) => (up - swell(u) * (1 - t) - (-BLOCK) * t) * U, trace = (t, a = 0) => { for (let i = 0; i <= 48; i++){ const u = i / 48; x[i || a ? 'lineTo' : 'moveTo'](u * w, Y(u, t)); } };
+  x.beginPath(); trace(0); x.lineTo(w, h); x.lineTo(0, h); x.closePath(); x.save(); x.clip();
+  const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#f3f0ec'); g.addColorStop(.55, '#d9d6de'); g.addColorStop(1, '#8d8db0'); x.fillStyle = g; x.fillRect(0, 0, w, h);
+  for (let i = 1; i < 30; i++){ const t = i / 30 + rnd(.012); x.strokeStyle = rnd() < .3 ? `rgba(255,253,248,${rnd(.7, .3)})` : `rgba(82,82,124,${rnd(.44, .12)})`; x.lineWidth = rnd(.9, .4); x.beginPath(); trace(t); x.stroke(); }
+  const q = x.createLinearGradient(0, 0, w, 0); q.addColorStop(0, 'rgba(40,40,84,.6)'); q.addColorStop(.07, 'rgba(40,40,84,.14)'); q.addColorStop(.2, 'rgba(40,40,84,0)'); q.addColorStop(1, 'rgba(40,40,84,.1)'); x.fillStyle = q; x.fillRect(0, 0, w, h);
+  x.restore(); x.strokeStyle = 'rgba(255,255,255,.9)'; x.lineWidth = 1; x.beginPath(); trace(.012); x.stroke();
+  seed = keep; return [c, up];
+}
+function cloth(w, h, S){
+  const c = sheetOf(w * S, h * S), x = c.getContext('2d'), keep = seed; seed = 91; x.fillStyle = '#3d4688'; x.fillRect(0, 0, c.width, c.height);
+  for (let i = 0; i < c.width; i += 2){ x.fillStyle = `rgba(${rnd() < .5 ? '20,24,66' : '132,144,214'},${rnd(.16)})`; x.fillRect(i, 0, 1, c.height); }
+  for (let i = 0; i < c.height; i += 2){ x.fillStyle = `rgba(${rnd() < .5 ? '20,24,66' : '132,144,214'},${rnd(.16)})`; x.fillRect(0, i, c.width, 1); }
+  seed = keep; return c;
+}
+function bind(tall, depth){
+  const pw = W * .53 * U, dh = depth * U, S = Math.min(2, Math.max(1, devicePixelRatio || 1)), over = 11 * U, low = -BLOCK * U, thick = 8 * U; sides = []; inked = -1; dip = tall ? 9 : 20; footAt = tall ? .33 : .37; poem(tall, pw, dh, S * 1.5);
+  const put = (host, el, css) => { el.style.cssText = css; host.append(el); return el; };
+  for (const old of book.querySelectorAll(':scope>.shade,:scope>.mark')) old.remove();
+  const sh = shade = document.createElement('div'); sh.className = 'shade'; book.prepend(sh); sh.style.cssText = `left:${-pw * .09}px;top:${-dh * .06}px;width:${pw * 2.2}px;height:${dh * 1.24}px;transform:translateZ(${low - thick * 2.4}px)`;
+  [leafL, leafR].forEach((leaf, n) => {
+    const side = n ? 1 : -1, off = W * .03 + (n ? W * .53 : 0), feet = ['phones', 'pool'].map(id => PIECES.find(L => L.id === id).box).map(b => [(b[0] + off - (n ? W * 1.06 : 0)) * U, (b[0] + b[2] + off - (n ? W * 1.06 : 0)) * U]).map(([a, b]) => [Math.max(a, 0), Math.min(b, pw)]).filter(([a, b]) => b - a > 90 * U);
+    leaf.replaceChildren();
+    /* cover: a board a little bigger than the pages, with a front lip */
+    put(leaf, cloth(pw + over, dh + over * 2, 1), `left:${n ? 0 : -over}px;top:${-over}px;width:${pw + over}px;height:${dh + over * 2}px;transform:translateZ(${low}px)`);
+    const lip = cloth(pw + over, thick, 1), lx = lip.getContext('2d'), lg = lx.createLinearGradient(0, 0, 0, lip.height); lg.addColorStop(0, 'rgba(190,200,255,.5)'); lg.addColorStop(.3, 'rgba(120,130,210,0)'); lg.addColorStop(1, 'rgba(14,16,52,.6)'); lx.fillStyle = lg; lx.fillRect(0, 0, lip.width, lip.height);
+    put(leaf, lip, `left:${n ? 0 : -over}px;top:${dh + over}px;width:${pw + over}px;height:${thick}px;transform-origin:50% 0;transform:translateZ(${low}px) rotateX(-90deg)`);
+    const [front, up] = edges(side, pw, S * 1.5); put(leaf, front, `left:0;top:${dh}px;width:${pw}px;height:${(up + BLOCK) * U}px;transform-origin:50% 0;transform:translateZ(${up * U}px) rotateX(-90deg)`);
+    const page = paper(side, pw, dh, S), dark = shadows(pw, dh, S, feet), list = [];
+    for (let i = 0; i < STRIPS; i++){
+      /* strips are narrow by the spine, where the page bends most */
+      const e = k => Math.pow(k / STRIPS, 1.55), a = e(i), b = e(i + 1), za = swell(a) * U, zb = swell(b) * U, run = (b - a) * pw, len = Math.hypot(run, zb - za), c = sheetOf((len + LAP) * S, dh * S);
+      const tilt = -Math.atan2(zb - za, run) * side;
+      put(leaf, c, `top:0;height:${dh}px;width:${len + LAP}px;` + (n ? `left:${a * pw}px;transform-origin:0 50%;` : `right:${a * pw}px;transform-origin:100% 50%;`) + `transform:translateZ(${za}px) rotateY(${tilt}rad)`);
+      list.push({c, from:n ? a * pw : pw - b * pw - LAP, wide:run + LAP});
+    }
+    sides.push({page, dark, list, pw, dh, S, left:n ? pw : 0});
+  });
+  /* a ribbon to mark the place */
+  const rb = sheetOf(16 * U * S, 128 * U * S), q = rb.getContext('2d'); q.scale(U * S, U * S); const rg = q.createLinearGradient(0, 0, 16, 0); rg.addColorStop(0, '#e58a55'); rg.addColorStop(.4, '#f8b183'); rg.addColorStop(1, '#c96f42'); q.fillStyle = rg; q.beginPath(); q.moveTo(0, 0); q.lineTo(16, 0); q.lineTo(16, 128); q.lineTo(8, 117); q.lineTo(0, 128); q.fill(); rb.className = 'mark';
+  put(book, rb, `left:${pw + 26 * U}px;top:${dh}px;width:${16 * U}px;height:${128 * U}px;transform-origin:50% 0;transform:translateZ(${-12 * U}px) rotateX(-68deg) rotateZ(-5deg)`);
+}
+/* lay the page, and as much of the writing as shows by now, onto the strips */
+function inkTo(a){
+  if (a === inked) return; inked = a; const [px, py, pw, ph] = poemAt;
+  shade.style.opacity = a;
+  for (const s of sides){
+    for (const k of s.list){ const x = k.c.getContext('2d'), w = k.c.width, h = k.c.height, S = s.S; x.globalAlpha = 1; x.drawImage(s.page, k.from * S, 0, k.wide * S, h, 0, 0, w, h);
+      if (a > 0){ const f = w / (k.wide * S); x.globalAlpha = a; x.drawImage(s.dark, k.from * S / 2, 0, k.wide * S / 2, h / 2, 0, 0, w, h); x.globalCompositeOperation = 'multiply'; x.drawImage(poemCv, (px - s.left - k.from) * S * f, py * S, pw * S * f, ph * S); x.globalCompositeOperation = 'source-over'; } } }
 }
 document.fonts?.load("20px 'Homemade Apple'").then(() => { size(); wake(); });
 

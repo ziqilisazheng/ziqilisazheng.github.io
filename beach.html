@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Low tide</title>
+<meta name="claude:search" content="A coloured-pencil dock at low tide, seen from behind someone sitting at its end. An iced chai opens a receipt of drink ratings, white headphones play a playlist, and a stack of books lists favourites with stars.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@200;300;400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#26254a;--soft:#5a5a80;--indigo:#4b4fb4;--paper:#fdf9f0;--sky:#e9e2dc}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;overflow:hidden}
+body{background:var(--sky);color:var(--ink);font:300 17px/1.4 Spectral,Georgia,serif}
+/* the painting fills the window; its foot stays in view, and any extra is trimmed from the sky and sides */
+#view{position:fixed;overflow:hidden}
+#view>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#water{position:absolute;pointer-events:none}
+.thing{position:absolute;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;outline:none}
+.thing img{display:block;width:100%;height:100%;opacity:0;transition:opacity .3s;filter:brightness(1.07) drop-shadow(0 0 5px #fff6dc) drop-shadow(0 0 16px rgba(255,226,170,.95));animation:glint 9s 2s ease-in-out infinite}
+#to-music img{animation-delay:5s}#to-books img{animation-delay:8s}
+@keyframes glint{0%,16%,100%{opacity:0}7%{opacity:.85}}
+.thing:hover img,.thing:focus-visible img,.thing[aria-expanded=true] img{opacity:1;animation:none}
+.thing:focus-visible{outline:3px dashed var(--indigo);outline-offset:4px;border-radius:14px}
+header{position:fixed;inset:0 0 auto;display:flex;align-items:flex-start;justify-content:space-between;padding:max(16px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 0 max(24px,env(safe-area-inset-left));pointer-events:none}
+header>*{pointer-events:auto}
+h1{font:200 44px/1.05 Spectral,Georgia,serif;letter-spacing:-.01em;margin:0;color:#2f3168}
+.btn{font:inherit;font-size:19px;color:#2f3168;min-height:44px;padding:4px 0;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.btn:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+/* the three papers */
+dialog{border:0;padding:0;margin:auto;background:none;color:var(--ink);max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:visible}
+dialog,#roll{outline:none}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(52,58,104,.2)}
+dialog[open]{animation:rise .45s cubic-bezier(.2,.8,.3,1)}
+@keyframes rise{from{transform:translateY(40px);opacity:0}}
+.x{position:absolute;right:6px;top:8px;z-index:2;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;border-radius:50%}
+.x svg{width:18px;height:18px}.x:hover{background:rgba(38,37,74,.08)}
+h2{font:200 32px/1.1 Spectral,Georgia,serif;letter-spacing:-.01em;margin:0}
+.link{color:var(--indigo);text-underline-offset:3px;text-decoration-thickness:1px;display:inline-block;padding:10px 0}
+.small{font-weight:400;font-size:15px;color:var(--soft);margin:0}
+/* receipt */
+#drinks{width:376px;height:calc(100dvh - 24px);filter:drop-shadow(0 14px 22px rgba(38,37,74,.35))}
+#drinks[open]{animation:print .9s cubic-bezier(.25,.7,.3,1)}
+@keyframes print{from{transform:translateY(-102%)}}
+.slip{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--paper);background-image:linear-gradient(90deg,rgba(80,70,110,.09),transparent 7%,transparent 93%,rgba(80,70,110,.09));mask:linear-gradient(#000 0 0) 0 0/100% calc(100% - 7px) no-repeat,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 100%/14px 7px repeat-x}
+.slip .top{padding:24px 26px 12px;text-align:center;border-bottom:1.5px dashed #b9b2c4}
+.slip .top .small{margin-top:4px}
+#chips{display:flex;justify-content:center;gap:4px;margin-top:12px}
+.chip{font:400 15px/1 Spectral,Georgia,serif;color:var(--ink);background:none;border:1px solid transparent;border-radius:20px;min-height:40px;padding:0 13px 2px;cursor:pointer}
+.chip:hover{border-color:#b9b2c4}.chip[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#roll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:8px 26px 30px;scrollbar-width:thin;scrollbar-color:#c9c2d2 transparent}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:36px 1fr auto;gap:14px;align-items:center;padding:7px 0}
+#list canvas{width:36px;height:56px;image-rendering:pixelated;display:block}
+#list b{font-weight:400;font-size:19px;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+#list b i{font-style:normal;font-weight:300;font-size:15px;color:var(--soft)}
+#list span{line-height:1.25;text-wrap:pretty}
+.sum{border-top:1.5px dashed #b9b2c4;margin-top:12px;padding-top:12px;font-variant-numeric:lining-nums}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:3px 0}
+.bars{height:46px;margin-top:20px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,#0000 2px 5px,var(--ink) 5px 6px,#0000 6px 10px,var(--ink) 10px 14px,#0000 14px 17px,var(--ink) 17px 18px,#0000 18px 23px)}
+/* books and music */
+.card{background:var(--paper);border-radius:6px;box-shadow:0 14px 34px rgba(38,37,74,.32);overflow:auto;overscroll-behavior:contain}
+#books{width:460px}#books .card{padding:24px 28px 16px}
+#shelf{list-style:none;margin:14px 0 6px;padding:0}
+#shelf li{display:grid;grid-template-columns:40px 1fr auto;gap:16px;align-items:center;padding:9px 0;border-top:1px solid #ddd5dc}
+.cover{width:40px;height:58px;border-radius:2px 4px 4px 2px;box-shadow:1px 2px 4px rgba(38,37,74,.4),inset 5px 0 0 rgba(0,0,0,.13),inset 0 0 0 1px rgba(0,0,0,.08);background:var(--c);position:relative}
+.cover::after{content:'';position:absolute;left:12px;right:7px;top:12px;height:8px;border-block:2px solid var(--i)}
+#shelf b{display:block;font-weight:300;font-size:20px;line-height:1.2}
+.stars{width:106px;height:16px;image-rendering:pixelated;display:block}
+#music{width:460px}#music .card{padding:24px 24px 20px}
+#player{margin-top:16px}#player iframe{display:block;border:0;width:100%;height:min(352px,55dvh);border-radius:12px;background:#e6dfe6}
+#soon{margin:10px 0 6px}
+@media (min-width:900px){#drinks{margin-right:max(24px,7vw)}#books{margin-left:max(24px,7vw)}}
+@media (max-width:640px){h1{font-size:36px}header{padding-inline:18px}#books .card{padding-inline:20px}#shelf li{gap:12px}#shelf b{font-size:18px}.stars{width:80px;height:12px}.slip .top,#roll{padding-inline:20px}}
+#veil{position:fixed;inset:0;background:var(--sky);pointer-events:none;opacity:0;transition:opacity .5s;animation:surface .9s}
+#veil.on{opacity:1}
+@keyframes surface{from{opacity:1}}
+@media (prefers-reduced-motion:reduce){#veil,.thing img,dialog[open],#drinks[open]{animation:none;transition:none}}
+</style></head><body>
+<main id="view">
+  <img id="paint" alt="A blue wooden dock at low tide in coloured pencil. Someone with long dark hair and a plaid shirt sits at the end, looking out at pale water and a small low sun, with a rowing boat beside them.">
+  <canvas id="water" aria-hidden="true"></canvas>
+  <button class="thing" id="to-books" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="favourite books"><img alt=""></button>
+  <button class="thing" id="to-drinks" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="iced chai: starbucks ratings"><img alt=""></button>
+  <button class="thing" id="to-music" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="headphones: music"><img alt=""></button>
+</main>
+<header><h1>low tide</h1><a class="btn" id="home" href="index.html">head home</a></header>
+
+<dialog id="drinks" aria-labelledby="h-drinks"><div class="slip">
+  <div class="top"><h2 id="h-drinks">starbucks ratings</h2><p class="small">i never have the same drink twice</p><div id="chips"></div></div>
+  <div id="roll" tabindex="0" role="region" aria-label="drinks, best first"><ul id="list"></ul><div class="sum" id="sum"></div><div class="bars" aria-hidden="true"></div></div>
+</div></dialog>
+<dialog id="books" aria-labelledby="h-books"><div class="card"><h2 id="h-books">favourite books</h2><ul id="shelf"></ul><a class="link" href="https://www.goodreads.com/user/show/90906961-lisa-zheng" target="_blank" rel="noopener">my goodreads</a></div></dialog>
+<dialog id="music" aria-labelledby="h-music"><div class="card"><h2 id="h-music">on repeat</h2><p id="soon">my playlist is on its way</p><div id="player" hidden></div><a class="link" id="open" target="_blank" rel="noopener" hidden>open in spotify</a></div></dialog>
+<div id="veil"></div>
+<script src="favourites.js"></script>
+<script>
+{
+const $ = s => document.querySelector(s), RM = matchMedia('(prefers-reduced-motion: reduce)').matches, INK = '#12123a';
+const el = (t, p = {}, ...kids) => { const e = Object.assign(document.createElement(t), p); e.append(...kids); return e; };
+/* the painting in three shapes: where each thing sits in it (left, top, width, height in %) and where the water glints */
+const ART = {"wide":{"size":[2200,1375],"chai":[70.742,62.625,7.148,23.562],"phones":[38.828,77.438,16.641,17.75],"books":[16.016,65.25,16.484,19.438]},"mid":{"size":[1360,1600],"chai":[58.456,60.875,9.118,16.688],"phones":[30.882,80.688,27.059,17.25],"books":[26.176,61.625,18.971,13.375]},"tall":{"size":[1170,2532],"chai":[65.726,60.979,16.496,16.548],"phones":[15.043,80.806,49.487,17.062],"books":[6.325,61.73,34.701,13.231]}};
+const THINGS = {drinks:'chai', music:'phones', books:'books'};
+let art = null, name = '';
+function fit(){
+  const w = innerWidth, h = innerHeight, r = w / h, n = r < .62 ? 'tall' : r < 1.12 ? 'mid' : 'wide', v = $('#view');
+  if (n !== name){
+    name = n; art = ART[n]; $('#paint').src = `assets/dock/${n}.webp`;
+    for (const k in THINGS){ const b = $('#to-' + k), [x, y, a, c] = art[THINGS[k]]; Object.assign(b.style, {left: x + '%', top: y + '%', width: a + '%', height: c + '%'}); b.firstChild.src = `assets/dock/${n}-${THINGS[k]}.webp`; }
+  }
+  const [iw, ih] = art.size, s = Math.max(w / iw, h / ih), W = iw * s, H = ih * s;
+  /* keep the middle of the three things in the middle when the sides are trimmed */
+  const mid = (Math.min(...Object.values(THINGS).map(k => art[k][0])) + Math.max(...Object.values(THINGS).map(k => art[k][0] + art[k][2]))) / 200;
+  Object.assign(v.style, {width: W + 'px', height: H + 'px', left: Math.min(0, Math.max(w - W, w / 2 - W * mid)) + 'px', top: h - H + 'px'});
+shape();
+}
+/* ---------- what moves: the water, the hair and the boats far out ----------
+   Drawn by the graphics card on a clear sheet over the painting. The water is the painting itself, pushed about by small
+   swells that shrink towards the horizon; the hair is a cut-out on a soft grid with loose strands over it. Without WebGL 2
+   the painting simply stays still. */
+const sheet = $('#water'), gl = sheet.getContext('webgl2', {alpha: true, premultipliedAlpha: true, antialias: true, powerPreference: 'low-power'});
+const rings = Array.from({length: 6}, () => [0, 0, -99]); let ring = 0, gust = 0, sea = null, quality = 1, step = 33;
+const clock = () => performance.now() / 1000;
+const HEAD = '#version 300 es\nprecision highp float;\n', NOISE = `
+float h(vec2 p){ p = fract(p * vec2(.1031, .1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
+float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }`;
+/* wind: how far a point of the hair is carried; p.x runs -1 to 1 across it and p.y 0 to 1 down it */
+const WIND = `uniform float t, gust; vec2 wind(vec2 p){ float w = pow(smoothstep(.30, 1.25, p.y), 1.4), g = .55 + .45 * sin(t * .43) * sin(t * .27 + 1.) + gust;
+  float dx = -w * (.20 * g + .17 * sin(t * 1.25 - p.y * 4.2 + p.x * 1.3) + .06 * sin(t * 2.3 - p.y * 8. + p.x * 4.)); return vec2(dx, -w * abs(dx) * .16 + w * .012 * sin(t * 1.7 + p.x * 5.)); }`;
+/* painting coordinates (0 to 1, down) to the screen; view: left, top, width, height of what shows */
+const PLACE = `uniform vec4 view; vec4 place(vec2 p){ p = (p - view.xy) / view.zw; return vec4(p.x * 2. - 1., 1. - p.y * 2., 0, 1); }`;
+const QUAD = `uniform vec4 box; out vec2 q; ${PLACE} void main(){ q = vec2(gl_VertexID & 1, gl_VertexID >> 1); gl_Position = place(mix(box.xy, box.zw, q)); }`;
+const SHADERS = {
+  water: [QUAD, `in vec2 q; out vec4 o; uniform vec4 box; uniform sampler2D pic, mask; uniform float t, asp, hor; uniform vec3 ring[6]; ${NOISE}
+    void main(){ vec2 p = mix(box.xy, box.zw, q); float m = texture(mask, p).r; if (m < .01) discard;
+      float d = max(p.y - hor, .0015), z = .16 / (d + .03); vec2 w = vec2((p.x - .5) * asp * z * 5., z * 7.);
+      vec2 a = vec2(w.x * 1.1 + t * .10, w.y * 2.6 + t * .62), b = vec2(w.x * 2.7 - t * .16, w.y * 6. + t * 1.05);
+      float s = n(a) + .5 * n(b) + .25 * n(b * 2.3 + 7.) - .875, u = n(a + vec2(.35, 0)) + .5 * n(b + vec2(.35, 0)) - n(a - vec2(.35, 0)) - .5 * n(b - vec2(.35, 0));
+      float size = smoothstep(0., .5, d) * .9 + .06; vec2 push = vec2(u * .010 / asp * 1.6, s * .017) * size; float light = s * .13 * smoothstep(0., .05, d);
+      for (int i = 0; i < 6; i++){ float age = t - ring[i].z; if (age > 3.5 || age < 0.) continue; vec2 c = (p - ring[i].xy) * vec2(asp, 1. / (.16 + .55 * d)); float far = length(c), r = far - age * .10 * (.4 + d * 1.6), e = r / (.010 + .016 * d) + n(c * 60. + ring[i].xy * 90.) * .9;
+        float v = sin(e * 2.2) * exp(-e * e * .16) * exp(-age * 1.3) * smoothstep(0., .25, age) * (.35 + .9 * n(c * vec2(26., 40.) + age)); push += c / max(far, .001) * vec2(1. / asp, .35) * v * .006; light += v * .15; }
+      vec2 at = p + push * m; at = mix(p, at, smoothstep(.75, .95, texture(mask, at).r)); vec3 c = texture(pic, at).rgb;
+      float glow = smoothstep(.80, .97, dot(c, vec3(.3, .5, .2))), tw = smoothstep(.60, .86, n(vec2(w.x * 7., w.y * 13. + t * .5)) * .7 + .3 * n(vec2(w.x * 3. + t * .7, t * 1.3)));
+      c += light * m * vec3(.92, .96, 1.); c = mix(c, vec3(1., .985, .93), tw * m * (.12 + .75 * glow) * smoothstep(0., .02, d)); o = vec4(c * m, m); }`],
+  boat: [`uniform vec4 box; uniform float lean, down; out vec2 q; uniform float asp; ${PLACE} void main(){ q = vec2(gl_VertexID & 1, gl_VertexID >> 1); q.y *= 1.35; vec2 c = vec2(.5, .84), v = (q - c); float a = lean * (1. - step(.9, q.y)); v = vec2(v.x - v.y * a, v.y + v.x * a * .5); gl_Position = place(box.xy + (v + c) * box.zw); }`,
+    `in vec2 q; out vec4 o; uniform sampler2D pic; uniform float t, cell, flip, mist, fade; ${NOISE}
+    void main(){ float x = flip > 0. ? 1. - q.x : q.x, W = .845, deep = q.y - W; vec4 c = vec4(0); vec2 s = vec2((cell + clamp(x, .004, .996)) / 3., q.y);
+      if (deep < 0.) c = texture(pic, s); else { s.x += (n(vec2(q.x * 3., deep * 42. - t * 1.5)) - .5) * (.03 + deep * .16) / 1.; s.x = clamp(s.x, (cell + .004) / 3., (cell + .996) / 3.); s.y = W - .012 - deep * 1.5; c = texture(pic, s); c *= .42 * smoothstep(.5, .02, deep) * (.55 + .45 * step(.36, n(vec2(q.x * 4. + t * .2, deep * 60. - t * 1.2)))); }
+      vec3 haze = vec3(.80, .83, .90); c.rgb = mix(c.rgb, haze * c.a, mist); o = c * fade; }`],
+  hair: [`uniform vec4 box, head; out vec2 q; ${PLACE} ${WIND} const float N = 22.; void main(){ int c = gl_VertexID / 6, k = gl_VertexID % 6; vec2 g = vec2(c % 22, c / 22) + vec2(k == 1 || k == 2 || k == 4, k == 2 || k == 4 || k == 5); q = g / N;
+      vec2 p = mix(box.xy, box.zw, q), l = vec2((p.x - head.x) / head.z, (p.y - head.y) / head.w); gl_Position = place(p + wind(l) * head.zz * vec2(1., head.w / head.z * .5)); }`,
+    `in vec2 q; out vec4 o; uniform sampler2D pic; void main(){ o = texture(pic, q); }`],
+  /* loose strands: thin ribbons, 14 joints each. root: where it leaves the hair, size: length, width, bend, shade */
+  strand: [`layout(location = 0) in vec2 root; layout(location = 1) in vec4 size; uniform vec4 head; uniform float asp, px; out vec3 col; out float side, along; ${PLACE} ${WIND}
+      vec2 at(float s){ vec2 l = root + vec2(size.z * s * s + .030 * sin(s * 7. + size.w * 40.) * s, size.x * s); vec2 k = wind(l) * (1. + s * (.35 + .5 * size.w)); k.x += s * s * .07 * sin(t * (1.5 + size.w) - s * 5. + size.w * 30.); return vec2(head.x + l.x * head.z, head.y + l.y * head.w) + k * head.zz * vec2(1., head.w / head.z * .5); }
+      void main(){ float s = float(gl_VertexID >> 1) / 13., e = float(gl_VertexID & 1) * 2. - 1.; vec2 p = at(s), n = normalize((at(s + .03) - at(s - .03)) * vec2(asp, 1.)); n = vec2(-n.y, n.x);
+        gl_Position = place(p + n * e * max(size.y * head.z * asp * (1. - pow(s, 2.2)), px * step(s, .97)) * vec2(1. / asp, 1.)); side = e; along = s; float y = root.y + size.x * s; col = mix(vec3(.10, .09, .20), mix(vec3(.21, .19, .42), vec3(.44, .41, .70), size.w * size.w * .6 + .4 * size.w), smoothstep(.42, .95, y + size.w * .12)); }`,
+    `in vec3 col; in float side, along; out vec4 o; void main(){ float a = (1. - side * side * .55) * smoothstep(0., .12, along) * .92; o = vec4(col * a, a); }`],
+};
+const BOATS = [ /* cell: which drawing; size and y: against the height of the painting; v: how fast */
+  {cell: 0, x: .60, y: .022, size: .098, v: -.0021, mist: .16}, {cell: 1, x: .27, y: .010, size: .056, v: .0014, mist: .36}, {cell: 2, x: .87, y: .036, size: .060, v: -.0011, mist: .14}];
+let progs = null, strands = null;
+function build(){
+  progs = {};
+  for (const k in SHADERS){
+    const p = gl.createProgram(); SHADERS[k].forEach((src, i) => { const s = gl.createShader(i ? gl.FRAGMENT_SHADER : gl.VERTEX_SHADER); gl.shaderSource(s, HEAD + src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw Error(k + ' ' + gl.getShaderInfoLog(s)); gl.attachShader(p, s); });
+    gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); const at = {}; progs[k] = {p, u: n => at[n] ??= gl.getUniformLocation(p, n)};
+  }
+  let seed = 11; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647, rows = [], N = 92;
+  for (let i = 0; i < N; i++){ const x = (i / (N - 1) * 2 - 1) * .93, edge = Math.abs(x), y = .42 + rnd() * .30 + (1 - edge) * .06; rows.push(x * (y < .55 ? .74 : .92), y, .20 + rnd() * .30 - edge * .06, .010 + rnd() * .016, (rnd() - .5) * .22 + x * .06, rnd()); }
+  for (let i = 0; i < 26; i++){ const x = (rnd() * 2 - 1) * .72; rows.push(x, .16 + rnd() * .2 + x * x * .1, .42 + rnd() * .25, .007 + rnd() * .010, x * .22 + (rnd() - .5) * .1, rnd() * .6); }
+  strands = gl.createVertexArray(); gl.bindVertexArray(strands); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(rows), gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 24, 0); gl.vertexAttribDivisor(0, 1); gl.enableVertexAttribArray(1); gl.vertexAttribPointer(1, 4, gl.FLOAT, false, 24, 8); gl.vertexAttribDivisor(1, 1); strands.n = rows.length / 6;
+  gl.bindVertexArray(null);
+}
+/* the pictures come inside a small script, so they may be used here even when the page is opened straight from a folder */
+const loaded = {};
+window.DOCK_MOVES = async d => {
+  const n = document.currentScript.dataset.n, pic = async (src, clear) => { const i = new Image(); i.src = src; await i.decode(); const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, clear); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, i); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.generateMipmap(gl.TEXTURE_2D); return x; };
+  const o = {box: d.box, head: d.head, horizon: d.horizon}; for (const k of ['pic', 'mask', 'hair', 'boats']) o[k] = await pic(d[k], k !== 'pic' && k !== 'mask');
+  o.still = d.pic; loaded[n] = o; if (n === name) shape();
+};
+function shape(){
+  if (!gl) return; sea = loaded[name] || null; const v = $('#view'), W = v.offsetWidth, H = v.offsetHeight, l = v.offsetLeft, t = v.offsetTop, w = innerWidth, h = innerHeight;
+  const d = Math.min(devicePixelRatio || 1, 2, Math.sqrt(1.9e6 / (w * h))) * quality; Object.assign(sheet.style, {left: -l + 'px', top: -t + 'px', width: w + 'px', height: h + 'px'});
+  const cw = Math.round(w * d), ch = Math.round(h * d); if (sheet.width !== cw || sheet.height !== ch){ sheet.width = cw; sheet.height = ch; } shape.view = [-l / W, -t / H, w / W, h / H];
+  if (!(name in loaded)){ loaded[name] = null; const s = el('script', {src: `assets/dock/${name}.js`}); s.dataset.n = name; document.head.append(s); }
+  if (sea){ wash(); if ($('#paint').src !== sea.still) $('#paint').src = sea.still; }     /* the same painting without its hair, now that the hair is drawn here */
+}
+function wash(t = clock()){
+  if (!sea || gl.isContextLost()) return; if (!progs) build();
+  const asp = art.size[0] / art.size[1], hor = sea.horizon, use = (k, box) => { const P = progs[k]; gl.useProgram(P.p); gl.uniform4fv(P.u('view'), shape.view); if (P.u('box')) gl.uniform4fv(P.u('box'), box); if (P.u('t')) gl.uniform1f(P.u('t'), t % 3600); if (P.u('asp')) gl.uniform1f(P.u('asp'), asp); if (P.u('head')){ gl.uniform4fv(P.u('head'), sea.head); gl.uniform1f(P.u('gust'), gust); } return P.u; };
+  const tex = (x, i = 0) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); };
+  gl.viewport(0, 0, sheet.width, sheet.height); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  let u = use('water', [0, hor - .01, 1, 1]); tex(sea.pic); tex(sea.mask, 1); gl.uniform1i(u('mask'), 1); gl.uniform1f(u('hor'), hor); gl.uniform3fv(u('ring'), rings.flatMap(r => [r[0], r[1], r[2] < 0 ? -99 : r[2] % 3600])); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  tex(sea.boats);
+  for (const b of BOATS){ const s = b.size, w = s / asp, span = 1.1 + w, a = ((b.x + b.v * t) % span + span) % span - .05 - w; u = use('boat', [0, 0, 0, 0]);
+    gl.uniform4f(u('box'), a, hor + b.y - s * .84 + Math.sin(t * .9 + b.x * 9) * s * .008, w, s); gl.uniform1f(u('lean'), Math.sin(t * .75 + b.x * 20) * .035); gl.uniform1f(u('cell'), b.cell); gl.uniform1f(u('flip'), b.cell === 1 ? 0 : b.v < 0 ? 1 : 0); gl.uniform1f(u('mist'), b.mist); gl.uniform1f(u('fade'), 1); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); }
+  use('hair', sea.box); tex(sea.hair); gl.drawArrays(gl.TRIANGLES, 0, 22 * 22 * 6);
+  u = use('strand', sea.box); gl.uniform1f(u('px'), .55 * shape.view[3] / sheet.height); gl.bindVertexArray(strands); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 28, strands.n); gl.bindVertexArray(null);
+}
+/* a ripple where you touch the water or sweep the cursor over it, and a little gust when you pass the hair */
+let lastX = 0, lastY = 0;
+function touch(e, tap){
+  if (!sea || RM) return; const v = $('#view').getBoundingClientRect(), x = (e.clientX - v.left) / v.width, y = (e.clientY - v.top) / v.height;
+  const far = Math.hypot(e.clientX - lastX, e.clientY - lastY); if (!tap && far < 70) return; lastX = e.clientX; lastY = e.clientY;
+  const [cx, cy, hw, hh] = sea.head; if (Math.abs(x - cx) < hw * 2 && y > cy && y < cy + hh * 1.3) gust = Math.min(.9, gust + .4);
+  if (y > sea.horizon){ rings[ring] = [x, y, clock() % 3600]; ring = (ring + 1) % rings.length; }
+}
+$('#view').addEventListener('pointermove', e => touch(e), {passive: true}); $('#view').addEventListener('pointerdown', e => touch(e, true), {passive: true});
+sheet.addEventListener('webglcontextlost', e => { e.preventDefault(); sheet.hidden = true; sea = null; $('#paint').src = `assets/dock/${name}.webp`; });
+/* about 30 pictures a second; if the computer can't keep up, a smaller sheet, then fewer pictures */
+let last = 0, slow = 0, seen = 0;
+function loop(ms){
+  requestAnimationFrame(loop); if (!sea || document.hidden){ last = ms; return; } const gap = ms - last; if (gap < step - 4) return; last = ms;
+  gust *= .965; wash();
+  if (gap < 400 && ++seen > 20){ slow += gap > step * 1.7 ? 1 : -.5; slow = Math.max(0, slow); if (slow > 14){ slow = seen = 0; if (quality > .5){ quality *= .7; shape(); } else step = 80; } }
+}
+if (gl && !RM) requestAnimationFrame(loop);
+fit(); addEventListener('resize', fit);
+
+/* each drawing works on a small grid; r paints a block of dots */
+const pen = x => (c, a, b, w = 1, h = 1) => { x.fillStyle = c; x.fillRect(a, b, w, h); };
+/* ---------- cup, 18 x 28; full is how much is left, 0 to 1 ---------- */
+function cup(x, d, t = 0, full = 1){
+  const r = pen(x), hot = d.cup === 'hot', y0 = 9, h = 18, fill = d.fill;
+  const edge = y => Math.round((y - y0) / h * 2);               /* cups narrow towards the bottom */
+  if (hot){
+    for (let y = y0; y < y0 + h; y++){ const e = edge(y); r(INK, 2 + e, y, 14 - 2 * e); r('#fffaf0', 3 + e, y, 12 - 2 * e); r('#cfcbe6', 13 - e, y, 2); }
+    const s = d.sleeve || '#f5b766';
+    for (let y = 14; y < 22; y++){ const e = edge(y); r(s, 3 + e, y, 12 - 2 * e); r('rgba(18,18,58,.22)', 13 - e, y, 2); }
+    r('#fffaf0', 7, 17, 4, 2); r('#fffaf0', 6, 18, 1, 1); r('#fffaf0', 11, 16); r('#fffaf0', 11, 19); r(INK, 7, 17);         /* a little fish */
+    r(INK, 3, y0 + h - 1 + 1, 12); r(INK, 1, 7, 16, 2); r('#efeafa', 2, 6, 14, 2); r(INK, 2, 5, 14); r('#fffaf0', 3, 6, 12);
+    if (d.top === 'whip'){ r('#fffaf0', 5, 3, 8, 3); r('#fffaf0', 7, 1, 4, 2); r('#fb5a4c', 8, 2); r('#fb5a4c', 11, 4); r('#fb5a4c', 6, 5); }
+    else for (let i = 0; i < 2; i++) for (let j = 0; j < 4; j++) r('rgba(228,233,255,.65)', 6 + i * 5 + Math.round(Math.sin(t * 2 + j + i * 2)), 4 - j);
+    return;
+  }
+  const inside = 16, surf = y0 + 1 + Math.round((1 - full) * inside);
+  for (let y = y0; y < y0 + h; y++){
+    const e = edge(y); r(INK, 2 + e, y, 14 - 2 * e); r('#38407e', 3 + e, y, 12 - 2 * e);
+    if (y >= surf && y < y0 + h - 1) for (let i = 3 + e; i < 15 - e; i++){
+      const q = (y0 + h - 1 - y) / inside * fill.length - .5, n = Math.max(0, Math.min(fill.length - 1, Math.floor(q + ((i + y) % 2 ? .25 : -.25) + .5)));
+      r(fill[n], i, y);
+    }
+    r('rgba(255,255,255,.4)', 4 + e, y);
+  }
+  r(INK, 5, y0 + h - 1, 8); 
+  if (d.cup === 'iced' && full > .2){ for (const [a, b] of [[6, 1], [10, 3], [7, 6]]){ const y = Math.max(surf, surf + b - 1); if (y < 23){ r('rgba(255,255,255,.55)', a, y, 3, 3); r('rgba(255,255,255,.85)', a, y, 2, 1); } } }
+  if (d.bits) for (const [a, b] of [[6, 13], [11, 15], [8, 19], [10, 22], [7, 24]]) if (b > surf) r(d.bits, a, b, d.cup === 'blended' ? 1 : 2, 1);
+  if (d.top === 'foam' && full > .3) r('#fff3dc', 3, surf, 12, 2);
+  const dome = d.cup === 'blended' || d.top === 'whip';
+  if (dome){ r(INK, 3, 4, 12, 4); r(INK, 5, 3, 8, 1); r('#5b67b4', 4, 4, 10, 4); if (full > .15){ r('#fffaf0', 5, 5, 8, 3); r('#fffaf0', 7, 4, 4); r('#6b412c', 6, 6); r('#6b412c', 9, 5); r('#6b412c', 11, 7); } r(INK, 1, 8, 16); r('#cfd8ff', 2, 8, 14); }
+  else { r(INK, 1, 7, 16, 2); r('#cfd8ff', 2, 7, 14, 1); r('#7f8cd6', 2, 8, 14); }
+  r('#3fae8f', 10, 0, 2, dome ? 4 : 7); r('#8fe8d2', 10, 0, 1, dome ? 4 : 7);
+}
+function stars(n){
+  const shape = ['....m....','....m....','...mmm...','mmmmmmmmm','.mmmmmmm.','..mmmmm..','..mm.mm..','.mm...mm.'], v = el('canvas', {className: 'stars', width: 53, height: 8}), r = pen(v.getContext('2d'));
+  v.setAttribute('role', 'img'); v.setAttribute('aria-label', `${n} out of 5 stars`);
+  for (let i = 0; i < 5; i++) shape.forEach((row, j) => [...row].forEach((q, a) => { if (q === 'm') r(i + (a + .5) / 9 <= n || i + 1 <= n ? '#e0913a' : '#d9d3dc', i * 11 + a, j); }));
+  return v;
+}
+
+/* ---------- the receipt ----------
+   "iced chai latte 8.1/10" becomes a cup; hot unless the name says otherwise */
+const COLD = /iced|cold brew|refresher|lemonade|special|drink/;
+const drinks = SHELF.drinks.trim().split('\n').map(line => {
+  const m = line.trim().match(/^(?:\d+\.\s*)?(.+?)\s+([\d.]+)\s*\/\s*10$/); if (!m) return null;
+  const name = m[1].toLowerCase().replace(/ blended beverage$/, ''), look = LOOKS.find(l => l[0].test(name))[1];
+  return {cup: /frapp|blended/.test(name) ? 'blended' : COLD.test(name) ? 'iced' : 'hot', ...look, name, score: +m[2]};
+}).filter(Boolean).sort((a, b) => b.score - a.score);
+for (const d of drinks){
+  const c = el('canvas', {width: 18, height: 28}); c.setAttribute('aria-hidden', 'true'); cup(c.getContext('2d'), d);
+  d.row = el('li', {}, c, el('span', {textContent: d.name}), el('b', {}, String(d.score), el('i', {textContent: ' / 10'}))); $('#list').append(d.row);
+}
+function show(kind){
+  const some = drinks.filter(d => !(d.row.hidden = kind !== 'all' && d.cup !== kind)), line = (a, b) => el('div', {}, el('span', {textContent: a}), el('span', {textContent: b}));
+  $('#sum').replaceChildren(line('drinks', some.length), line('average', (some.reduce((s, d) => s + d.score, 0) / some.length).toFixed(1) + ' / 10')); $('#roll').scrollTop = 0;
+  for (const o of $('#chips').children) o.setAttribute('aria-pressed', o.textContent === kind);
+}
+for (const n of ['all', 'iced', 'hot', 'blended']) if (n === 'all' || drinks.some(d => d.cup === n)) $('#chips').append(el('button', {className: 'chip', type: 'button', textContent: n, onclick: () => show(n)}));
+show('all');
+
+/* ---------- books ---------- */
+for (const b of SHELF.books){
+  const c = el('div', {className: 'cover'}); c.style.setProperty('--c', b.cover); c.style.setProperty('--i', b.ink);
+  $('#shelf').append(el('li', {}, c, el('div', {}, el('b', {textContent: b.title}), el('p', {className: 'small', textContent: b.by})), stars(b.stars)));
+}
+
+/* ---------- music: Spotify's own player, loaded the first time the headphones are clicked ---------- */
+const song = (SHELF.spotify || '').match(/^https:\/\/open\.spotify\.com\/(?:intl-[\w-]+\/)?(playlist|album|track|artist)\/(\w+)/);
+function tune(){
+  if (!song || $('#player').firstChild) return;
+  $('#soon').hidden = true; $('#player').hidden = $('#open').hidden = false; $('#open').href = `https://open.spotify.com/${song[1]}/${song[2]}`;
+  $('#player').append(el('iframe', {title: 'my playlist on spotify', allow: 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture', src: `https://open.spotify.com/embed/${song[1]}/${song[2]}`}));
+}
+
+/* ---------- opening and closing ---------- */
+const X = '<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg>';
+const clear = () => { if (location.hash) history.replaceState(null, '', location.pathname + location.search); };
+function openUp(k){
+  const d = $('#' + k); if (d.open) return; for (const o of document.querySelectorAll('dialog[open]')) o.close();
+  if (k === 'music') tune(); d.showModal(); $('#to-' + k).setAttribute('aria-expanded', true); if (k === 'drinks') $('#roll').scrollTop = 0;
+}
+for (const k in THINGS){
+  const d = $('#' + k), x = el('button', {className: 'x', type: 'button', innerHTML: X, onclick: () => d.close()}); x.setAttribute('aria-label', 'close'); d.append(x);
+  $('#to-' + k).onclick = () => openUp(k);
+  d.onclick = e => { if (e.target === d) d.close(); };
+  d.addEventListener('close', () => { $('#to-' + k).setAttribute('aria-expanded', false); clear(); });
+}
+/* the homepage can send you straight to one of them */
+const arrive = () => { const k = location.hash.slice(1); if (k in THINGS) openUp(k); };
+arrive(); addEventListener('hashchange', arrive);
+$('#home').onclick = e => { if (RM || e.metaKey || e.ctrlKey) return; e.preventDefault(); $('#veil').classList.add('on'); setTimeout(() => location.href = 'index.html', 480); };
+addEventListener('pageshow', () => $('#veil').classList.remove('on'));
+}
+</script>
+</body></html>
